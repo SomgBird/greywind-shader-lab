@@ -1,0 +1,10 @@
+# Передача работы · 16.12.2026
+
+**Следующая задача S01, TODO.** S00 прошёл обязательные проверки. S01, Hub, уроки и Work не начинались.
+
+1. Начни в `Shader Lab/` с [AGENTS](AGENTS.md), строки S01 в [PROGRESS](PROGRESS.md), [BOOTSTRAP](BOOTSTRAP.md), [ARCHITECTURE](ARCHITECTURE.md) и [ENVIRONMENT](ENVIRONMENT.md). Для Work потребуется STUDY.md. Не загружай все Tasks и Lessons.
+2. Проверь `git status -sb`, `git diff --cached --stat`, `git lfs fsck`, ProjectVersion и `unity status --project-path .`. Корень Git на один уровень выше проекта. В этой сессии main и origin/main указывали на 85c9107. S00 остался в рабочем дереве. Коммитов, push, изменений remote, новых веток и worktree не было.
+3. Исходный индекс содержит изменённый корневой .gitignore и два добавленных файла правил под старым путём `Greywind Shader Lab/`, отсутствующим на диске. Индекс сохранён. Не коммить его вслепую. После сверки с владельцем создать course от main с сохранением рабочего дерева, убрать из индекса только устаревшие пути, проверить правила в `Shader Lab/`, затем проверить состав проекта перед первым коммитом. Study и worktree оставить на поздний этап.
+4. Основные изменения S00 находятся в `Assets/Course/00_Start`, `Assets/Course/Shared`, настройках URP, списке сцен и Packages. Перед изменением пакетов см. [D07](DECISIONS.md). LFS-файлов 0, 0 байт, fsck OK. [Отчёт](Evidence/S00.md) содержит команды повторения, [контрольный кадр](Evidence/S00/Calibration.png) и [результат сборки](Evidence/S00/Build.json).
+5. При последней проверке Unity была открыта на Calibration, Play остановлен. Повторно проверь состояние окон. Player запускался, сверка его кадра UNVERIFIED из-за прерывания Computer Use. Если нужна визуальная сверка, запусти `Builds/S00/Greywind.exe` по отчёту. Чистый клон S00 пока недоступен. Локальные снимок до изменений в `Builds/S00Baseline`, сборка и Raw не входят в Git.
+6. В следующей сессии после проверки базы начни с пункта 1 S01 в BOOTSTRAP. Сохрани GUID Calibration и SampleScene. Первой проверкой после изменения стенда повтори прямое открытие, Play и Windows-сборку.
