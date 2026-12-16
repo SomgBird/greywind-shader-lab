@@ -1,0 +1,56 @@
+{
+  "status": "completed",
+  "duration": 3.56,
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "Greywind.Tests.StandTests.CatalogMatchesEnabledScenesAndRejectsDuplicates",
+      "status": "Passed",
+      "duration": 0.0454048,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "Greywind.Tests.StandTests.ChartAndNoiseAreLinear",
+      "status": "Passed",
+      "duration": 0.0189204,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "Greywind.Tests.StandTests.WorkHasIndependentReferencesAndPreservesSource",
+      "status": "Passed",
+      "duration": 2.1480352,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "Greywind.Tests.StandPlayTests.DirectThenTwoHubCycles",
+      "status": "Passed",
+      "duration": 1.1234168,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "Greywind.Tests.StandPlayTests.LiveJumpAndRecordedPlayback",
+      "status": "Passed",
+      "duration": 0.0844489,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "Greywind.Tests.StandPlayTests.MissingTheJumpFallsAndResets",
+      "status": "Passed",
+      "duration": 0.0630698,
+      "message": null,
+      "stackTrace": null
+    }
+  ],
+  "id": "801ddb71680043e4b01dc4afb8f80cc5"
+}

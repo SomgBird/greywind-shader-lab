@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Course/00_Start/Hub.unity
+    guid: ce5a855c9c5a97f408a43021f3966840
+  - enabled: 1
     path: Assets/Course/00_Start/Calibration.unity
     guid: 0cedf4bfabdc90048b36fbda5b40cfa0
   - enabled: 1

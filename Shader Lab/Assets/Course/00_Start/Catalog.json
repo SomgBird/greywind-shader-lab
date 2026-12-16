@@ -1,0 +1,212 @@
+{
+  "entries": [
+    {
+      "id": "L01",
+      "title": "От меша к пикселю",
+      "duration": "2 ч",
+      "scene": "Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity",
+      "sheet": "Lessons/01_FirstFrame.md",
+      "installed": false
+    },
+    {
+      "id": "L02",
+      "title": "Координаты и нормали",
+      "duration": "2,5 ч",
+      "scene": "Assets/Course/01_Foundations/02_Spaces/Scenes/Spaces.unity",
+      "sheet": "Lessons/02_Spaces.md",
+      "installed": false
+    },
+    {
+      "id": "L03",
+      "title": "Полоса прилива",
+      "duration": "2 ч",
+      "scene": "Assets/Course/01_Foundations/03_Masks/Scenes/Masks.unity",
+      "sheet": "Lessons/03_Masks.md",
+      "installed": false
+    },
+    {
+      "id": "L04",
+      "title": "Почему мерцает тропа",
+      "duration": "2,5 ч",
+      "scene": "Assets/Course/01_Foundations/04_Sampling/Scenes/Sampling.unity",
+      "sheet": "Lessons/04_Sampling.md",
+      "installed": false
+    },
+    {
+      "id": "L05",
+      "title": "Сухой и мокрый сланец",
+      "duration": "3 ч",
+      "scene": "Assets/Course/01_Foundations/05_Lighting/Scenes/Lighting.unity",
+      "sheet": "Lessons/05_Lighting.md",
+      "installed": false
+    },
+    {
+      "id": "L06",
+      "title": "Листва, глубина и тени",
+      "duration": "3 ч",
+      "scene": "Assets/Course/01_Foundations/06_Passes/Scenes/Passes.unity",
+      "sheet": "Lessons/06_Passes.md",
+      "installed": false
+    },
+    {
+      "id": "L07",
+      "title": "Ветер и приземление",
+      "duration": "2 ч",
+      "scene": "Assets/Course/01_Foundations/07_Wind/Scenes/Wind.unity",
+      "sheet": "Lessons/07_Wind.md",
+      "installed": false
+    },
+    {
+      "id": "L08",
+      "title": "Полноэкранный проход",
+      "duration": "3 ч",
+      "scene": "Assets/Course/01_Foundations/08_Screen/Scenes/Screen.unity",
+      "sheet": "Lessons/08_Screen.md",
+      "installed": false
+    },
+    {
+      "id": "L09",
+      "title": "Камень, мрамор и облака",
+      "duration": "3 ч",
+      "scene": "Assets/Course/02_RetroCGI/09_SurfaceLab/Scenes/SurfaceLab.unity",
+      "sheet": "Lessons/09_SurfaceLab.md",
+      "installed": false
+    },
+    {
+      "id": "L10",
+      "title": "Свет в предметном CGI",
+      "duration": "3,5 ч",
+      "scene": "Assets/Course/02_RetroCGI/10_ChromeRoom/Scenes/ChromeRoom.unity",
+      "sheet": "Lessons/10_ChromeRoom.md",
+      "installed": false
+    },
+    {
+      "id": "L11",
+      "title": "Глубина пейзажа Bryce",
+      "duration": "3,5 ч",
+      "scene": "Assets/Course/02_RetroCGI/11_IslandSky/Scenes/IslandSky.unity",
+      "sheet": "Lessons/11_IslandSky.md",
+      "installed": false
+    },
+    {
+      "id": "L12",
+      "title": "Затопленная обсерватория",
+      "duration": "4 ч",
+      "scene": "Assets/Course/02_RetroCGI/12_MirrorBay/Scenes/MirrorBay.unity",
+      "sheet": "Lessons/12_MirrorBay.md",
+      "installed": false
+    },
+    {
+      "id": "L13",
+      "title": "Дрожание вершин и UV",
+      "duration": "3 ч",
+      "scene": "Assets/Course/03_Console/13_PS1Geometry/Scenes/PS1Geometry.unity",
+      "sheet": "Lessons/13_PS1Geometry.md",
+      "installed": false
+    },
+    {
+      "id": "L14",
+      "title": "Виртуальное разрешение и цвет",
+      "duration": "3 ч",
+      "scene": "Assets/Course/03_Console/14_PS1Color/Scenes/PS1Color.unity",
+      "sheet": "Lessons/14_PS1Color.md",
+      "installed": false
+    },
+    {
+      "id": "L15",
+      "title": "Лес начала двухтысячных",
+      "duration": "3 ч",
+      "scene": "Assets/Course/03_Console/15_PS2Grove/Scenes/PS2Grove.unity",
+      "sheet": "Lessons/15_PS2Grove.md",
+      "installed": false
+    },
+    {
+      "id": "L16",
+      "title": "Мох на прибрежном уступе",
+      "duration": "3 ч",
+      "scene": "Assets/Course/04_Greywind/16_RockMoss/Scenes/RockMoss.unity",
+      "sheet": "Lessons/16_RockMoss.md",
+      "installed": false
+    },
+    {
+      "id": "L17",
+      "title": "Глубина хвойного леса",
+      "duration": "4 ч",
+      "scene": "Assets/Course/04_Greywind/17_ForestPath/Scenes/ForestPath.unity",
+      "sheet": "Lessons/17_ForestPath.md",
+      "installed": false
+    },
+    {
+      "id": "L18",
+      "title": "Море, ручей и водопад",
+      "duration": "5 ч",
+      "scene": "Assets/Course/04_Greywind/18_FallsDivide/Scenes/FallsDivide.unity",
+      "sheet": "Lessons/18_FallsDivide.md",
+      "installed": false
+    },
+    {
+      "id": "L19",
+      "title": "Снег и подземный переход",
+      "duration": "4 ч",
+      "scene": "Assets/Course/04_Greywind/19_SnowAndCave/Scenes/SnowAndCave.unity",
+      "sheet": "Lessons/19_SnowAndCave.md",
+      "installed": false
+    },
+    {
+      "id": "L20",
+      "title": "Лес до горизонта",
+      "duration": "3 ч",
+      "scene": "Assets/Course/05_OpenWorld/20_RidgeView/Scenes/RidgeView.unity",
+      "sheet": "Lessons/20_RidgeView.md",
+      "installed": false
+    },
+    {
+      "id": "L21",
+      "title": "От тысячи до 50 тысяч деревьев",
+      "duration": "4 ч",
+      "scene": "Assets/Course/05_OpenWorld/21_ForestScale/Scenes/ForestScale.unity",
+      "sheet": "Lessons/21_ForestScale.md",
+      "installed": false
+    },
+    {
+      "id": "L22",
+      "title": "Отсечение травы на GPU",
+      "duration": "5 ч",
+      "scene": "Assets/Course/05_OpenWorld/22_GrassCompute/Scenes/GrassCompute.unity",
+      "sheet": "Lessons/22_GrassCompute.md",
+      "installed": false
+    },
+    {
+      "id": "L23",
+      "title": "Швы и точность большого мира",
+      "duration": "4 ч",
+      "scene": "Assets/Course/05_OpenWorld/23_SectorCrossing/Scenes/SectorCrossing.unity",
+      "sheet": "Lessons/23_SectorCrossing.md",
+      "installed": false
+    },
+    {
+      "id": "L24",
+      "title": "Поведение жителей порта",
+      "duration": "4 ч",
+      "scene": "Assets/Course/06_Crowds/24_PortSimulation/Scenes/PortSimulation.unity",
+      "sheet": "Lessons/24_PortSimulation.md",
+      "installed": false
+    },
+    {
+      "id": "L25",
+      "title": "Сколько стоит толпа",
+      "duration": "5 ч",
+      "scene": "Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity",
+      "sheet": "Lessons/25_HarbourCrowd.md",
+      "installed": false
+    },
+    {
+      "id": "L26",
+      "title": "Целостный игровой маршрут",
+      "duration": "12 ч",
+      "scene": "Assets/Course/07_Final/26_GreywindRoute/Scenes/GreywindRoute.unity",
+      "sheet": "Lessons/26_GreywindRoute.md",
+      "installed": false
+    }
+  ]
+}

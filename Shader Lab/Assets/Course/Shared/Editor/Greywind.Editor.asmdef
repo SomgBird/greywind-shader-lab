@@ -1,0 +1,5 @@
+{
+    "name": "Greywind.Editor",
+    "references": ["Greywind.Runtime"],
+    "includePlatforms": ["Editor"]
+}

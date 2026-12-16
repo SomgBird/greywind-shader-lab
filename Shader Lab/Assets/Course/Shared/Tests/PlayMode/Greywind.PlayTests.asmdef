@@ -1,0 +1,5 @@
+{
+    "name": "Greywind.PlayTests",
+    "references": ["Greywind.Runtime", "UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

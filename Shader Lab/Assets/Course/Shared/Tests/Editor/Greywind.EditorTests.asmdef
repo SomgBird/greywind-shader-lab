@@ -1,0 +1,6 @@
+{
+    "name": "Greywind.EditorTests",
+    "includePlatforms": ["Editor"],
+    "references": ["Greywind.Runtime", "Greywind.Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

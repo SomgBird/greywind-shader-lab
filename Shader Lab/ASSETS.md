@@ -19,4 +19,13 @@
 
 | Путь и назначение | Автор, источник или генератор | Права, атрибуция | Импорт, масштаб, каналы | Используют | Проверено |
 |---|---|---|---|---|---|
-| Заполнить при создании | — | — | — | — | — |
+| 00_Start/{Hub,Calibration}.unity и Catalog.json · 7 136, 98 739 и 7 163 байта | S00 и StandBuilder, строки COURSE и SCENES | Проект, MIT | Unity YAML и JSON, 1 ед. = 1 м | S01 | Два входа из Hub и прямой |
+| Shared/Prefabs/Coast.prefab · 149 163 байта | StandBuilder.Coast, примитивы Unity | Проект, MIT | Уступы, склон, фрагмент пещеры, вода, хвоя, манекен 1,8 м | S01 | Живой прыжок и падение |
+| Shared/Rendering/*.mat · 13 файлов, 47 215 байт | StandBuilder.Mat и Card | Проект, MIT, штатные шейдеры URP | Lit и Unlit, нейтральный фон задан цветом камеры в Calibration | S01 | Проверка Material и ShaderUtil, Player |
+| Shared/Textures/ValueScale.png и Noise.png · 996 и 1 813 байт | StandBuilder.Texture, зерно 1701 для шума | Проект, MIT | 550×60 и 64×64, линейный RGB, без сжатия. Шум повторяется, читать R | S01 | EditMode |
+| Shared/Textures/RGB.png и Needles.png · 2 562 и 2 551 байт | StandBuilder.Texture | Проект, MIT | 128×112 и 128×128, sRGB, альфа силуэта. У хвои есть mip | S01 | Player, визуальная проверка |
+| Shared/Fixtures/Jump.json · 35 913 байт | LessonRoot.BeginRun и CharacterController.Move | Проект, MIT | 111 состояний, 60 Гц, позиции в метрах, ориентации quaternion, FOV в градусах | S01 | Два прогона и повтор |
+
+Пути относительно `Assets/Course/`. Все перечисленные файлы хранятся в обычном Git с метаданными Unity. Новых LFS-объектов 0, 0 байт. Внешние исходники не использованы. [Лицензия проекта](../LICENSE). Размеры относятся к рабочим файлам на Windows.
+
+Для проверки генерации используй изолированную копию состояния S00 с кодом S01, Catalog.json и Jump.json. В меню **Greywind → S01 → Create stand from S00** запускается [StandBuilder](Assets/Course/Shared/Editor/StandBuilder.cs). В готовом проекте повторный вызов ничего не заменяет. Не удаляй готовые файлы ради повторной генерации, их GUID нужны сцене. Для новой записи нажми F5 в Calibration, дождись остановки и нажми F9. Сравни полученный Track.json с Jump.json перед намеренной заменой. Контрольные кадры и порядок проверки — в [отчёте](Evidence/S01.md).

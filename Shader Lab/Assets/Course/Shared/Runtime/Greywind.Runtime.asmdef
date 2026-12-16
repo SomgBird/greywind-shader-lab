@@ -1,0 +1,4 @@
+{
+    "name": "Greywind.Runtime",
+    "references": ["Unity.InputSystem", "UnityEngine.UI"]
+}
