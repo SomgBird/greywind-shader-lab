@@ -1,23 +1,23 @@
-# Git LFS на GitHub
+# Git LFS on GitHub
 
-**Этот репозиторий.** Для команд с путями `Assets/…`, `.gitignore`, `.gitattributes` перейди в `Shader Lab`. В командах с путями от корня Git, включая `git show HEAD:…`, добавляй префикс `Shader Lab/` и заключай аргумент в кавычки. Например, `git show "HEAD:Shader Lab/Assets/Course/Shared/Textures/LFS/Ocean.png"`. Команды клонирования `course` применимы после её публикации. Ветка по умолчанию на момент S00 — `main`.
+**This repository.** For commands with paths `Assets/…`, `.gitignore`, `.gitattributes`, go to `Shader Lab`. In commands with paths from the Git root, including `git show HEAD:…`, add the `Shader Lab/` prefix and enclose the argument in quotes. For example, `git show "HEAD:Shader Lab/Assets/Course/Shared/Textures/LFS/Ocean.png"`. Cloning commands for `course` are applicable after its publication. The default branch at the time of S00 is `main`.
 
-Файлы .gitattributes и .gitignore лежат в корне комплекта. Это правила для нового репозитория с папкой Assets на том же уровне. Если настройки уже существуют, объедини правила при закрытой Unity и проверь приоритет вложенных .gitattributes. Распаковка не должна перетирать настройки существующего репозитория. Если переносишь файлы между системами, убедись, что файлы с точкой тоже перенесены.
+The .gitattributes and .gitignore files are located in the root of the kit. These are rules for a new repository with an Assets folder at the same level. If settings already exist, merge the rules with Unity closed and check the priority of nested .gitattributes. Unpacking must not overwrite the settings of an existing repository. If moving files between systems, ensure that files with dots are also moved.
 
-## Распределение данных
+## Data Distribution
 
-| Куда | Что и почему |
+| Where | What and why |
 |---|---|
-| Обычный Git | .md, .cs, .shader, .hlsl, .compute, .shadergraph, .shadersubgraph, .unity, .prefab, .mat, .meta, текстовые .asset, манифесты пакетов и ProjectSettings. Использовать текстовую сериализацию. Сохранять пары ассет + .meta. Граф редактировать в Unity. |
-| LFS автоматически | Бинарные FBX, Blend, GLB, PSD/PSB, TGA, TIFF, DDS, EXR, HDR, исходное аудио и видео в Assets. Не помещать видео с прохождения в Assets для удобства отчёта. |
-| LFS по размещению | Тяжёлые PNG, JPEG, двоичные .asset, .bytes и .bin класть в папку с точным именем LFS внутри Assets, например Assets/Course/Shared/Textures/LFS/Ocean.png. Правило работает и во вложенных каталогах. Рядом хранятся обычные текстовые .meta. Текстовые .asset в эту папку не помещать. |
-| Локально | Library, Temp, Logs, Builds, Captures, Benchmarks/Raw, Study/Lxx/Raw и Evidence/Lxx/Raw. В Git оставить описание повторения и маленькие отобранные доказательства. |
+| Standard Git | .md, .cs, .shader, .hlsl, .compute, .shadergraph, .shadersubgraph, .unity, .prefab, .mat, .meta, text .asset, package manifests and ProjectSettings. Use text serialization. Save asset + .meta pairs. Edit the graph in Unity. |
+| LFS automatically | Binary FBX, Blend, GLB, PSD/PSB, TGA, TIFF, DDS, EXR, HDR, source audio and video in Assets. Do not place walkthrough videos in Assets for reporting convenience. |
+| LFS by location | Place heavy PNG, JPEG, binary .asset, .bytes and .bin in a folder with the exact name LFS inside Assets, for example Assets/Course/Shared/Textures/LFS/Ocean.png. The rule works in nested directories as well. Regular text .meta files are stored nearby. Do not place text .asset in this folder. |
+| Locally | Library, Temp, Logs, Builds, Captures, Benchmarks/Raw, Study/Lxx/Raw and Evidence/Lxx/Raw. Leave the repetition description and small selected evidence in Git. |
 
-Для другого большого двоичного файла использовать явно согласованный путь. Стартовая внутренняя рекомендация — проверить каждый бинарник от 10 МиБ до добавления. Это не ограничение GitHub. Для карт освещения, VAT и других тяжёлых форматов сначала решить, можно ли воспроизвести их генератором. Генерируемые данные, необходимые Player, либо включить в LFS, либо обеспечить воспроизводимый шаг до первой сборки. Не оставлять ссылок на отсутствующий ассет.
+For other large binary files, use an explicitly agreed path. The starting internal recommendation is to check every binary from 10 MiB before adding. This is not a GitHub limitation. For lightmaps, VAT and other heavy formats, first decide if they can be reproduced by a generator. Generated data required by the Player must either be included in LFS or provide a reproducible step before the first build. Do not leave links to missing assets.
 
-## S00 · до первого добавления ассетов
+## S00 · before the first asset addition
 
-В уже созданном локальном учебном Git-репозитории проверить наличие клиента. При отсутствии установить Git LFS для своей ОС и возобновить с первой команды. Не добавлять тяжёлые файлы, пока нет рабочего фильтра.
+In the already created local training Git repository, check for the client. If missing, install Git LFS for your OS and resume from the first command. Do not add heavy files until there is a working filter.
 
 ```bash
 git status --short --branch
@@ -28,11 +28,11 @@ git diff --cached -- .gitattributes .gitignore
 git check-attr filter diff merge text -- Assets/Course/Shared/Textures/LFS/Ocean.png Assets/Course/Shared/Textures/LFS/Ocean.png.meta Assets/Course/Shared/Tests/Probe.shadergraph
 ```
 
-Ожидается filter=lfs для Ocean.png. Для его метаданных и графа filter не должен быть lfs. Это можно проверить даже до создания ассетов. При конфликте pre-push hook сохранить действующую логику и объединить её по инструкции git lfs install --manual. Не применять --force поверх существующего хука. Для существующего репозитория убедиться, что в индексе нет чужих изменений. Сохранить правила отдельным локальным коммитом до добавления бинарников в соответствии с договорённостями об управлении Git.
+filter=lfs is expected for Ocean.png. For its metadata and graph, the filter should not be lfs. This can be checked even before creating assets. In case of a pre-push hook conflict, save the existing logic and merge it according to the git lfs install --manual instruction. Do not apply --force over an existing hook. For an existing repository, ensure there are no external changes in the index. Save the rules as a separate local commit before adding binaries in accordance with the agreed Git management rules.
 
-## Добавление и контроль
+## Addition and Control
 
-Добавлять конкретные пути и .meta, проверять индекс и содержимое будущего коммита. Для ещё не отслеживаемого исключения указывать путь без масок, например `git lfs track "Assets/Course/Shared/Textures/LargeInput.png"`, затем проверить и добавить изменение .gitattributes. Не делать это для каждой мелкой текстуры.
+Add specific paths and .meta, check the index and the content of the future commit. For an as-yet untracked exception, specify the path without masks, for example `git lfs track "Assets/Course/Shared/Textures/LargeInput.png"`, then check and add the .gitattributes change. Do not do this for every small texture.
 
 ```bash
 git lfs status
@@ -41,16 +41,16 @@ git lfs ls-files --size
 git lfs fsck
 ```
 
-После коммита `git show HEAD:Assets/Course/Shared/Textures/LFS/Ocean.png` для реально добавленного файла показывает короткий LFS-указатель, в рабочем каталоге должен быть исходный PNG. Перед командой проверь фильтр и размер. Проверка fsck относится к локальным объектам. Она не доказывает наличие объектов на GitHub.
+After committing `git show HEAD:Assets/Course/Shared/Textures/LFS/Ocean.png` for a real added file, it shows a short LFS pointer; the original PNG should be in the working directory. Check the filter and size before the command. The fsck check applies to local objects. It does not prove the existence of objects on GitHub.
 
-Уже отслеживаемый бинарник не переходит в LFS от одного изменения правил. После резервной копии и проверки чистоты индекса возможна точечная переиндексация `git add --renormalize -- путь` с проверкой diff. Предыдущие коммиты останутся прежними. Для опубликованной истории отдельно оценить миграцию. Агент не переписывает историю, не делает force push, не удаляет объекты и не меняет тариф или бюджет.
+An already tracked binary does not switch to LFS from a single rule change. After a backup and checking index cleanliness, a targeted re-indexing via `git add --renormalize -- path` with a diff check is possible. Previous commits will remain unchanged. Evaluate the migration separately for published history. The agent does not rewrite history, perform force pushes, delete objects, or change the plan or budget.
 
-## Клонирование, работа и обновление
+## Cloning, Working, and Updating
 
-Клонировать Git с LFS, затем до открытия Unity выполнить в нужной копии следующие команды. URL и имя каталога в первой строке — заменяемые параметры.
+Clone Git with LFS, then execute the following commands in the required copy before opening Unity. The URL and directory name in the first line are replaceable parameters.
 
 ```bash
-git clone --branch course URL_РЕПОЗИТОРИЯ Greywind
+git clone --branch course REPOSITORY_URL Greywind
 cd Greywind
 git lfs install --local
 git lfs pull
@@ -59,24 +59,24 @@ git lfs ls-files
 git status --short --branch
 ```
 
-В `git lfs ls-files` звёздочка указывает на материализованный файл, дефис — на указатель. Если хранилище недоступно, закрыть Unity, проверить фильтры, доступ и квоту, затем повторить pull и fsck. Не сохранять сломанный импорт. ZIP исходников с GitHub может содержать одни указатели. При включении LFS в архивы их скачивание тоже расходует трафик.
+In `git lfs ls-files`, an asterisk indicates a materialized file, while a hyphen indicates a pointer. If the storage is unavailable, close Unity, check filters, access, and quota, then repeat pull and fsck. Do not save broken imports. A ZIP of source files from GitHub may contain only pointers. When LFS is enabled, downloading them from archives also consumes traffic.
 
-Работать с worktree по STUDY.md. После создания рабочей копии и после каждого переключения или слияния при закрытом редакторе выполнить `git lfs pull`, `git lfs fsck` и осмотреть `git lfs ls-files` в целевой папке. При разрешённой синхронизации с GitHub сначала обновить чистую course через `git pull --ff-only origin course`, затем слить локальную course в study. Не требуется создавать второй удалённый репозиторий или загружать study на сервер.
+Work with the worktree according to STUDY.md. After creating the working copy and after every switch or merge with the editor closed, execute `git lfs pull`, `git lfs fsck`, and inspect `git lfs ls-files` in the target folder. If synchronization with GitHub is permitted, first update the clean course via `git pull --ff-only origin course`, then merge the local course into study. It is not required to create a second remote repository or upload study to the server.
 
-Обычный согласованный push с настроенным pre-push передаёт нужные LFS-объекты. Не использовать массовую отправку или получение всей истории по умолчанию. Публикация, изменение remote и включение CI — отдельные действия по запросу владельца. При разрешённом CI загружать LFS только для работ Unity, например через параметр lfs у actions/checkout. Для проверки одного Markdown нет необходимости скачивать игровые ресурсы.
+A standard coordinated push with a configured pre-push transmits the required LFS objects. Do not use bulk sending or fetching of the entire history by default. Publication, remote changes, and CI enablement are separate actions upon the owner's request. If CI is permitted, download LFS only for Unity work, for example, via the lfs parameter in actions/checkout. To check a single Markdown file, there is no need to download game resources.
 
-## Расход и приёмка
+## Consumption and Acceptance Testing
 
-По документации GitHub на момент подготовки для GitHub Free включены 10 GiB хранения и 10 GiB месячного трафика LFS. Уточнить тариф и расход владельца в Billing & licensing. Платное хранение учитывается по времени. Новая изменённая бинарная версия считается целиком. Скачивание, в том числе в Actions, расходует трафик владельца. Текущий размер файлов в HEAD не равен всей истории хранения.
+According to GitHub documentation at the time of preparation for GitHub Free, 10 GiB of storage and 10 GiB of monthly LFS traffic are included. Clarify the owner's plan and consumption in Billing & licensing. Paid storage is accounted for by time. A new modified binary version is considered in its entirety. Downloading, including in Actions, consumes the owner's traffic. The current file size in HEAD is not equal to the entire storage history.
 
-Пример. Десять разных сохранённых версий VAT по 200 МиБ займут около 1,95 ГиБ. Пять чистых загрузок набора в 600 МиБ дадут около 2,93 ГиБ трафика. Для экономии хранить генератор и один маленький эталон, избегать частого перезапекания всех сцен. Если исключены доплаты, владельцу стоит проверить нулевой бюджет LFS с блокировкой сверхлимита. Удаление бюджета не означает запрета расходов.
+Example. Ten different saved versions of VAT at 200 MiB each will occupy about 1.95 GiB. Five clean downloads of a 600 MiB set will result in about 2.93 GiB of traffic. To save, store the generator and one small reference; avoid frequent rebaking of all scenes. If extra charges are excluded, the owner should check the zero LFS budget with over-limit blocking. Removing the budget does not mean a ban on expenses.
 
-Перед выпуском отдельно проверить клонирование согласованного источника и доступность импортируемых ресурсов из новой папки без готовой Library. Если GitHub-проверки не было, указать это. Не обещать восстановление квоты после удаления ветки или обычного git rm.
+Before release, separately check cloning from the coordinated source and the availability of imported resources from the new folder without a ready Library. If there was no GitHub check, specify this. Do not promise quota restoration after deleting a branch or a standard git rm.
 
-## Источники
+## Sources
 
-- [Тарификация и квоты GitHub](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
-- [Правила отслеживания](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)
-- [Совместная работа с LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/collaboration-with-git-large-file-storage)
-- [LFS в архивах исходников](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository)
+- [GitHub Pricing and Quotas](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
+- [Tracking Rules](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)
+- [Collaborating with LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/collaboration-with-git-large-file-storage)
+- [LFS in source archives](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository)
 - [Git worktree](https://git-scm.com/docs/git-worktree)

@@ -1,26 +1,28 @@
-# L25 · HarbourCrowd — задание автору
+# L25 · HarbourCrowd — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/25_HarbourCrowd.md). Понятийные зависимости — 07 21 22 24. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/25_HarbourCrowd.md). Related concepts come from 07 21 22 24. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-При каком количестве видимых жителей становится выгодным упрощённое представление? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — матрица режимов, расчёт памяти, запись смены уровня и рекомендация по дистанциям.
+At what number of visible residents does a simplified representation become advantageous? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — Mode matrix, memory calculation, level change recording, and distance recommendations.
 
-Дать запись без требования решения 24, тестовый меш, скелетные клипы и миниатюрную VAT с известными точками. Заранее проверить запекатель, изолировать ошибки импорта от кода выборки. Старт рисует скелетную модель.
+## Implementation
 
-- Основной путь — `Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity`. Папка задачи — `Assets/Course/06_Crowds/25_HarbourCrowd/`. Короткий код записи Hub — `L25`.
-- Ориентиры по файлам — `CrowdPose.hlsl + CrowdView.cs`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов C# + HLSL + Graph. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [14 · GPU Resident Drawer](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer) · [16 · Graphics.RenderMeshIndirect](https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/graphics/rendermeshindirect) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api) · [19 · Animated Crowd Rendering](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering).
+Provide a recording that works without the learner's solution to L24, a test mesh, skeletal clips, and a miniature VAT with known points. Pre-verify the baker, isolate import errors from the sampling code. The starter scene renders the skinned model.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity`. Task folder — `Assets/Course/06_Crowds/25_HarbourCrowd/`. Hub entry ID — `L25`.
+- Suggested files — `CrowdPose.hlsl + CrowdView.cs`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (C# + HLSL + Graph). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [14 · GPU Resident Drawer](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer) · [16 · Graphics.RenderMeshIndirect](https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/graphics/rendermeshindirect) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api) · [19 · Animated Crowd Rendering](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L25. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L25-A подготовь контролируемый вход и измеримый результат. У тестовых вершин совпадают исходная поза и восстановленная VAT в заданном допуске. ID и фаза сохраняются при цикле переходов. Нет повторных игровых событий. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L25-B проводится по записи или вручную. При замене модели стопы не скользят заметно сильнее базовой записи. Границы включают крайние позы. Ускорение проверено по полному кадру. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Кадры распадаются на шипы. Проверить порядок вершин, индекс строки, линейный импорт и отсутствие сжатия или mip-уровней у данных. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «При каких клипах, мешах и размерах толпы память VAT перевесит выигрыш?» Не клади решение в лист. Заполни Evidence/L25.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L25. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L25-A. For test vertices, the baseline pose and restored VAT match within the given tolerance. ID and phase are preserved during transition cycles. No duplicate game events occur. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L25-B manually or from a recording. When replacing the model, feet do not slide significantly more than the baseline recording. Boundaries include extreme poses. Acceleration is verified over a full frame. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. Frames break into spikes. Check vertex order, row index, linear import, and the absence of compression or mip-levels in the data. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “At what clips, meshes, and crowd sizes does VAT memory outweigh the gains?” Keep the answer out of the worksheet. Complete Evidence/L25.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

@@ -1,26 +1,26 @@
-# Требования к курсу
+# Course Requirements
 
-**REQ11.** Предусмотреть GitHub с Git LFS с первого коммита ресурсов. Политика и контрольные команды — [GIT_LFS.md](GIT_LFS.md).
+**REQ11.** Provide GitHub with Git LFS starting from the first resource commit. Policy and control commands — [GIT_LFS.md](GIT_LFS.md).
 
-## Результаты
+## Results
 
-| ID | Проверяемая цель | Связь |
+| ID | Verified Goal | Link |
 |---|---|---|
-| REQ01 | Один проект Unity 7 Alpha с URP, автономным запуском каждой темы и каталогом. Чистая версия открывается после клонирования. | S00, S01, R01 выпуска |
-| REQ02 | Учащийся объясняет преобразования, свет, текстуры, проходы и диагностику. Для базовых примеров сопоставляет HLSL, граф, сгенерированный код и время. | L01–08 |
-| REQ03 | Реальный облёт оригинальной ретро-CGI сцены. Проверяются процедурные поверхности, отражения, слои воздуха, небо и вода. | L09–12 |
-| REQ04 | PS1 и PS2 имеют самостоятельные настройки. Артефакты PS1 можно изолировать. Прыжок повторяемый. | L13–15 |
-| REQ05 | Органичная прибрежная среда с лесом, скалами, ручьём, снегом и пещерой. Уступы читаются в движении. | L16–19 |
-| REQ06 | Уровни геометрии и шейдеров, большие группы объектов, вычислительное отсечение, подгрузка, точность. | L20–23 |
-| REQ07 | Нагрузка поведения, анимации и визуализации измеряется раздельно. Событие у маяка не зависит от камеры. | L24–25 |
-| REQ08 | Нейтральный кадр, четыре независимых профиля и один итоговый авторский маршрут с измерениями. | L26 |
-| REQ09 | Исходный пример всегда запускается, подсказки раскрываются постепенно. Work и журнал учащегося переживают обновление. | Все уроки, пилот, выпуск |
-| REQ10 | Материалы оригинальны либо разрешены к распространению. Сборка воспроизводима, ограничения зафиксированы. | ASSETS, G01–07, выпуск |
+| REQ01 | One Unity 7 Alpha project with URP, independent execution of each topic and directory. A clean version opens after cloning. | S00, S01, R01 release |
+| REQ02 | The student explains transformations, lighting, textures, passes, and diagnostics. For basic examples, maps HLSL, graph, generated code, and time. | L01–08 |
+| REQ03 | Real flythrough of the original retro-CGI scene. Procedural surfaces, reflections, air layers, sky, and water are verified. | L09–12 |
+| REQ04 | PS1 and PS2 have independent settings. PS1 artifacts can be isolated. The jump is repeatable. | L13–15 |
+| REQ05 | Organic coastal environment with forest, rocks, stream, snow, and a cave. Ledges are readable in motion. | L16–19 |
+| REQ06 | Geometry and shader levels, large object groups, computational culling, loading, precision. | L20–23 |
+| REQ07 | Behavior, animation, and visualization load are measured separately. The lighthouse event is independent of the camera. | L24–25 |
+| REQ08 | Neutral frame, four independent profiles, and one final author's route with measurements. | L26 |
+| REQ09 | The Baseline example always runs, hints are revealed gradually. Work and the student's log survive the update. | All lessons, pilot, release |
+| REQ10 | Materials are original or licensed for distribution. The build is reproducible, constraints are fixed. | ASSETS, G01–07, release |
 
-## Учебные ориентиры
+## Learning Milestones
 
-Базовый уровень — программист Unity со знанием C#. Не тратить часы на синтаксис условий и циклов. Объяснять различия исполнения на CPU и GPU, численные ограничения, порядок стадий, параллельность и стоимость доступа к памяти. Основы давать от понятной задачи к наблюдаемой картинке.
+Baseline level — a Unity programmer with knowledge of C#. Do not spend hours on condition and loop syntax. Explain the differences in CPU and GPU execution, numerical constraints, stage order, parallelism, and memory access costs. Provide fundamentals from a clear task to the observed image.
 
-Время разработки и подготовки графики не входит в 96 часов. Пропорции практики HLSL и Graph ориентировочные. В основах 80/20, процедурной графике и CGI 60/40, консолях 70/30, окружении 30/70, больших сценах 80/20, GPU-анимации 90/10. Практика C#, дизайн и измерения входят в занятия. Не дублировать вычислительные ядра узлами ради пропорции.
+Graphics development and preparation time is not included in the 96 hours. HLSL and Graph practice proportions are approximate. In fundamentals, it is 80/20; in procedural graphics and CGI, 60/40; in consoles, 70/30; in environment, 30/70; in large scenes, 80/20; in GPU animation, 90/10. C# practice, design, and measurements are included in the sessions. Do not duplicate computational cores with nodes just for the sake of proportion.
 
-Обязательны один учебный проект, материалы для самостоятельной работы и измерения. За рамками — готовая RPG, полноценная разработка ИИ, перенос в действующую игру, точная эмуляция консолей и физически полная модель океана. Совместимость с проектом на Unity 6 проверяется отдельно для каждой переносимой части.
+One educational project, materials for independent work, and measurements are mandatory. Out of scope — a finished RPG, full-scale AI development, porting to a live game, precise console emulation, and a physically complete ocean model. Compatibility with a Unity 6 project is verified separately for each portable part.

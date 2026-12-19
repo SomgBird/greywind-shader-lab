@@ -1,72 +1,72 @@
-# 25. Сколько стоит толпа
+# 25. The Cost of a Crowd
 
-[Массовые NPC](../COURSE.md) · 5 ч · C# + HLSL + Graph  
-Полезная подготовка — [07](../Lessons/07_Wind.md) · [21](../Lessons/21_ForestScale.md) · [22](../Lessons/22_GrassCompute.md) · [24](../Lessons/24_PortSimulation.md)
+[NPC Crowds](../COURSE.md) · 5 h · C# + HLSL + Graph<br>
+Suggested preparation — [07](../Lessons/07_Wind.md) · [21](../Lessons/21_ForestScale.md) · [22](../Lessons/22_GrassCompute.md) · [24](../Lessons/24_PortSimulation.md)
 
-**При каком количестве видимых жителей становится выгодным упрощённое представление?**
+**At what number of visible residents does a simplified representation become advantageous?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Скелетная анимация сохраняет гибкость. VAT хранит запечённые позиции вершин по кадрам. Размер данных зависит от числа вершин, кадров, каналов и формата. Смена представления требует общей фазы и стабильного ID. Упрощённый меш с другим порядком вершин требует своего соответствия данным.
+Skeletal animation preserves flexibility. VAT stores baked vertex positions per frame. Data size depends on the number of vertices, frames, channels, and format. Switching representations requires a common phase and a stable ID. A simplified mesh with a different vertex order requires its own data mapping.
 
-## Исходная сцена
+## Starting scene
 
-Один персонаж, клипы ходьбы и ожидания, маленькая тестовая VAT, запекатель и запись из порта. Пресеты ближнего, среднего и дальнего вида. Можно воспроизводить одну запись без симуляции.
+One character, walk and wait clips, a small test VAT, a baker, and a recording from the port. Presets for near, medium, and far views. One recording can be played back without simulation.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:45 | Для каждой нагрузки запустить пустой порт, симуляцию без моделей, запись с моделями и полную систему. Воспроизведение повторить в фиксированной позе. |
-| 0:45–2:15 | Рассчитать память VAT. Связать индекс вершины и кадра с данными позиции, добавить интерполяцию, ориентацию и цвет экземпляра. Проверить нормали и тени. |
-| 2:15–4:00 | Сравнить скелет, VAT и дальний силуэт. Сохранить фазу шага, добавить разные пороги входа и выхода. Удержать важного NPC в требуемом качестве. |
-| 4:00–5:00 | Выполнить повторные замеры на 100, 500 и 2 000 NPC. Разделить время обновления, анимации и GPU по маркерам. Показать допустимую плотность в целевой камере. |
+| 0:00–0:45 | For each load, run an empty port, a simulation without models, a recording with models, and the full system. Repeat playback in a fixed pose. |
+| 0:45–2:15 | Calculate VAT memory. Map vertex and frame indices to position data, add interpolation, orientation, and instance color. Verify normals and shadows. |
+| 2:15–4:00 | Compare the skeleton, VAT, and far silhouette. Save the step phase, add different entry and exit thresholds. Maintain important NPCs at the required quality. |
+| 4:00–5:00 | Perform repeated measurements for 100, 500, and 2,000 NPCs. Split update, animation, and GPU time by markers. Show the permissible density in the target camera. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] У тестовых вершин совпадают исходная поза и восстановленная VAT в заданном допуске. ID и фаза сохраняются при цикле переходов. Нет повторных игровых событий.
-- [ ] При замене модели стопы не скользят заметно сильнее базовой записи. Границы включают крайние позы. Ускорение проверено по полному кадру.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] For test vertices, the baseline pose and restored VAT match within the given tolerance. ID and phase are preserved during transition cycles. No duplicate game events occur.
+- [ ] When replacing the model, feet do not slide significantly more than the baseline recording. Boundaries include extreme poses. Acceleration is verified over a full frame.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Матрица режимов, расчёт памяти, запись смены уровня и рекомендация по дистанциям.
+Mode matrix, memory calculation, level change recording, and distance recommendations.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Как отделить время воспроизведения позы от времени принятия решения?
+How can you separate pose playback time from decision-making time?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Кадры распадаются на шипы. Проверить порядок вершин, индекс строки, линейный импорт и отсутствие сжатия или mip-уровней у данных.
+Frames break into spikes. Check vertex order, row index, linear import, and the absence of compression or mip-levels in the data.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-При каких клипах, мешах и размерах толпы память VAT перевесит выигрыш?
+At what clips, meshes, and crowd sizes does VAT memory outweigh the gains?
 
-## Материалы
+## Resources
 
 [14 · GPU Resident Drawer](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer) · [16 · Graphics.RenderMeshIndirect](https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/graphics/rendermeshindirect) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api) · [19 · Animated Crowd Rendering](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-2-animated-crowd-rendering)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

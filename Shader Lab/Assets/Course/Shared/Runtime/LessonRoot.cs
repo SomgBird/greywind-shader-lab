@@ -167,8 +167,8 @@ namespace Greywind
                 }
                 if (key.f9Key.wasPressedThisFrame)
                 {
-                    try { Capture(); notice = "Кадр сохранён"; }
-                    catch (Exception ex) { Debug.LogException(ex); notice = "Ошибка записи"; }
+                    try { Capture(); notice = "Frame saved"; }
+                    catch (Exception ex) { Debug.LogException(ex); notice = "Save failed"; }
                 }
             }
             if (!Clock.Paused) remainder += Math.Min(.1, Time.unscaledDeltaTime);
@@ -177,9 +177,9 @@ namespace Greywind
                 remainder -= Dt;
                 Step(move);
             }
-            string mode = PlayingBack ? "повтор" : Recording ? "запись" : View == Walk ? "берег" : views[View].name;
-            string contact = LastContact == Contact.Takeoff ? "отрыв" : LastContact == Contact.Landing ? "контакт" : "";
-            overlay.Show($"S01    /    {(VariantB ? "B" : "A")}     {mode}     {Clock.Seconds:F3} с     #{Clock.Tick}     seed {ExperimentClock.Seed}     {(Clock.Paused ? "пауза" : "")}   {contact}   {notice}");
+            string mode = PlayingBack ? "replay" : Recording ? "record" : View == Walk ? "shore" : views[View].name;
+            string contact = LastContact == Contact.Takeoff ? "takeoff" : LastContact == Contact.Landing ? "landing" : "";
+            overlay.Show($"S01    /    {(VariantB ? "B" : "A")}     {mode}     {Clock.Seconds:F3} s     #{Clock.Tick}     seed {ExperimentClock.Seed}     {(Clock.Paused ? "pause" : "")}   {contact}   {notice}");
         }
 
         public void ReturnToHub() => SceneManager.LoadScene(LessonCatalog.Hub);
@@ -197,7 +197,7 @@ namespace Greywind
 
         public void Replay()
         {
-            if (Track == null || Track.frames.Count != LastTick + 1) { notice = "Сначала F5"; return; }
+            if (Track == null || Track.frames.Count != LastTick + 1) { notice = "Press F5 first"; return; }
             bool b = VariantB;
             var recorded = Track;
             ResetLab();

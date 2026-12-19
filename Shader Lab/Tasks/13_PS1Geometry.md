@@ -1,26 +1,28 @@
-# L13 · PS1Geometry — задание автору
+# L13 · PS1Geometry — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/13_PS1Geometry.md). Понятийные зависимости — 02 04 06. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/13_PS1Geometry.md). Related concepts come from 02 04 06. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Почему на наклонной стене текстура изгибается по диагонали, даже если вершины стоят на месте? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — матрица из четырёх кадров и запись расхождения кромки с коллайдером.
+Why does the texture warp diagonally on a slanted wall, even if the vertices are stationary? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — A matrix of four frames and a recording of the edge discrepancy with the collider.
 
-Дать два настила с идентичным UV-покрытием, четыре комбинации переключателей и вывод контура коллайдера. Проверить поддержку интерполятора на целевом API. При отсутствии использовать ручное восстановление UV.
+## Implementation
 
-- Основной путь — `Assets/Course/03_Console/13_PS1Geometry/Scenes/PS1Geometry.unity`. Папка задачи — `Assets/Course/03_Console/13_PS1Geometry/`. Короткий код записи Hub — `L13`.
-- Ориентиры по файлам — `RetroProjection.hlsl + AffineRoad.shader`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов HLSL + Graph. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [10 · PlayStation 1 Affine Texture Mapping in Shader Code](https://danielilett.com/2021-11-06-tut5-21-ps1-affine-textures/) · [21 · PlayStation](https://www.copetti.org/writings/consoles/playstation/).
+Provide two floors with identical UV coverage, four toggle combinations, and the collider contour output. Check interpolator support on the target API. If absent, use manual UV restoration.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/03_Console/13_PS1Geometry/Scenes/PS1Geometry.unity`. Task folder — `Assets/Course/03_Console/13_PS1Geometry/`. Hub entry ID — `L13`.
+- Suggested files — `RetroProjection.hlsl + AffineRoad.shader`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (HLSL + Graph). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [10 · PlayStation 1 Affine Texture Mapping in Shader Code](https://danielilett.com/2021-11-06-tut5-21-ps1-affine-textures/) · [21 · PlayStation](https://www.copetti.org/writings/consoles/playstation/).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L13. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L13-A подготовь контролируемый вход и измеримый результат. При нулевой привязке и корректных UV результат совпадает с базовым. Изменение визуальной сетки не сдвигает точки контакта при воспроизведении. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L13-B проводится по записи или вручную. На редком меше видно искажение при выключенной привязке. Учащийся отделяет его от дрожания контура и сравнивает плотный меш. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. У ближней плоскости появляются длинные шипы. Проверить w до деления и обработку вершин позади камеры. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «На каких объектах побережья можно усилить привязку без ущерба прыжкам?» Не клади решение в лист. Заполни Evidence/L13.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L13. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L13-A. With zero snapping and correct UVs, the result matches the Baseline. Changing the visual grid does not shift contact points during playback. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L13-B manually or from a recording. Distortion is visible on the sparse mesh when snapping is disabled. The student separates it from contour jitter and compares it with a dense mesh. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. Long spikes appear near the near plane. Check w before division and the handling of vertices behind the camera. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “On which coastal objects can snapping be increased without compromising jumps?” Keep the answer out of the worksheet. Complete Evidence/L13.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

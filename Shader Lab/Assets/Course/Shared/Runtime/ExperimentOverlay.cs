@@ -91,7 +91,7 @@ namespace Greywind
             LabUI.Panel(surface, LabUI.Sand, 24, 20, 5, 42);
             status = LabUI.Label(surface, "", 46, 20, 865, 42, 19, LabUI.Paper, true);
             LabUI.Panel(surface, LabUI.Ink, 24, 654, 1232, 46);
-            LabUI.Label(surface, "1 / 2  A / B     C  камера     P  пауза     .  шаг     R  сброс     F5  запись     F6  повтор     F9  кадр     H  панель     Esc  меню",
+            LabUI.Label(surface, "1 / 2  A / B     C  camera     P  pause     .  step     R  reset     F5  record     F6  replay     F9  capture     H  HUD     Esc  menu",
                 26, 654, 1228, 46, 18, LabUI.Paper, false, TextAnchor.MiddleCenter);
         }
         public void Show(string text) => status.text = text;

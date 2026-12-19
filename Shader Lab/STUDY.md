@@ -1,38 +1,38 @@
-# Памятка учащемуся
+# Study guide
 
-[Git LFS и GitHub](GIT_LFS.md). В новой рабочей копии и после каждого слияния до открытия Unity выполни git lfs pull, git lfs fsck и проверь git lfs ls-files. Текстовые Work и .meta храни в Git, записи — локально в Study/Lxx/Raw.
+[Git LFS and GitHub](GIT_LFS.md). In a new working copy and after every merge before opening Unity, run `git lfs pull`, `git lfs fsck`, and check `git lfs ls-files`. Store text Work and .meta files in Git, and records locally in Study/Lxx/Raw.
 
-После первой проверенной версии учебного проекта сохрани чистое состояние в Git на ветке course. Если используется существующий репозиторий, сначала уточни названия веток и сделай контрольный коммит своих правок. Один репозиторий и две рабочие копии дают независимые состояния одного и того же проекта.
+After the first verified version of the training project, save the clean state in Git on the course branch. If using an existing repository, first clarify the branch names and make a commit of your changes. One repository and two working copies provide independent states of the same project.
 
-## Первый запуск
+## First Run
 
-Закрой Unity перед копированием или переключением веток. Если курс уже зафиксирован в course, а ветки study ещё нет, из корня чистой копии выполни следующие команды.
+Close Unity before copying or switching branches. If the course is already committed to course, but the study branch does not exist yet, run the following commands from the root of the clean copy.
 
 ```bash
 git status --short --branch
 git worktree add -b study ../Greywind-Study course
 ```
 
-Если study уже есть, но ещё не открыта в worktree, используй `git worktree add ../Greywind-Study study`. Каждый каталог открывается в одной и той же версии Unity со своим Library. Можно обходиться одной рабочей копией и переключать ветки при закрытом редакторе.
+If study already exists but is not yet open in a worktree, use `git worktree add ../Greywind-Study study`. Each directory opens in the same version of Unity with its own Library. You can get by with one working copy and switch branches while the editor is closed.
 
-## Работа над темой
+## Working on a Topic
 
-После установки темы в ветке `study` останови Play, сохрани правки и выдели в Project файл исходной сцены из `Scenes`. Выбери **Greywind → Study → Create Work from selected scene**. Пункт доступен для SceneAsset. Команда проверит текущую ветку через Git и статус установки в каталоге. Открой выделенную копию `Work/Scenes/…` напрямую. Hub продолжает запускать оригинал. Для L01 выбери [FirstFrame](Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity).
+After setting up the topic in the `study` branch, stop Play, save changes, and select the Baseline scene file from `Scenes` in the Project window. Select **Greywind → Study → Create Work from selected scene**. This option is available for SceneAsset. The command checks the current branch via Git and the setup status in the directory. Open the selected copy `Work/Scenes/…` directly. Hub continues to run the Baseline. For L01, select [FirstFrame](Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity).
 
-В Work попадают локальные сцены, префабы, материалы, текстовые настройки, ShaderLab, Graph, Sub Graph, HLSL и compute. Команда создаёт новые GUID, перенаправляет ссылки и пути к локальным файлам и добавляет к имени ShaderLab префикс `Work/NN_Slug/`. Относительные include сохраняют структуру папок. Общие данные, текстуры, LFS, Tests, Reference и C# остаются исходными. Отдельный тип C#, префиксы функций и особые связи конкретной темы проверяй по её листу. При повторной попытке существующая папка Work сохраняется, создание останавливается.
+Local scenes, prefabs, materials, text settings, ShaderLab, Graph, Sub Graph, HLSL, and compute are moved into Work. The command creates new GUIDs, redirects links and paths to local files, and adds the prefix `Work/NN_Slug/` to the ShaderLab name. Relative includes preserve the folder structure. Shared data, textures, LFS, Tests, Reference, and C# remain Baseline. Check the specific topic's worksheet for the separate C# type, function prefixes, and special links. If you try again, the existing Work folder is preserved, and creation stops.
 
-1. В study открой исходную сцену и проверь базу. В папке темы создай Work через Editor. Скопируй изменяемые материалы, шейдеры, подграфы, настройки и сцену средствами Unity с новыми GUID. Проверь копии внутренних ссылок. Общие ресурсы оставь для чтения.
-2. Измени внутреннее имя копии ShaderLab и префиксы изменяемых функций там, где возможен конфликт. При изменении исходников C# не дублируй одноимённые типы в одной сборке. Создай отдельный тип в собственном пространстве имён, обнови привязки. Изменяемые файлы .hlsl подключи явно из Work. Убедись, что исходная сцена не изменилась.
-3. Сделай прогноз, меняй один фактор, сопоставляй кадры. Сохрани `Study/Lxx/NOTE.md` по [форме](Templates/NOTE.md) и личный [трекер](Templates/STUDY_PROGRESS.md). Проверь git status и зафиксируй Work вместе с .meta и заметками. Не игнорируй Study или Work в этой ветке.
-4. Проси наставника объяснить промежуточное значение и предложить тест. После подсказки перенеси идею на новый объект самостоятельно.
+1. In study, open the Baseline scene and check the base. Create Work in the topic folder via the Editor. Copy modifiable materials, shaders, subgraphs, settings, and the scene using Unity tools with new GUIDs. Check copies of internal links. Leave shared resources for read-only.
+2. Change the internal name of the ShaderLab copy and the prefixes of modifiable functions where conflicts are possible. When modifying C# Baseline files, do not duplicate same-named types in one build. Create a separate type in its own namespace and update bindings. Explicitly link modifiable .hlsl files from Work. Ensure the Baseline scene has not changed.
+3. Make a prediction, change one factor, and compare frames. Save `Study/Lxx/NOTE.md` according to the [form](Templates/NOTE.md) and your personal [tracker](Templates/STUDY_PROGRESS.md). Check git status and commit Work along with .meta and notes. Do not ignore Study or Work in this branch.
+4. Ask the mentor to explain an intermediate value and suggest a test. After the hint, move the idea to a new object independently.
 
-## Обновление из локальной ветки course
+## Updating from local course branch
 
-В study при закрытом редакторе и сохранённых изменениях проверь состояние и выполни слияние.
+In study, with the editor closed and changes saved, check the status and perform a merge.
 
 ```bash
 git status --short --branch
 git merge course
 ```
 
-Слияние сохраняет две ветки. Конфликт возможен, особенно в общих настройках. Не заменяй целиком свои сцены или .meta. При конфликте выясни, каким объектам принадлежат GUID. При необходимости прерви незавершённое слияние командой `git merge --abort` до ручного переноса в отдельной копии. Проверь импорт, исходную сцену и своё решение после обновления. Не объединяй study обратно в чистый курс.
+The merge preserves both branches. Conflicts are possible, especially in shared settings. Do not replace your scenes or .meta files entirely. In case of a conflict, determine which objects the GUIDs belong to. If necessary, abort the unfinished merge with the `git merge --abort` command before manual transfer in a separate copy. Check the import, Baseline scene, and your solution after the update. Do not merge study back into the clean course.

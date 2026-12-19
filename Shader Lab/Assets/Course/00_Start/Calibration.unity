@@ -1310,7 +1310,7 @@ GameObject:
   m_Component:
   - component: {fileID: 374933203}
   m_Layer: 0
-  m_Name: "\u0413\u043B\u0443\u0431\u0438\u043D\u0430"
+  m_Name: "Depth"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2877,7 +2877,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1805236618}
   m_Layer: 0
-  m_Name: "\u0428\u043A\u0430\u043B\u0430"
+  m_Name: "Scale"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

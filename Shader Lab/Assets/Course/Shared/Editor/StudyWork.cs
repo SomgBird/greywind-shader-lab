@@ -35,7 +35,7 @@ namespace Greywind.Editor
             var catalog = JsonUtility.FromJson<LessonCatalog>(File.ReadAllText(LessonCatalog.Start + "Catalog.json"));
             if (git.ExitCode != 0 || branch != "study" || !catalog.entries.Exists(e => e.installed && e.scene == source))
             {
-                Debug.LogWarning("Выберите установленную исходную сцену в ветке study.");
+                Debug.LogWarning("Select an installed baseline scene on the study branch.");
                 return;
             }
             var copy = CopyScene(source);
@@ -52,7 +52,7 @@ namespace Greywind.Editor
             string topic = scene.Substring(0, split);
             string work = topic + "/Work";
             if (Directory.Exists(work) || File.Exists(work + ".meta"))
-                throw new IOException("Work уже существует. Копии и исходные данные сохранены.");
+                throw new IOException("Work already exists. Existing copies and source files are unchanged.");
             // Include local HLSL and graph inputs even when the importer omits them from GetDependencies.
             var sources = AssetDatabase.FindAssets("", new[] { topic })
                 .Select(AssetDatabase.GUIDToAssetPath)
@@ -62,7 +62,7 @@ namespace Greywind.Editor
             if (!sources.ContainsKey(scene)) throw new IOException(scene);
             foreach (string path in sources.Keys)
                 if (path.EndsWith(".asset") && File.ReadLines(path).FirstOrDefault()?.StartsWith("%YAML") != true)
-                    throw new IOException("Требуется текстовый .asset: " + path);
+                    throw new IOException("Expected a text-based .asset file: " + path);
             if (string.IsNullOrEmpty(AssetDatabase.CreateFolder(topic, "Work"))) throw new IOException(work);
             try
             {
@@ -94,7 +94,7 @@ namespace Greywind.Editor
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 var unresolved = AssetDatabase.GetDependencies(sources.Values.ToArray(), true)
                     .FirstOrDefault(sources.ContainsKey);
-                if (unresolved != null) throw new IOException("Осталась исходная ссылка " + unresolved);
+                if (unresolved != null) throw new IOException("Unresolved reference to the original asset: " + unresolved);
                 return sources[scene];
             }
             catch

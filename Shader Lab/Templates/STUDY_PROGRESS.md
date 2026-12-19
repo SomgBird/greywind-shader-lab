@@ -1,32 +1,32 @@
-# Личный прогресс
+# Personal Progress
 
-Скопировать в Study/Progress.md только в ветке study. После занятия отметить выполнение и дать ссылку на заметку.
+Copy to Study/Progress.md only in the study branch. After the lesson, mark as completed and provide a link to the note.
 
-| ID | Тема | Выполнено | Могу объяснить | Перенёс | Заметка |
+| ID | Topic | Completed | Can explain | Transferred | Note |
 | --- | --- | --- | --- | --- | --- |
-| 01 | От меша к пикселю | □ | □ | □ | — |
-| 02 | Координаты и нормали | □ | □ | □ | — |
-| 03 | Полоса прилива | □ | □ | □ | — |
-| 04 | Почему мерцает тропа | □ | □ | □ | — |
-| 05 | Сухой и мокрый сланец | □ | □ | □ | — |
-| 06 | Листва, глубина и тени | □ | □ | □ | — |
-| 07 | Ветер и приземление | □ | □ | □ | — |
-| 08 | Полноэкранный проход | □ | □ | □ | — |
-| 09 | Камень, мрамор и облака | □ | □ | □ | — |
-| 10 | Свет в предметном CGI | □ | □ | □ | — |
-| 11 | Глубина пейзажа Bryce | □ | □ | □ | — |
-| 12 | Затопленная обсерватория | □ | □ | □ | — |
-| 13 | Дрожание вершин и UV | □ | □ | □ | — |
-| 14 | Виртуальное разрешение и цвет | □ | □ | □ | — |
-| 15 | Лес начала двухтысячных | □ | □ | □ | — |
-| 16 | Мох на прибрежном уступе | □ | □ | □ | — |
-| 17 | Глубина хвойного леса | □ | □ | □ | — |
-| 18 | Море, ручей и водопад | □ | □ | □ | — |
-| 19 | Снег и подземный переход | □ | □ | □ | — |
-| 20 | Лес до горизонта | □ | □ | □ | — |
-| 21 | От тысячи до 50 тысяч деревьев | □ | □ | □ | — |
-| 22 | Отсечение травы на GPU | □ | □ | □ | — |
-| 23 | Швы и точность большого мира | □ | □ | □ | — |
-| 24 | Поведение жителей порта | □ | □ | □ | — |
-| 25 | Сколько стоит толпа | □ | □ | □ | — |
-| 26 | Целостный игровой маршрут | □ | □ | □ | — |
+| 01 | From Mesh to Pixel | □ | □ | □ | — |
+| 02 | Coordinates and Normals | □ | □ | □ | — |
+| 03 | The Tidal Zone | □ | □ | □ | — |
+| 04 | Why the Trail Shimmers | □ | □ | □ | — |
+| 05 | Dry and Wet Slate | □ | □ | □ | — |
+| 06 | Foliage, Depth and Shadows | □ | □ | □ | — |
+| 07 | Wind and Landing | □ | □ | □ | — |
+| 08 | A Full-Screen Pass | □ | □ | □ | — |
+| 09 | Stone, Marble and Clouds | □ | □ | □ | — |
+| 10 | Lighting for Product CGI | □ | □ | □ | — |
+| 11 | Landscape Depth in Bryce | □ | □ | □ | — |
+| 12 | The Flooded Observatory | □ | □ | □ | — |
+| 13 | Vertex Jitter and UVs | □ | □ | □ | — |
+| 14 | Virtual Resolution and Color | □ | □ | □ | — |
+| 15 | An Early 2000s Forest | □ | □ | □ | — |
+| 16 | Moss on a Coastal Ledge | □ | □ | □ | — |
+| 17 | Depth in a Conifer Forest | □ | □ | □ | — |
+| 18 | Sea, Stream and Waterfall | □ | □ | □ | — |
+| 19 | Snow and an Underground Passage | □ | □ | □ | — |
+| 20 | Forest to the Horizon | □ | □ | □ | — |
+| 21 | From 1,000 to 50,000 Trees | □ | □ | □ | — |
+| 22 | GPU Grass Culling | □ | □ | □ | — |
+| 23 | Seams and Precision in Large Worlds | □ | □ | □ | — |
+| 24 | Port Residents and Their Behavior | □ | □ | □ | — |
+| 25 | The Cost of a Crowd | □ | □ | □ | — |
+| 26 | A Continuous Gameplay Route | □ | □ | □ | — |

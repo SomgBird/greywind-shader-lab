@@ -20,7 +20,7 @@ namespace Greywind.Editor
             var enabled = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             var catalog = JsonUtility.FromJson<LessonCatalog>(File.ReadAllText(LessonCatalog.Start + "Catalog.json"));
             if (enabled.FirstOrDefault() != LessonCatalog.Hub || !enabled.Contains(LessonCatalog.Calibration) ||
-                catalog.entries.Count != 26) throw new BuildFailedException("Проверьте Hub, Calibration и каталог.");
+                catalog.entries.Count != 26) throw new BuildFailedException("Check Hub, Calibration and the catalog.");
             catalog.Validate(enabled.Contains);
             foreach (var entry in catalog.entries)
                 if (!File.Exists(entry.sheet) || entry.installed && !File.Exists(entry.scene))

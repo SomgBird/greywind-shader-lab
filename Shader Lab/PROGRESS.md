@@ -1,44 +1,44 @@
-# Состояние разработки
+# Development status
 
-Среда S00 и оснастка S01 проверены 16.12.2026. L01 прошёл приёмку 19.12.2026. Следующая задача — L02. Учащийся ведёт личные записи отдельно. Порядок работ определяет ROADMAP.md.
+S00 and S01 were verified on 2026-12-16. L01 passed acceptance testing on 2026-12-19. The [English translation](Evidence/English.md) passed regression testing. L02 is next. Learners keep their own notes separately. Follow ROADMAP.md for the order of work.
 
-Статусы — TODO, DOING, WAITING, REVIEW, DONE. DONE предполагает прохождение авторских критериев и ссылку на доказательства. WAITING требует причины, сохранённых результатов и команды или действия для продолжения. Потеря доступности редактора не превращает непроверенные результаты в успешные.
+Use TODO, DOING, WAITING, REVIEW or DONE. DONE requires meeting the authoring criteria and linking the evidence. For WAITING, give the reason, saved results and the command or action needed to resume. If the Editor becomes unavailable, outstanding checks remain unverified.
 
-| ID | Работа | Статус | Отчёт или ограничение |
+| ID | Task | Status | Report or limitation |
 | --- | --- | --- | --- |
-| S00 | Среда | DONE | [Проверки S00](Evidence/S00.md) · запуск Player подтверждён, отдельная визуальная сверка окна UNVERIFIED |
-| S01 | Оснастка | DONE | [Проверки S01](Evidence/S01.md) · 6/6, два цикла через Hub, Windows Player и кадры A/B |
-| L01 | От меша к пикселю | DONE | [Проверки L01](Evidence/L01.md) · 10/10, Player, Frame Debugger, Work и диагностика |
-| L02 | Координаты и нормали | TODO | — |
-| L03 | Полоса прилива | TODO | — |
-| L04 | Почему мерцает тропа | TODO | — |
-| L05 | Сухой и мокрый сланец | TODO | — |
-| L06 | Листва, глубина и тени | TODO | — |
-| L07 | Ветер и приземление | TODO | — |
-| L08 | Полноэкранный проход | TODO | — |
-| G01 | Основы графики | TODO | — |
-| L09 | Камень, мрамор и облака | TODO | — |
-| L10 | Свет в предметном CGI | TODO | — |
-| L11 | Глубина пейзажа Bryce | TODO | — |
-| L12 | Затопленная обсерватория | TODO | — |
-| G02 | RetroCGI и Bryce | TODO | — |
-| L13 | Дрожание вершин и UV | TODO | — |
-| L14 | Виртуальное разрешение и цвет | TODO | — |
-| L15 | Лес начала двухтысячных | TODO | — |
-| G03 | PS1 и PS2 | TODO | — |
-| L16 | Мох на прибрежном уступе | TODO | — |
-| L17 | Глубина хвойного леса | TODO | — |
-| L18 | Море, ручей и водопад | TODO | — |
-| L19 | Снег и подземный переход | TODO | — |
-| G04 | Природа Greywind | TODO | — |
-| L20 | Лес до горизонта | TODO | — |
-| L21 | От тысячи до 50 тысяч деревьев | TODO | — |
-| L22 | Отсечение травы на GPU | TODO | — |
-| L23 | Швы и точность большого мира | TODO | — |
-| G05 | Большие сегменты | TODO | — |
-| L24 | Поведение жителей порта | TODO | — |
-| L25 | Сколько стоит толпа | TODO | — |
-| G06 | Массовые NPC | TODO | — |
-| L26 | Целостный игровой маршрут | TODO | — |
-| G07 | Итоговый маршрут | TODO | — |
-| R01 | Выпуск | TODO | — |
+| S00 | Environment | DONE | [S00 checks](Evidence/S00.md) · Player launch confirmed, separate visual inspection of the window UNVERIFIED |
+| S01 | Tooling | DONE | [S01 checks](Evidence/S01.md) · 6/6, two cycles through Hub, Windows Player and A/B frames |
+| L01 | From Mesh to Pixel | DONE | [L01 checks](Evidence/L01.md) · 10/10, Player, Frame Debugger, Work and diagnostics |
+| L02 | Coordinates and Normals | TODO | — |
+| L03 | The Tidal Zone | TODO | — |
+| L04 | Why the Trail Shimmers | TODO | — |
+| L05 | Dry and Wet Slate | TODO | — |
+| L06 | Foliage, Depth and Shadows | TODO | — |
+| L07 | Wind and Landing | TODO | — |
+| L08 | A Full-Screen Pass | TODO | — |
+| G01 | Graphics Fundamentals | TODO | — |
+| L09 | Stone, Marble and Clouds | TODO | — |
+| L10 | Lighting for Product CGI | TODO | — |
+| L11 | Landscape Depth in Bryce | TODO | — |
+| L12 | The Flooded Observatory | TODO | — |
+| G02 | Retro CGI and Bryce | TODO | — |
+| L13 | Vertex Jitter and UVs | TODO | — |
+| L14 | Virtual Resolution and Color | TODO | — |
+| L15 | An Early 2000s Forest | TODO | — |
+| G03 | PS1 and PS2 | TODO | — |
+| L16 | Moss on a Coastal Ledge | TODO | — |
+| L17 | Depth in a Conifer Forest | TODO | — |
+| L18 | Sea, Stream and Waterfall | TODO | — |
+| L19 | Snow and an Underground Passage | TODO | — |
+| G04 | Greywind Environments | TODO | — |
+| L20 | Forest to the Horizon | TODO | — |
+| L21 | From 1,000 to 50,000 Trees | TODO | — |
+| L22 | GPU Grass Culling | TODO | — |
+| L23 | Seams and Precision in Large Worlds | TODO | — |
+| G05 | Large World Sections | TODO | — |
+| L24 | Port Residents and Their Behavior | TODO | — |
+| L25 | The Cost of a Crowd | TODO | — |
+| G06 | NPC Crowds | TODO | — |
+| L26 | A Continuous Gameplay Route | TODO | — |
+| G07 | Final Route | TODO | — |
+| R01 | Release | TODO | — |

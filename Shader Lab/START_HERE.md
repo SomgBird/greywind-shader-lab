@@ -1,29 +1,29 @@
-# Стартовые запросы для агента
+# Initial prompts for the agent
 
-Прежде чем открыть проект в Unity, добавь к запросу S00 указание следовать [GIT_LFS.md](GIT_LFS.md), настроить локальные фильтры и проверить атрибуты. Настройки для GitHub уже включены в комплект. Публикация не требуется.
+Before opening the project in Unity, add an instruction to S00 to follow [GIT_LFS.md](GIT_LFS.md), configure local filters, and verify attributes. GitHub settings are already included in the kit. Publication is not required.
 
-## Первая сессия
+## First session
 
-Скопируй следующий абзац.
+Copy the following paragraph.
 
-> Прочитай AGENTS.md, REQUIREMENTS.md, BOOTSTRAP.md и текущие PROGRESS.md и HANDOFF.md. Мы создаём один самостоятельный учебный проект Greywind Shader Lab в Unity 7 Alpha. Выполни S00 по BOOTSTRAP.md. Работай в выделенном учебном репозитории. Сначала проверь редактор, URP, пакеты, Git и уже существующие файлы. Сохрани их, подними минимальную рабочую сцену, проверь импорт и сборку Player, запиши реальные версии и доказательства. При недоступности редактора подготовь независящие части, честно зафиксируй ограничение и точный следующий шаг. Не заполняй решения учащегося. Заверши обновлением статуса и передачи работы.
+> Read AGENTS.md, REQUIREMENTS.md, BOOTSTRAP.md and the current PROGRESS.md and HANDOFF.md. We are creating one standalone educational project, Greywind Shader Lab, in Unity 7 Alpha. Execute S00 according to BOOTSTRAP.md. Work in a dedicated educational repository. First, verify the editor, URP, packages, Git, and existing files. Save them, set up a minimal working test scene, verify the import and Player build, and record the actual versions and evidence. If the editor is unavailable, prepare independent parts, honestly log the limitation, and the exact next step. Do not fill in the student's solutions. Finish by updating the status and handing off the work.
 
-## Продолжить после перерыва
+## Continue after a break
 
-> Прочитай AGENTS.md и HANDOFF.md. Сверь активный ID со статусом и фактическими файлами. Подними только документы этого шага. Закончи текущую часть или следующий доступный шаг из ROADMAP.md. Выполни применимые проверки, сохрани отчёт и следующий ID. Не меняй Work и учебную ветку.
+> Read AGENTS.md and HANDOFF.md. Cross-reference the active ID with the status and actual files. Pull only the documents for this step. Finish the current part or the next available step from ROADMAP.md. Perform applicable checks, save the report, and the next ID. Do not change Work or the educational branch.
 
-## Пилот после готовности S01
+## Pilot after S01 readiness
 
-> Реализуй L01, L02 и L03 последовательно. Для каждой используй одноимённые файлы Tasks и Lessons. После каждой выполни приёмку и сохрани отдельный отчёт. Проверь на изолированной копии создание Work, самостоятельную правку, сравнение с исходным вариантом, повторный вход и восстановление материалов. Прежде чем тиражировать структуру, запиши проблемы пилота.
+> Implement L01, L02, and L03 sequentially. For each, use the identically named Tasks and Lessons files. After each, perform acceptance testing and save a separate report. Verify on an isolated copy the creation of Work, independent editing, comparison with the Baseline, re-entry, and material recovery. Before replicating the structure, record the pilot's issues.
 
-## Выбор одной темы
+## Choose one topic
 
-> Разработай L16 по Tasks/16_RockMoss.md. Используй данные из ART.md. Проверь запуск после основ на проекте без решений L09–L15. Оставь учащемуся сам алгоритм покрытия уступа.
+> Develop L16 according to Tasks/16_RockMoss.md. Use data from ART.md. Verify the launch after the basics on a project without solutions L09–L15. Leave the cliff coverage algorithm to the student.
 
-## Независимая проверка
+## Independent verification
 
-> Проверь текущую тему с позиции нового ученика. Открой сцену напрямую, затем через Hub. Пройди лист без опоры на историю разработки. Отдели дефекты стенда от невыполненного упражнения. Дай воспроизводимые шаги для каждого дефекта и обнови доказательства. Не публикуй решение.
+> Verify the current topic from the perspective of a new student. Open the test scene directly, then via the Hub. Complete the worksheet without relying on the development history. Separate test scene defects from uncompleted exercises. Provide reproducible steps for each defect and update the evidence. Do not publish the solution.
 
-## Во время учёбы
+## During study
 
-> Я работаю в study над L03. Сейчас ожидаю ..., наблюдаю ... при значениях ... . Не изменяй проект. Сначала предложи одну диагностическую проверку и дождись моего результата.
+> I am working on L03 in study. I expected ... but observed ... with these values ... . Do not modify the project. First, suggest one diagnostic check and wait for my result.

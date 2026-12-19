@@ -22,17 +22,17 @@ namespace Greywind
                 .transform.SetParent(transform, false);
             root = Surface(transform);
             Label(root, "GREYWIND    /    SHADER LAB", 56, 32, 720, 36, 20, Sand, true);
-            Label(root, "Лаборатория графики", 54, 73, 760, 62, 46, Paper, true);
-            Label(root, "26 занятий     /     96 часов", 860, 84, 364, 40, 21, Mist, false, TextAnchor.MiddleRight);
+            Label(root, "Graphics Lab", 54, 73, 760, 62, 46, Paper, true);
+            Label(root, "26 lessons     /     96 hours", 860, 84, 364, 40, 21, Mist, false, TextAnchor.MiddleRight);
             Panel(root, Slate, 56, 162, 404, 514);
             Panel(root, Sand, 56, 162, 404, 5);
             Panel(root, new Color32(71, 96, 104, 255), 84, 450, 348, 2);
-            Label(root, "S01     /     СТАРТ", 84, 188, 352, 36, 18, Sand, true);
+            Label(root, "S01     /     START", 84, 188, 352, 36, 18, Sand, true);
             Label(root, "A / B", 324, 188, 108, 36, 18, Mist, true, TextAnchor.MiddleRight);
-            Label(root, "Калибровка", 83, 226, 352, 52, 34, Paper, true);
-            Label(root, "Сравните блеск куба и рюкзака.\nНажмите C дважды для прогулки.", 84, 284, 360, 62, 20, Mist);
-            Button(root, "Открыть стенд", 84, 368, 348, 54, OpenCalibration);
-            Label(root, "C   камера     WASD   движение\nПКМ   орбита     Пробел   прыжок\n1 / 2   A / B     P   пауза     .   шаг\nF5   запись     F6   повтор\nF9   кадр без панели     H   панель\nR   сброс     Esc   меню", 84, 442, 358, 210, 19, Paper);
+            Label(root, "Calibration", 83, 226, 352, 52, 34, Paper, true);
+            Label(root, "Check cube and pack highlights.\nPress C twice to walk.", 84, 284, 360, 62, 20, Mist);
+            Button(root, "Open Calibration", 84, 368, 348, 54, OpenCalibration);
+            Label(root, "C   camera     WASD   move\nRMB   orbit     Space   jump\n1 / 2   A / B     P   pause     .   step\nF5   record     F6   replay\nF9   clean capture     H   HUD\nR   reset     Esc   menu", 84, 442, 358, 210, 19, Paper);
             DrawPage(0);
             if (!Application.isEditor && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-greywind-export") >= 0)
                 OpenCalibration();
@@ -46,7 +46,7 @@ namespace Greywind
             int count = (lessons.entries.Count + PageSize - 1) / PageSize;
             page = (next + count) % count;
             list = Panel(root, Color.clear, 500, 162, 724, 514).transform;
-            Label(list, "ПРОГРАММА", 0, 0, 480, 34, 18, Mist, true);
+            Label(list, "COURSE", 0, 0, 480, 34, 18, Mist, true);
             Label(list, $"{page + 1}   /   {count}", 546, 0, 80, 34, 18, Paper);
             Button(list, "<", 634, 0, 40, 34, () => DrawPage(page - 1));
             Button(list, ">", 684, 0, 40, 34, () => DrawPage(page + 1));
@@ -59,8 +59,8 @@ namespace Greywind
                 Label(list, e.title, 66, y + 3, 460, 32, 20, Paper, true);
                 Label(list, e.sheet, 66, y + 32, 460, 28, 16, Mist);
                 Label(list, e.duration, 534, y + 4, 72, 52, 18, Paper);
-                if (e.Available) Button(list, "Войти", 622, y + 12, 102, 40, e.Open);
-                else Label(list, "План", 622, y + 4, 102, 52, 18, Mist, false, TextAnchor.MiddleCenter);
+                if (e.Available) Button(list, "Enter", 622, y + 12, 102, 40, e.Open);
+                else Label(list, "Planned", 622, y + 4, 102, 52, 18, Mist, false, TextAnchor.MiddleCenter);
             }
         }
     }

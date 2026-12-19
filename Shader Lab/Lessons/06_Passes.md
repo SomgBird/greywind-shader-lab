@@ -1,72 +1,72 @@
-# 06. Листва, глубина и тени
+# 06. Foliage, Depth and Shadows
 
-[Основы графики](../COURSE.md) · 3 ч · ShaderLab + Graph  
-Полезная подготовка — [04](../Lessons/04_Sampling.md) · [05](../Lessons/05_Lighting.md)
+[Graphics Fundamentals](../COURSE.md) · 3 h · ShaderLab + Graph<br>
+Suggested preparation — [04](../Lessons/04_Sampling.md) · [05](../Lessons/05_Lighting.md)
 
-**Почему ветка на экране ажурная, а тень от неё прямоугольная?**
+**Why is the branch silhouette detailed on screen, while its shadow is rectangular?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/06_Passes/Scenes/Passes.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/06_Passes/Scenes/Passes.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Отсечение фрагментов меняет покрытие, смешивание изменяет цвет. Запись глубины, её проверка, порядок очередей и выбор стороны независимы. Цветовой проход, ShadowCaster и проходы глубины могут использовать разные программы. Трафарет хранит дискретные признаки пикселя.
+Fragment clipping changes coverage, blending changes color. Depth writing, depth testing, queue order, and side selection are independent. The color pass, ShadowCaster, and depth passes can use different programs. The stencil stores discrete pixel attributes.
 
-## Исходная сцена
+## Starting scene
 
-Две пересекающиеся карточки хвои, освещённая площадка, прозрачная вуаль и маска проёма. Профиль стенда запрашивает текстуру глубины и при необходимости нормали.
+Two intersecting pine needles, an illuminated area, a transparent veil, and an opening mask. The test scene profile requests the depth texture and, if necessary, normals.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Нарисовать ожидаемый порядок отрисовки. По одному менять ZWrite, ZTest, Cull и Blend в отдельной копии материала. |
-| 0:30–1:20 | Реализовать общий порог альфы для основного прохода и ShadowCaster. Сопоставить DepthOnly и DepthNormals с реально вызванными проходами. |
-| 1:20–2:15 | В Graph настроить Alpha Clipping. Сравнить порог, тень, глубину и сгенерированные проходы. Замерить перекрывающиеся слои. |
-| 2:15–3:00 | Ограничить отладочное окрашивание проёма маской stencil на выделенном стенде. Сравнить с маской из текстуры и вернуть исходный профиль. |
+| 0:00–0:30 | Draw the expected rendering order. Change ZWrite, ZTest, Cull, and Blend one by one in a separate copy of the material. |
+| 0:30–1:20 | Implement a common alpha threshold for the main pass and ShadowCaster. Map DepthOnly and DepthNormals to the actually called passes. |
+| 1:20–2:15 | Configure Alpha Clipping in the Graph. Compare the threshold, shadow, depth, and generated passes. Measure overlapping layers. |
+| 2:15–3:00 | Limit the debug coloring of the opening with the stencil mask on the dedicated test scene. Compare with the mask from the texture and revert to the Baseline profile. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Порог во всех задействованных проходах берётся из одного свойства. Переключение между двумя значениями изменяет покрытие согласованно.
-- [ ] Свет проходит сквозь промежутки. Дымка скрывается за ближним камнем. Отсутствующий в кадре проход объяснён настройками рендера.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] The threshold in all involved passes is taken from a single property. Switching between two values changes the coverage consistently.
+- [ ] Light passes through the gaps. The haze is hidden behind the near stone. The missing pass in the frame is explained by the render settings.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Захват цветового буфера, глубины и тени для одного ракурса и таблица состояний.
+Capture of the color buffer, depth, and shadow for one viewpoint and a state table.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какой проход видит источник света при построении карты теней?
+Which pass sees the light source when building the shadow map?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Глубина выглядит сплошной. Проверить, откуда получена текстура глубины и применён ли тот же clip при её создании.
+The depth looks solid. Check where the depth texture was obtained from and if the same clip was applied during its creation.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Почему сортировка двух прозрачных карточек не всегда исправляет пересечения?
+Why does sorting two transparent cards not always fix intersections?
 
-## Материалы
+## Resources
 
 [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

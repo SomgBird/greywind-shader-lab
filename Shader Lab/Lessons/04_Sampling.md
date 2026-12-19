@@ -1,72 +1,72 @@
-# 04. Почему мерцает тропа
+# 04. Why the Trail Shimmers
 
-[Основы графики](../COURSE.md) · 2,5 ч · HLSL + Graph  
-Полезная подготовка — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md)
+[Graphics Fundamentals](../COURSE.md) · 2.5 h · HLSL + Graph<br>
+Suggested preparation — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md)
 
-**Как сохранить резкость у ног и убрать мерцание каменной крошки вдалеке?**
+**How can you preserve sharpness at the feet and remove flickering of stone debris in the distance?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/04_Sampling/Scenes/Sampling.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/04_Sampling/Scenes/Sampling.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-UV задают координаты выборки. Экранные производные ddx и ddy оценивают изменение значения между соседними фрагментами. fwidth помогает подобрать ширину сглаживания процедурной полосы. Мип-уровни уменьшают частоту деталей. Цветовые карты и линейные данные требуют разных настроек импорта.
+UVs define sampling coordinates. Screen derivatives ddx and ddy evaluate the change in value between adjacent fragments. fwidth helps tune the smoothing width of a procedural stripe. Mip levels reduce detail frequency. Color maps and linear data require different import settings.
 
-## Исходная сцена
+## Starting scene
 
-Длинный настил с шахматным рисунком, рядом полоса гравия и нормалей. Два одинаковых проезда под малым углом. Подготовлены копии текстур с разными настройками импорта.
+A long pavement with a checkerboard pattern, next to a gravel and normal stripe. Two identical paths at a small angle. Copies of textures with different import settings are prepared.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:25 | Разобрать масштаб UV и плотность текселей. Сравнить точечную, билинейную и трилинейную фильтрацию при одинаковых mip-уровнях. |
-| 0:25–1:05 | На HLSL вывести плотность линий и сгладить процедурную решётку через fwidth. Проверить резкие переходы при смене дистанции. |
-| 1:05–1:50 | В Graph повторить выборку и сравнить сгенерированный код. Включить анизотропию отдельным опытом. Замерить стоимость на одинаковом кадре. |
-| 1:50–2:30 | Проверить одну карту как sRGB и как данные. Разобрать базис касательная, битангенс, нормаль на зеркальном UV-острове и подключить нормали корректно. |
+| 0:00–0:25 | Analyze UV scale and texel density. Compare point, bilinear, and trilinear filtering at the same mip levels. |
+| 0:25–1:05 | Output line density in HLSL and smooth the procedural grid via fwidth. Check for sharp transitions when distance changes. |
+| 1:05–1:50 | Repeat the sampling in Graph and compare the generated code. Enable anisotropy as a separate Experiment. Measure the cost on the same frame. |
+| 1:50–2:30 | Test one map as sRGB and as data. Analyze the tangent, bitangent, normal basis on a mirrored UV island and connect normals correctly. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Проверить флаги импорта и наличие mip-цепочки на текстуре тропы. В числовой маске 0,5 должно остаться около 0,5 после выборки.
-- [ ] Узкие линии вдали не образуют движущихся широких полос. Направление света на зеркальном острове согласовано с соседями.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Check import flags and the presence of a mip chain on the path texture. In a numerical mask, 0.5 should remain around 0.5 after sampling.
+- [ ] Narrow lines in the distance do not form moving wide stripes. The light direction on the mirrored island is aligned with neighbors.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Три коротких проезда и таблица настроек импорта для цвета, маски и нормали.
+Three short paths and an import settings table for color, mask, and normal.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какой участок UV попадает в один пиксель у горизонта?
+Which UV area falls into a single pixel at the horizon?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Маска стала темнее. Проверить, не применяется ли декодирование sRGB к данным.
+The mask became darker. Check if sRGB decoding is being applied to data.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какие настройки изменятся для намеренно пиксельной стены PS1?
+Which settings will change for an intentionally pixelated PS1 wall?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [05 · Mipmap streaming](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/textures/texture-loading/texture-streaming/introduction)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [05 · Mipmap streaming](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/textures/texture-loading/texture-streaming/introduction)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

@@ -35,7 +35,7 @@ namespace Greywind
                     || string.IsNullOrWhiteSpace(e.duration) || string.IsNullOrWhiteSpace(e.sheet)
                     || !System.Text.RegularExpressions.Regex.IsMatch(e.id, @"^L\d\d$")
                     || !e.scene.EndsWith(".unity") || e.installed != enabled(e.scene))
-                    throw new InvalidOperationException($"Проверьте каталог и список сцен для {e.id}");
+                    throw new InvalidOperationException($"Check the catalog and scene list for {e.id}");
             }
         }
     }

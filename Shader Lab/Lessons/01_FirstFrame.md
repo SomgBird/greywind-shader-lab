@@ -1,72 +1,72 @@
-# 01. От меша к пикселю
+# 01. From Mesh to Pixel
 
-[Основы графики](../COURSE.md) · 2 ч · HLSL + Graph  
-Полезная подготовка — [00 · Калибровка](../BOOTSTRAP.md)
+[Graphics Fundamentals](../COURSE.md) · 2 h · HLSL + Graph<br>
+Suggested preparation — [00 · Calibration](../BOOTSTRAP.md)
 
-**Почему цвет внутри треугольника меняется плавно, хотя в меше записаны только три цвета?**
+**Why does the color inside the triangle change smoothly, even though only three colors are recorded in the mesh?**
 
-## Как начать
+## Getting started
 
-[Инструкция к сцене](../Assets/Course/01_Foundations/01_FirstFrame/Lesson.md) · 1/2 — исходное состояние и опыт, M — RGB или NoColor, C — пара или отдельный объект, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub.
+[Scene guide](../Assets/Course/01_Foundations/01_FirstFrame/Lesson.md) · 1/2 — Baseline and Experiment, M — RGB or NoColor, C — both objects or one at a time, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub.
 
-Открой в Unity `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-CPU отправляет команду рисования. Вершинная функция вычисляет положение вершины в clip space. Растеризатор определяет покрытие и интерполирует атрибуты. Фрагментная функция выдаёт цвет, который ещё проходит тесты и смешивание. Материал задаёт данные конкретного использования шейдера.
+The CPU sends a draw command. The vertex function calculates the vertex position in clip space. The rasterizer determines coverage and interpolates attributes. The fragment function outputs a color, which then undergoes testing and blending. The material defines the data for a specific shader usage.
 
-## Исходная сцена
+## Starting scene
 
-Треугольник с красной, зелёной и синей вершинами лежит в плоскости, параллельной экрану. Рядом тот же меш без цветов, камера без постобработки. Есть белый Unlit и пустой граф.
+A triangle with red, green, and blue vertices lies in a plane parallel to the screen. Nearby is the same mesh without colors, and a camera without post-processing. There is a white Unlit shader and an empty graph.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:20 | Предсказать цвет центра тяжести и каждой вершины. Найти материал, меш и команду рисования в Frame Debugger. |
-| 0:20–0:55 | Описать Properties, SubShader, Pass, входные атрибуты и интерполятор. Передать COLOR через вершины и умножить на оттенок материала. |
-| 0:55–1:30 | Повторить с Vertex Color в графе Unlit. В сгенерированном коде найти чтение атрибута, умножение и нужный проход. В одной сборке сравнить время двух вариантов по серии кадров. |
-| 1:30–2:00 | Заменить меш, поменять только один цвет и повторить опыт. Отделить линейный результат фрагментной функции от закодированного цвета на мониторе. |
+| 0:00–0:20 | Predict the color of the centroid and each vertex. Find the material, mesh, and draw command in the Frame Debugger. |
+| 0:20–0:55 | Describe Properties, SubShader, Pass, input attributes, and the interpolator. Pass COLOR through the vertices and multiply by the material tint. |
+| 0:55–1:30 | Repeat with Vertex Color in the Unlit graph. In the generated code, find the attribute read, the multiplication, and the required pass. In one build, compare the time of two variants over a series of frames. |
+| 1:30–2:00 | Replace the mesh, change only one color, and repeat the experiment. Separate the linear result of the fragment function from the encoded color on the monitor. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Проверить наличие трёх разных цветов и одинаковой глубины вершин. В центре тяжести линейный RGB до вывода близок к (⅓, ⅓, ⅓) при белом оттенке.
-- [ ] Поочерёдно скрыть объекты и сопоставить видимый треугольник с событием кадра. Разницу ниже разброса измерений так и записать.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Verify the presence of three different colors and the same vertex depth. At the centroid, the linear RGB before output is close to (1/3, 1/3, 1/3) with a white tint.
+- [ ] Hide objects one by one and map the visible triangle to the frame event. Record the difference as is if it is below the measurement variance.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Два совпадающих градиента, захват вызова и схема движения одного атрибута.
+Two matching gradients, a draw call capture, and a diagram tracing one attribute through the pipeline.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Что умеет интерполятор, если фрагментная функция вообще не знает координаты вершин?
+What can the interpolator do if the fragment function doesn't know the vertex coordinates at all?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Всё белое. Убедиться, что у выбранного меша есть поле цвета и его значение доходит до фрагментной функции.
+Everything is white. Ensure that the selected mesh has a color field and its value reaches the fragment function.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как один материал может задавать разный цвет для камней без копирования материала?
+How can one material define different colors for stones without copying the material?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

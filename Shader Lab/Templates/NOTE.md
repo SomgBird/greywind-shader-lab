@@ -1,12 +1,12 @@
-# Заметка Lxx
+# Note Lxx
 
-- Вопрос и прогноз до опыта
-- Ветка, сцена и версия редактора
-- Входные параметры, ракурс и контрольная копия
-- Что изменил и как это должно проявиться на GPU
-- Один промежуточный сигнал и наблюдаемое значение
-- Разница HLSL и графа, если сравнивались
-- Реальные измерения и ссылки на файлы
-- Непредвиденный эффект, причина и проверка после исправления
-- Как воспроизвёл на другом объекте
-- Что смогу сделать по памяти и что ещё требует подсказки
+- Question and prediction before Experiment
+- Branch, scene, and editor version
+- Input parameters, perspective, and baseline copy
+- What was changed and how it should manifest on the GPU
+- One intermediate signal and observed value
+- Difference between HLSL and graph, if compared
+- Real measurements and links to files
+- Unexpected effect, cause, and verification after fix
+- How it was reproduced on another object
+- What I can do from memory and what still requires a hint

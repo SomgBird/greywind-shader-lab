@@ -1,8 +1,8 @@
-# L01-B · Контроль кадра
+# L01-B · Frame verification
 
-1. Запусти FirstFrame в 16:9, нажми R, 2, P и H. Камера смотрит вдоль +Z. В паре два белых треугольника. Фон за пределами силуэтов должен оставаться неизменным.
-2. Нажми C. В Frame Debugger найди рисование RGB материалом HLSL, проход FirstFrame. Отключи захват, нажми C ещё раз и повтори для Graph, проход Unlit. Проверяй событие вывода цвета, пропускай глубину и тени. Сравни внутреннюю область силуэта без пограничных пикселей.
-3. В Work после упражнения проверь соответствие углов RGB и центра тяжести (0, −0,25, 0) в локальных координатах. Повтори с M. У NoColor отсутствует атрибут, поэтому вывод не доказывает ошибку интерполяции. Верни RGB и повтори после сброса.
-4. Для замеров отключи отладчик. Не сравнивай время кадра с двумя объектами и одним. Сохрани обе одиночные серии с одинаковыми настройками.
+1. Run FirstFrame in 16:9, press R, 2, P and H. The camera looks along +Z. There is a pair of white triangles. The background outside the silhouettes must remain unchanged.
+2. Press C. In the Frame Debugger, find the RGB material HLSL draw call, FirstFrame pass. Disable capture, press C again and repeat for Graph, Unlit pass. Check the color output event, skip depth and shadows. Compare the interior area of the silhouette without boundary pixels.
+3. In Work after the exercise, check the correspondence of RGB corners and the centroid (0, −0.25, 0) in local coordinates. Repeat with M. NoColor lacks the attribute, so the output does not prove an interpolation error. Revert to RGB and repeat after a Reset.
+4. For measurements, disable the debugger. Do not compare the frame time of two objects with one. Save both single series with identical settings.
 
-Источник числового ориентира — среднее трёх вершин равной глубины. Наблюдения стартовой версии приведены в [отчёте](../../../../../Evidence/L01.md). Градиенты и захват Frame Debugger предстоит получить в Work.
+The source of the numerical benchmark is the average of three vertices of equal depth. Observations of the baseline version are provided in the [report](../../../../../Evidence/L01.md). Gradients and Frame Debugger capture will be obtained in Work.

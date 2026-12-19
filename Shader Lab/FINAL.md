@@ -1,25 +1,25 @@
-# Итоговая работа · L26
+# Final Work · L26
 
-Прочитать [план занятия](Lessons/26_GreywindRoute.md), [художественные ориентиры](ART.md) и [протокол](PERFORMANCE.md). Сначала пройти участок B–C в базовом режиме. В серии I менять только материалы при неизменных входных мешах и освещении. В серии II разрешены небо, освещение, внутреннее разрешение, экранные эффекты. Сохранить движение и коллизии.
+Read the [lesson plan](Lessons/26_GreywindRoute.md), [art guidelines](ART.md), and [protocol](PERFORMANCE.md). First, complete section B–C in Baseline mode. In Series I, change only materials with constant input meshes and lighting. In Series II, sky, lighting, internal resolution, and screen effects are permitted. Preserve movement and collisions.
 
-## Личный комплект Study/Final
+## Personal Study/Final Kit
 
-| Материал | Минимальный состав |
+| Material | Minimum Composition |
 |---|---|
-| Comparisons | Один нейтральный кадр и четыре кадра серии I. Общая запись 15 с, клипы исходного и четырёх профилей серии II. Сохранить значения параметров. |
-| Route | Непрерывное прохождение 2–4 минуты, прыжок, разворот у воды, подъём и возврат через пещеру. |
-| Measurements | Лес и вершина, отчёт по PERFORMANCE, исходные времена и подозрительный кадр. Одна повторно измеренная оптимизация. |
-| Transfer | Переносимые функции, ограничения, материалы с зависимостями, тест в пустой сцене того же проекта. Для Unity 6 нужна отдельная проверка. |
-| Decision.md | Почему выбран итоговый стиль, какие эффекты отключены, влияние на силуэт и стоимость. |
+| Comparisons | One neutral frame and four frames from Series I. A total 15 s recording, clips of Baseline and four Series II profiles. Save parameter values. |
+| Route | Continuous 2–4 minute walkthrough, jump, turn by water, ascent, and return through the cave. |
+| Measurements | Forest and summit, PERFORMANCE report, Baseline times, and a suspicious frame. One re-measured optimization. |
+| Transfer | Transferable functions, constraints, materials with dependencies, test in an empty scene of the same project. A separate check is required for Unity 6. |
+| Decision.md | Why the final style was chosen, which effects are disabled, impact on silhouette, and cost. |
 
-## Самооценка из 100
+## Self-Assessment out of 100
 
-| Область | Баллы | Полный результат |
+| Area | Points | Full Result |
 |---|---|---|
-| Понимание конвейера | 20 | Объяснены данные двух стадий, отличие графа от кода и причина визуального сбоя |
-| Четыре стиля | 20 | Во всех профилях виден собственный приём, показано сравнение с отключённым эффектом |
-| Игровая читаемость | 20 | Видны стопы, отрыв, посадка и ориентиры в обоих направлениях |
-| Измерения | 20 | Воспроизводимая серия, контроль переменных, повторная проверка улучшения и честный вывод |
-| Повторное использование | 20 | Чистые зависимости, сброс параметров и работа в проверочной сцене |
+| Pipeline Understanding | 20 | Data from two stages explained, difference between graph and code, and reason for visual glitch |
+| Four Styles | 20 | Own approach visible in all profiles, comparison with disabled effect shown |
+| Gameplay Readability | 20 | Footprints, takeoff, landing, and landmarks visible in both directions |
+| Measurements | 20 | Reproducible series, variable control, re-verification of improvement, and honest conclusion |
+| Reusability | 20 | Clean dependencies, parameter Reset, and work in a test scene |
 
-Для каждой строки 0 — нет доказательства, 10 — получено частично, 20 — выполнено полностью. Рабочий ориентир — 80 баллов и выше без нулей. Обязательны запуск, проходимость, отсутствие потерь решений и достоверный отчёт. Цель 60 FPS указывается отдельно. При недостижении показать ограничение, измерить упрощённый профиль и записать остаточную проблему.
+For each row, 0 — no evidence, 10 — partially achieved, 20 — fully completed. The Work benchmark is 80 points and above with no zeros. Execution, playability, no loss of decisions, and a reliable report are mandatory. The 60 FPS goal is specified separately. If not achieved, show the limitation, measure the simplified profile, and record the remaining issue.

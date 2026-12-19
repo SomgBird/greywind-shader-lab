@@ -1,72 +1,72 @@
-# 02. Координаты и нормали
+# 02. Coordinates and Normals
 
-[Основы графики](../COURSE.md) · 2,5 ч · HLSL + Graph  
-Полезная подготовка — [01](../Lessons/01_FirstFrame.md)
+[Graphics Fundamentals](../COURSE.md) · 2.5 h · HLSL + Graph<br>
+Suggested preparation — [01](../Lessons/01_FirstFrame.md)
 
-**Как оставить снег на верхней стороне камня при повороте и растяжении модели?**
+**How can you keep snow on the top side of a rock when the model is rotated and scaled?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/02_Spaces/Scenes/Spaces.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/02_Spaces/Scenes/Spaces.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Позиция испытывает перенос, направление — только линейное преобразование. Для нормали при неравномерном масштабе нужна обратная транспонированная матрица и нормализация. После проекции деление на w даёт нормализованные координаты. Знак скалярного произведения определяет сторону, векторное произведение задаёт перпендикуляр.
+Translation affects positions. Directions use only the linear part of the transform. For normals with non-uniform scaling, the inverse transpose matrix and normalization are required. After projection, division by w yields normalized coordinates. The sign of the dot product determines the side, and the cross product defines the perpendicular.
 
-## Исходная сцена
+## Starting scene
 
-Два сланцевых клина и координатные оси. Один клин масштабируется по осям в отношении 1:2:0,5. Кнопки меняют наклон меша, положение камеры и высоту воды.
+Two slate wedges and coordinate axes. One wedge is scaled along the axes in a 1:2:0.5 ratio. Buttons change the mesh tilt, camera position, and water height.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:25 | Обозначить путь вершины Object → World → View → Clip → NDC. Показать позицию и нормаль разными режимами вывода. |
-| 0:25–1:10 | На HLSL построить верхнюю маску по мировой нормали. Сравнить с локальной нормалью и намеренно неверным преобразованием направления как позиции. |
-| 1:10–1:55 | Собрать аналог в Graph. Сравнить сгенерированные преобразования и стоимость на сетке клиньев. Общую операцию ориентации вынести в небольшую функцию. |
-| 1:55–2:30 | Повернуть камеру, затем клин. Вычислить касательное направление по двум точкам и проверить его ортогональность преобразованной нормали. |
+| 0:00–0:25 | Mark the vertex path Object → World → View → Clip → NDC. Show position and normal using different output modes. |
+| 0:25–1:10 | Build the top mask based on the world normal in HLSL. Compare it with the local normal and an intentionally incorrect transformation of the direction as position. |
+| 1:10–1:55 | Build the equivalent in Shader Graph. Compare the generated transformations and the cost on the wedge grid. Move the shared orientation calculation into a small function. |
+| 1:55–2:30 | Rotate the camera, then the wedge. Calculate the tangent direction based on two points and check its orthogonality to the transformed normal. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Для поверхности с нормалью вверх, вбок и вниз значение dot с вертикалью близко к 1, 0 и −1. Нормаль перпендикулярна касательной.
-- [ ] При движении камеры граница не ползёт. При перевороте маска переходит на новую верхнюю сторону.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] For surfaces with normals facing up, sideways, and down, the dot product with the vertical is close to 1, 0, and −1. The normal is perpendicular to the tangent.
+- [ ] When the camera moves, the boundary does not crawl. When flipped, the mask moves to the new top side.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Четыре вида координат, пара кадров при растяжении и рабочий узел верхней маски.
+Four types of coordinates, a pair of frames during scaling, and a working node for the upward-facing mask.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Может ли перенос объекта повернуть нормаль?
+Can an object's translation rotate the normal?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Цвет скачет от чёрного к белому. Проверить отображение диапазона от −1 до 1 в видимый интервал и нормализацию после интерполяции.
+The color jumps from black to white. Check the mapping of the −1 to 1 range into the visible interval and normalization after interpolation.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какую систему координат выбрать для царапин на подвижном камне и для прилива?
+Which coordinate system should be chosen for scratches on a moving rock and for the tide?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

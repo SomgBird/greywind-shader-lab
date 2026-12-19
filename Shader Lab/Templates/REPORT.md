@@ -1,20 +1,20 @@
-# Проверка ID и даты
+# ID and Date Verification
 
-Состояние, хеш Git или идентификатор снимка, ОС, версия Editor, пакеты, API, оборудование, профиль, путь сцены, LFS fsck и наличие локальных ресурсов.
+State, Git hash or snapshot identifier, OS, Editor version, packages, API, hardware, profile, scene path, LFS fsck, and presence of local resources.
 
-| Опыт | Действия и вход | Ожидание и допуск | Наблюдение | PASS / FAIL / UNVERIFIED / N/A | Доказательство |
+| Experiment | Actions and Input | Expected and Tolerance | Observation | PASS / FAIL / UNVERIFIED / N/A | Evidence |
 |---|---|---|---|---|---|
-| Импорт и ссылки | | | | UNVERIFIED | |
-| Прямой вход и Hub | | | | UNVERIFIED | |
-| A · данные | | | | UNVERIFIED | |
-| B · вид | | | | UNVERIFIED | |
-| Сброс и следующий урок | | | | UNVERIFIED | |
+| Import and References | | | | UNVERIFIED | |
+| Direct launch and Hub | | | | UNVERIFIED | |
+| A · data | | | | UNVERIFIED | |
+| B · view | | | | UNVERIFIED | |
+| Reset and Next Lesson | | | | UNVERIFIED | |
 | Player | | | | UNVERIFIED | |
 
-## Замеры
+## Measurements
 
-| Run | Вариант, seed, камера | Вывод и внутреннее разрешение | N кадров | p50 / p95 / p99, мс | Main / Render / GPU, мс | Вызовы, SetPass | Память | Видимые | Артефакты и путь |
+| Run | Variant, seed, camera | Output and internal resolution | N frames | p50 / p95 / p99, ms | Main / Render / GPU, ms | Calls, SetPass | Memory | Visible | Artifacts and path |
 |---|---|---|---|---|---|---|---|---|---|
 | — | | | | | | | | | |
 
-Объяснить причину, ограничения и следующий шаг. Первичный лог и записи держать в Raw. В журнал включить относительные пути, сценарий повторения и при нужде контрольную сумму.
+Explain the reason, limitations, and next step. Keep the primary log and records in Raw. Include relative paths, reproduction script, and checksum if necessary in the log.

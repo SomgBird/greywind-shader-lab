@@ -1,26 +1,28 @@
-# L01 · FirstFrame — задание автору
+# L01 · FirstFrame — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/01_FirstFrame.md). Понятийные зависимости — 00. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/01_FirstFrame.md). Related concepts come from 00. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Почему цвет внутри треугольника меняется плавно, хотя в меше записаны только три цвета? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — два совпадающих градиента, захват вызова и схема движения одного атрибута.
+Why does the color inside the triangle change smoothly, even though only three colors are recorded in the mesh? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — Two matching gradients, a draw call capture, and a diagram tracing one attribute through the pipeline.
 
-Разделить меши RGB и NoColor. Дать белый Unlit с компилируемыми входом и выходом, свойством оттенка и двумя помеченными местами для атрибута и возврата. Граф начинает с постоянного белого.
+## Implementation
 
-- Основной путь — `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity`. Папка задачи — `Assets/Course/01_Foundations/01_FirstFrame/`. Короткий код записи Hub — `L01`.
-- Ориентиры по файлам — `VertexTint.shader + VertexTint.shadergraph`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов HLSL + Graph. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger).
+Separate the RGB and NoColor meshes. Provide a white Unlit shader with a compilable input and output, a tint property, and two marked places for the attribute and return. The graph starts with a constant white.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity`. Task folder — `Assets/Course/01_Foundations/01_FirstFrame/`. Hub entry ID — `L01`.
+- Suggested files — `VertexTint.shader + VertexTint.shadergraph`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (HLSL + Graph). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L01. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L01-A подготовь контролируемый вход и измеримый результат. Проверить наличие трёх разных цветов и одинаковой глубины вершин. В центре тяжести линейный RGB до вывода близок к (⅓, ⅓, ⅓) при белом оттенке. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L01-B проводится по записи или вручную. Поочерёдно скрыть объекты и сопоставить видимый треугольник с событием кадра. Разницу ниже разброса измерений так и записать. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Всё белое. Убедиться, что у выбранного меша есть поле цвета и его значение доходит до фрагментной функции. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Как один материал может задавать разный цвет для камней без копирования материала?» Не клади решение в лист. Заполни Evidence/L01.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L01. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L01-A. Verify the presence of three different colors and the same vertex depth. At the centroid, the linear RGB before output is close to (1/3, 1/3, 1/3) with a white tint. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L01-B manually or from a recording. Hide objects one by one and map the visible triangle to the frame event. Record the difference as is if it is below the measurement variance. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. Everything is white. Ensure that the selected mesh has a color field and its value reaches the fragment function. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “How can one material define different colors for stones without copying the material?” Keep the answer out of the worksheet. Complete Evidence/L01.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

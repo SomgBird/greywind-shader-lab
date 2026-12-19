@@ -1,21 +1,21 @@
-# NN · Название
+# NN · Title
 
-Вопрос, цель, время, подготовка, вход из Hub и путь сцены.
+Question, goal, time, preparation, Hub entry, and scene path.
 
-## Перед запуском
+## Before starting
 
-Управление S01 · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор. Уточни доступные в теме действия и добавь местные привязки.
+S01 · 1/2 Controls — A/B, C — camera, P — pause, dot — step, R — Reset, H — panel, F9 — frame, Esc — Hub. On the shore WASD, RMB and space, F5 — record, F6 — replay. Clarify actions available in the topic and add local bindings.
 
-Запиши прогноз, опиши единицы, входные значения, роль объектов. Назови файлы для копирования в Work и ссылки, которые потребуется переназначить. Укажи способ сброса.
+Write the prediction, describe units, input values, and object roles. Name files to copy to Work and links that will need to be reassigned. Specify the Reset method.
 
-## Как это работает
+## How it works
 
-Механизм, обозначения, один численный пример на других данных. Объясни признаки неисправности. Укажи, какие этапы выполняют CPU, вершины, фрагменты или вычислительные потоки.
+Mechanism, notations, one numerical example on other data. Explain failure signs. Specify which stages are performed by CPU, vertices, fragments, or compute threads.
 
-## Действия
+## Actions
 
-Для каждого отрезка времени укажи действие, имя объекта или точки правки, наблюдаемый результат и способ самопроверки. Укажи исходный вариант, эксперимент, контроль переменной и интерпретацию.
+For each time segment, specify the action, object name or edit point, observed result, and self-check method. Specify the Baseline, Experiment, variable control, and interpretation.
 
-## Проверка и перенос
+## Verification and transfer
 
-Приведи данные A, маршрут B, крайний случай, возможные подсказки, список артефактов, новую задачу и прямые ссылки. Готовый код задания держи отдельно.
+Provide data A, route B, edge case, possible hints, list of artifacts, new task, and direct links. Keep the completed task code separately.

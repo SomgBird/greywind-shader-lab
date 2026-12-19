@@ -1,28 +1,28 @@
-# Среда Greywind Shader Lab · 16.12.2026
+# Greywind Shader Lab Environment · 2026-12-16
 
-Один проект в `Shader Lab/` относительно корня Git. Команды Unity и пути документации относятся к этому каталогу. Таблица ниже фиксирует исходную [среду S00](Evidence/S00.md). Актуальные сцены и команды — в [отчёте S01](Evidence/S01.md).
+One project in `Shader Lab/` relative to the Git root. Unity commands and documentation paths refer to this directory. The table below records the Baseline [S00 environment](Evidence/S00.md). Current scenes and commands are in the [S01 report](Evidence/S01.md).
 
-| Параметр | Результат S00 |
+| Parameter | S00 Result |
 |---|---|
-| Unity Editor | 7000.0.0a23 (44b2333ec962), x64. ProjectVersion совпадает. Лицензионный клиент подтвердил права редактора |
-| ОС и цель | Windows 11 CoreSingleLanguage 10.0.26300 x64, WindowsStandaloneSupport, StandaloneWindows64, CoreCLR |
-| CPU, RAM | AMD Ryzen 5 5600 6-Core, 32694 МБ по SystemInfo |
-| GPU, драйвер | NVIDIA GeForce RTX 5060 Ti, 16050 МБ видеопамяти, 32.0.16.2101, Editor Direct3D 12 (level 12.2) |
-| Интеграция | Unity CLI 1.3.0, com.unity.pipeline 1.1.0, Unity Test Framework 1.9.0 |
-| Пакеты графики | Universal RP, Core RP, Universal RP Config и Shader Graph 17.7.0 из поставки редактора. См. [manifest](Packages/manifest.json) и [lock](Packages/packages-lock.json) |
-| Ввод, камера | Input System 7.0.0. Фиксированная перспективная Main Camera, FOV 34°, near 0.1, far 50. Управление относится к S01 |
-| Рендер | Quality → PC → PC_RPAsset → PC_Renderer, UniversalRenderer Forward. Graphics fallback не назначен. Linear, HDR включён в URP, MSAA 1×, render scale 1, динамическое разрешение и постобработка камеры выключены. Forward+ отложен до L21 |
-| Материал и свет | Universal Render Pipeline/Lit, один материал, один белый Directional Light, intensity 1.6, мягкие тени, фиксированный AmbientMode.Flat |
-| Сериализация | Force Text, Visible Meta Files. Исходная SampleScene сохранена. Calibration первая в общем списке сцен |
-| Дополнительные функции | В S00 проверен штатный Lit. Собственные HLSL, Shader Graph, custom nodes, проходы Render Graph, BRG, compute, indirect и GPU timing — UNVERIFIED, отдельных стендов ещё нет |
-| Известные проблемы | Два несовместимых пакета Unity AI исключены через UPM, см. [D07](DECISIONS.md). Предупреждения Rider, Pipeline и URP перечислены в отчёте |
+| Unity Editor | 7000.0.0a23 (44b2333ec962), x64. ProjectVersion matches. License client confirmed editor rights |
+| OS and Target | Windows 11 CoreSingleLanguage 10.0.26300 x64, WindowsStandaloneSupport, StandaloneWindows64, CoreCLR |
+| CPU, RAM | AMD Ryzen 5 5600 6-Core, 32694 MB per SystemInfo |
+| GPU, driver | NVIDIA GeForce RTX 5060 Ti, 16050 MB video memory, 32.0.16.2101, Editor Direct3D 12 (level 12.2) |
+| Integration | Unity CLI 1.3.0, com.unity.pipeline 1.1.0, Unity Test Framework 1.9.0 |
+| Graphics Packages | Universal RP, Core RP, Universal RP Config and Shader Graph 17.7.0 from editor delivery. See [manifest](Packages/manifest.json) and [lock](Packages/packages-lock.json) |
+| Input, camera | Input System 7.0.0. Fixed perspective Main Camera, FOV 34°, near 0.1, far 50. Controls refer to S01 |
+| Render | Quality → PC → PC_RPAsset → PC_Renderer, UniversalRenderer Forward. Graphics fallback not assigned. Linear, HDR enabled in URP, MSAA 1×, render scale 1, dynamic resolution and camera post-processing disabled. Forward+ deferred until L21 |
+| Material and light | Universal Render Pipeline/Lit, one material, one white Directional Light, intensity 1.6, soft shadows, fixed AmbientMode.Flat |
+| Serialization | Force Text, Visible Meta Files. Baseline SampleScene saved. Calibration is first in the general scene list |
+| Additional features | Standard Lit verified in S00. Custom HLSL, Shader Graph, custom nodes, Render Graph passes, BRG, compute, indirect and GPU timing — UNVERIFIED, separate test scenes do not exist yet |
+| Known issues | Two incompatible Unity AI packages excluded via UPM, see [D07](DECISIONS.md). Rider, Pipeline and URP warnings listed in the report |
 
-## Репозиторий и повторение
+## Repository and Repetition
 
-Git 2.54.0.windows.1, Git LFS 3.7.1. В начале S01 локальные `main` и `origin/main` указывали на `ebf0a93` с результатами S00. Индекс был чист. S01 зафиксирован локально в main поверх этой ревизии. Фильтры LFS активны, `git lfs fsck` прошёл, файлов LFS нет. Хуки не менялись.
+Git 2.54.0.windows.1, Git LFS 3.7.1. At the start of S01, local `main` and `origin/main` pointed to `ebf0a93` with S00 results. Index was clean. S01 is committed locally in main over this revision. LFS filters are active, `git lfs fsck` passed, no LFS files. Hooks have not changed.
 
-В S01 версии не менялись. В сборке Hub первая, Calibration вторая. Управление — Input System, экранный Canvas uGUI, встроенный шрифт LegacyRuntime. Экспозиция фиксирована без постобработки. Студия 34°, берег 60°, кадр 1280×720. О настройке постоянного фонового света см. [D08](DECISIONS.md).
+In S01, versions did not change. In the Hub build, Hub is first, Calibration is second. Controls — Input System, screen Canvas uGUI, built-in LegacyRuntime font. Exposure is fixed without post-processing. Studio 34°, shore 60°, frame 1280×720. For constant background light setup, see [D08](DECISIONS.md).
 
-После публикации нужной ревизии клонировать соответствующую ветку по [GIT_LFS.md](GIT_LFS.md), выполнить в корне клона `git lfs install --local`, `git lfs pull`, `git lfs fsck` и `git lfs ls-files`. Открыть именно `Shader Lab` в указанном Editor. Свежий клон и передача объектов LFS на GitHub остаются проверками R01.
+After publishing the required revision, clone the corresponding branch per [GIT_LFS.md](GIT_LFS.md), run `git lfs install --local`, `git lfs pull`, `git lfs fsck` and `git lfs ls-files` in the clone root. Open exactly `Shader Lab` in the specified Editor. Fresh clone and LFS object transfer to GitHub remain R01 checks.
 
-Перед изменением версии сохранить рабочую ревизию и проверять обновление на изолированной копии. Сравнить импорты, графы и API, повторить L01, L06, L08, L21, L22 и L26 в доступной части. Для отката вернуться к исходной копии без открытия обновлённых файлов старым редактором.
+Before changing the version, save the working revision and check the update on an isolated copy. Compare imports, graphs and APIs, repeat L01, L06, L08, L21, L22 and L26 in the available part. To roll back, return to the Baseline copy without opening updated files with the old editor.

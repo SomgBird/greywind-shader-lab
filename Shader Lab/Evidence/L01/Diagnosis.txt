@@ -1,4 +1,4 @@
-HLSL / NoColor — отсутствует COLOR. Выберите RGB клавишей M или проверьте Mesh Filter.
-Graph / NoColor — отсутствует COLOR. Выберите RGB клавишей M или проверьте Mesh Filter.
-HLSL   RGB RGBA(1.000, 1.000, 1.000, 1.000)   центр ±0.02   FAIL
-Graph   RGB RGBA(1.000, 1.000, 1.000, 1.000)   центр ±0.02   FAIL
+HLSL / NoColor — COLOR is missing. Press M to select RGB or check the Mesh Filter.
+Graph / NoColor — COLOR is missing. Press M to select RGB or check the Mesh Filter.
+HLSL   RGB RGBA(1.000, 1.000, 1.000, 1.000)   centroid ±0.02   FAIL
+Graph   RGB RGBA(1.000, 1.000, 1.000, 1.000)   centroid ±0.02   FAIL

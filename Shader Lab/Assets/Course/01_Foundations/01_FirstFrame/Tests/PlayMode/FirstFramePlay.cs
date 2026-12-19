@@ -48,7 +48,7 @@ namespace Greywind.Tests
                 Assert.AreEqual(1, Time.timeScale);
                 Assert.AreEqual(1, Camera.allCamerasCount);
                 if (i < 2)
-                    Object.FindAnyObjectByType<HubMenu>().GetComponentsInChildren<Button>().First(b => b.name == "Войти").onClick.Invoke();
+                    Object.FindAnyObjectByType<HubMenu>().GetComponentsInChildren<Button>().First(b => b.name == "Enter").onClick.Invoke();
                 yield return null;
             }
         }

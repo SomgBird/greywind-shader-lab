@@ -26,15 +26,15 @@ namespace Greywind
         {
             ui = Surface(transform);
             Panel(ui, Ink, 36, 26, 1208, 76);
-            Label(ui, "L01    /    ОТ МЕША К ПИКСЕЛЮ", 60, 36, 460, 56, 22, Sand, true);
+            Label(ui, "L01    /    FROM MESH TO PIXEL", 60, 36, 460, 56, 22, Sand, true);
             status = Label(ui, "", 510, 36, 706, 56, 20, Paper, false, TextAnchor.MiddleRight);
             title = Label(ui, "", 40, 110, 1200, 40, 22, Paper, true, TextAnchor.MiddleCenter);
             channel = Label(ui, "", 36, 558, 620, 40, 18, Mist, false, TextAnchor.MiddleRight);
             for (int i = 0; i < 3; i++)
                 swatches[i] = Panel(ui, Slate, 672 + 40*i, 565, 26, 26);
             Panel(ui, Ink, 36, 610, 1208, 84);
-            Label(ui, "1   Исходное      2   Опыт      M   RGB / NoColor      C   Оба / HLSL / Graph      R   Сброс", 60, 616, 1160, 36, 20, Paper);
-            Label(ui, "P   Пауза      .   Шаг      H   Панель      F9   Кадр      Esc   Меню", 60, 652, 1160, 34, 18, Mist);
+            Label(ui, "1   Baseline      2   Experiment      M   RGB / NoColor      C   Both / HLSL / Graph      R   Reset", 60, 616, 1160, 36, 20, Paper);
+            Label(ui, "P   Pause      .   Step      H   HUD      F9   Capture      Esc   Menu", 60, 652, 1160, 34, 18, Mist);
             ResetLab();
         }
 
@@ -60,14 +60,14 @@ namespace Greywind
             var mesh = missing ? noColor : rgb;
             left.GetComponent<MeshFilter>().sharedMesh = right.GetComponent<MeshFilter>().sharedMesh = mesh;
             var colors = mesh.colors;
-            channel.text = colors.Length == 0 ? "COLOR отсутствует" : "COLOR     /     вершины 0, 1, 2";
+            channel.text = colors.Length == 0 ? "Missing COLOR" : "COLOR     /     vertices 0, 1, 2";
             for (int i = 0; i < swatches.Length; i++)
             {
                 swatches[i].enabled = i < colors.Length;
                 if (i < colors.Length) swatches[i].color = colors[i];
             }
-            title.text = !experiment ? "Контроль    /    постоянный белый" :
-                view == 0 ? "HLSL     /     слева                              Shader Graph     /     справа" :
+            title.text = !experiment ? "Control    /    solid white" :
+                view == 0 ? "HLSL     /     left                              Shader Graph     /     right" :
                 view == 1 ? "HLSL" : "Shader Graph";
         }
 
@@ -94,7 +94,7 @@ namespace Greywind
                 while (remainder >= 1) { Clock.Step(); remainder--; }
             }
             if (ui.gameObject.activeSelf)
-                status.text = $"{(Experiment ? "B   Опыт" : "A   Исходное")}     /     {(MissingColor ? "NoColor" : "RGB")}     /     {Clock.Seconds:F2} с   {(Clock.Paused ? "Пауза" : "")}";
+                status.text = $"{(Experiment ? "B   Experiment" : "A   Baseline")}     /     {(MissingColor ? "NoColor" : "RGB")}     /     {Clock.Seconds:F2} s   {(Clock.Paused ? "Pause" : "")}";
         }
 
         void Capture()

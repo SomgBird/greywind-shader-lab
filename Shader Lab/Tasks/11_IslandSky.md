@@ -1,26 +1,28 @@
-# L11 · IslandSky — задание автору
+# L11 · IslandSky — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/11_IslandSky.md). Понятийные зависимости — 05 08 09. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/11_IslandSky.md). Related concepts come from 05 08 09. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Как отделить дальний мыс от ближнего, не потеряв выразительность неба? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — триптих, схема планов и запись подъёма от воды к вершине.
+How can you separate the distant cape from the near one without losing the expressiveness of the sky? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — A triptych, a diagram of the depth layers, and a recording of the climb from the water to the summit.
 
-Подготовить разные планы с исходно одинаковым материалом, статичную мишень, контролируемое время облаков и один источник света. Отключить штатный туман для чистого эксперимента.
+## Implementation
 
-- Основной путь — `Assets/Course/02_RetroCGI/11_IslandSky/Scenes/IslandSky.unity`. Папка задачи — `Assets/Course/02_RetroCGI/11_IslandSky/`. Короткий код записи Hub — `L11`.
-- Ориентиры по файлам — `Aerial.hlsl + IslandSky.shadergraph`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов Гибрид. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/) · [09 · A Distant Island Approaches](https://www.reddit.com/r/Bryce3D/comments/1bskcto/) · [22 · It's been a little while](https://www.reddit.com/r/Bryce3D/comments/1kv4dig/).
+Prepare different planes with initially identical material, a static target, controlled cloud time, and one light source. Disable the built-in fog for a controlled experiment.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/02_RetroCGI/11_IslandSky/Scenes/IslandSky.unity`. Task folder — `Assets/Course/02_RetroCGI/11_IslandSky/`. Hub entry ID — `L11`.
+- Suggested files — `Aerial.hlsl + IslandSky.shadergraph`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (Hybrid). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/) · [09 · A Distant Island Approaches](https://www.reddit.com/r/Bryce3D/comments/1bskcto/) · [22 · It's been a little while](https://www.reddit.com/r/Bryce3D/comments/1kv4dig/).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L11. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L11-A подготовь контролируемый вход и измеримый результат. При нулевой плотности путь прозрачен. Для положительной однородной плотности пропускание не растёт с расстоянием и остаётся в пределах 0–1. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L11-B проводится по записи или вручную. Переход у горизонта непрерывен. Дальний хребет отделяется цветом, ближайшая площадка сохраняет контраст. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Ближнее дерево бледнее дальнего. Проверить единицы длины, знак глубины и повторное смешивание с цветом среды. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Как сделать одинаковый туман на скалах, водной поверхности и фоне при разных проходах?» Не клади решение в лист. Заполни Evidence/L11.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L11. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L11-A. At zero density, the path is transparent. For positive homogeneous density, transmittance does not increase with distance and remains within 0–1. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L11-B manually or from a recording. The transition at the horizon is continuous. The distant ridge is separated by color, while the nearest area retains contrast. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. The near tree is paler than the distant one. Check length units, depth sign, and repeated blending with the environment color. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “How can you make the same fog on the rocks, water surface, and background across different passes?” Keep the answer out of the worksheet. Complete Evidence/L11.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

@@ -29,8 +29,8 @@ namespace Greywind.Editor
             root.eye = Camera.main;
             root.studioSky = root.eye.backgroundColor;
             root.coastSky = Hex("ACBEC7");
-            root.views = new[] { Marker("Шкала", new(0, 1.83f, -6.6f), new(0, .94f, 0)),
-                Marker("Глубина", new(3.8f, 2.9f, -5.4f), new(0, .85f, 0)) };
+            root.views = new[] { Marker("Scale", new(0, 1.83f, -6.6f), new(0, .94f, 0)),
+                Marker("Depth", new(3.8f, 2.9f, -5.4f), new(0, .85f, 0)) };
             root.eye.transform.SetPositionAndRotation(root.views[0].position, root.views[0].rotation);
             var slate = Mat("Slate", "444F56");
             var brass = Mat("Ochre", "DF9B48");

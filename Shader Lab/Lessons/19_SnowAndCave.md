@@ -1,72 +1,72 @@
-# 19. Снег и подземный переход
+# 19. Snow and an Underground Passage
 
-[Природа Greywind](../COURSE.md) · 4 ч · Graph + C#  
-Полезная подготовка — [05](../Lessons/05_Lighting.md) · [08](../Lessons/08_Screen.md) · [16](../Lessons/16_RockMoss.md) · [17](../Lessons/17_ForestPath.md)
+[Greywind Environments](../COURSE.md) · 4 h · Graph + C#<br>
+Suggested preparation — [05](../Lessons/05_Lighting.md) · [08](../Lessons/08_Screen.md) · [16](../Lessons/16_RockMoss.md) · [17](../Lessons/17_ForestPath.md)
 
-**Как провести игрока из холодного солнечного перевала в пещеру и обратно без скачков яркости?**
+**How can you transition the player from a cold sunny pass into a cave and back without brightness jumps?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/04_Greywind/19_SnowAndCave/Scenes/SnowAndCave.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/04_Greywind/19_SnowAndCave/Scenes/SnowAndCave.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Уклон и высота дают исходное распределение снега, а закрытые места требуют дополнительных масок. Неподвижная скала получает запечённую светотень. Персонажу нужны пробы или согласованное альтернативное освещение. Смешивание состояний по положению устойчиво при остановке и развороте.
+Slope and height provide the Baseline snow distribution, while enclosed areas require additional masks. Static rock receives baked light and shadow. The character needs probes or coordinated alternative lighting. State blending by position is stable when stopping and turning.
 
-## Исходная сцена
+## Starting scene
 
-Короткий перевал, навес, закрытый тоннель с двумя выходами и движущийся манекен. Есть карты освещения, тестовые пробы, обычный свет для резервного режима и две области влияния.
+Short pass, overhang, enclosed tunnel with two exits, and a moving mannequin. There are lightmaps, test probes, standard light for fallback mode, and two influence areas.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Сравнить снег на вершине, склоне и под навесом. Перенести знакомые маски покрытия на новый меш. Выделить ручной запрет осадков. |
-| 0:30–1:40 | Собрать снег с открытой породой. Настроить прохладную тень, сравнить материал героя на пробах и при одном постоянном освещении. |
-| 1:40–3:00 | Плавно менять цвет среды и плотность дымки от положения на маршруте. Проверить пересечение областей и отдельно влияние камеры и героя. |
-| 3:00–4:00 | Пройти в обе стороны, остановиться на границе и развернуться. Повторить с камерой у стены. Записать при фиксированной экспозиции два входа. |
+| 0:00–0:30 | Compare snow on the peak, slope, and under the overhang. Transfer familiar surface masks to the new mesh. Define a manual precipitation ban. |
+| 0:30–1:40 | Blend snow with open rock. Configure cool shadow, compare the hero material on probes and under a single constant light. |
+| 1:40–3:00 | Smoothly change environment color and haze density based on position along the route. Check area intersections and the individual influence of the camera and the hero. |
+| 3:00–4:00 | Walk in both directions, stop at the boundary, and turn around. Repeat with the camera at the wall. Record two entrances at a fixed exposure. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При одном и том же положении на основном пути коэффициенты смешивания одинаковы в обоих направлениях. Под навесом действует ручная маска.
-- [ ] Ноги героя видны в тени, выход узнаваем изнутри. Скала и движущийся персонаж согласованы по свету на границе.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] At the same position on the main path, the blending coefficients are identical in both directions. A manual mask applies under the overhang.
+- [ ] The hero's feet are visible in the shadow, the exit is recognizable from the inside. The rock and moving character are coordinated by light at the boundary.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Непрерывный переход перевал–пещера и парные кадры при входе и выходе.
+Seamless transition pass–cave and paired frames at entry and exit.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Должна ли одна точка пути выглядеть иначе после разворота на месте?
+Should a single point on the path look different after turning in place?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Мир светлеет раньше времени. Вывести веса областей и проверить, какая позиция управляет переходом при приближении камеры к стене.
+The world brightens prematurely. Output the area weights and check which position controls the transition when the camera approaches the wall.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как продолжить переход между областями после их разнесения по разным сценам?
+How can you continue the transition between areas after they are separated into different scenes?
 
-## Материалы
+## Resources
 
-[04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
+[04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

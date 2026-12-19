@@ -1,41 +1,41 @@
-# L01 · От меша к пикселю
+# L01 · From Mesh to Pixel
 
-**2 часа · HLSL и Shader Graph · после [калибровки](../../../../CONTROLS.md)**
+**2 hours · HLSL and Shader Graph · after [calibration](../../../../CONTROLS.md)**
 
-Почему между тремя вершинами могут появиться тысячи разных цветов? Запиши прогноз для каждой вершины, середины нижнего ребра и центра тяжести. Что изменится, если убрать из меша только цвета?
+Why can thousands of different colors appear between three vertices? Write a prediction for each vertex, the midpoint of the bottom edge, and the centroid. What changes if you remove only the colors from the mesh?
 
-Открой Hub → L01 → «Войти» или `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity`. Сначала посмотри исходную сцену. Для правок следуй [памятке study](../../../../STUDY.md). В ветке study выдели сцену в Project и выбери Greywind → Study → Create Work from selected scene. Открой Work/Scenes/FirstFrame.unity. У компонента First Frame на объекте FirstFrame проверь поля Manual и Graph. Оба материала, их шейдеры и оба меша должны вести в Work. Общий скрипт остаётся в курсе.
+Open Hub → L01 → "Enter" or `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity`. First, look at the Baseline scene. For edits, follow the [study guide](../../../../STUDY.md). In the study branch, select the scene in Project and choose Greywind → Study → Create Work from selected scene. Open Work/Scenes/FirstFrame.unity. On the First Frame component of the FirstFrame object, check the Manual and Graph fields. Both materials, their shaders, and both meshes must point to Work. The Shared script remains in the course.
 
-## Управление в Play
+## Play Controls
 
-| Клавиша | Что меняется |
+| Key | What changes |
 |---|---|
-| 1 / 2 | A — оба объекта с контрольным Baseline. B — слева HLSL, справа Graph. До правок все белые. |
-| M | Оба Mesh Filter переключаются между RGB и NoColor. Геометрия та же. |
-| C | Пара → только левый → только правый → пара. Одиночный объект занимает центр, камера неподвижна. В A сохраняется контрольный материал. |
-| P / точка | Пауза локальных часов / один шаг 1/60 с. Треугольники неподвижны. |
-| R | Вернуть A, RGB, пару, панель и время 0. Файлы сохраняются. |
-| H / F9 | Панель / PNG без панели в Captures/L01 относительно проекта или persistentDataPath в Player. В имени указаны режим, меш, вид 0–2 и такт. |
-| Esc | Вернуться в Hub. К своей копии возвращайся через Work. |
+| 1 / 2 | A (Baseline) — both objects use the control material. B (Experiment) — HLSL on the left, Graph on the right. All white before edits. |
+| M | Both Mesh Filter components toggle between RGB and NoColor. Geometry remains the same. |
+| C | Pair → only left → only right → pair. Single object occupies the center, camera is stationary. In A, the control material is preserved. |
+| P / period | Pause local time / single 1/60 s step. Triangles are stationary. |
+| R | Reset A, RGB, pair, panel, and time to 0. Files are saved. |
+| H / F9 | Panel / PNG without panel in Captures/L01 relative to project or persistentDataPath in Player. The name specifies mode, mesh, view 0–2, and tick. |
+| Esc | Return to Hub. Return to your copy via Work. |
 
-## Откуда берётся цвет
+## Where Color Comes From
 
-CPU выбирает меш и материал для команды рисования. У каждого угла есть позиция, у RGB дополнительно записан цвет. Вершинная программа выдаёт положение на экране и данные для растеризатора. Внутри треугольника растеризатор вычисляет промежуточные значения, фрагментная программа выбирает итоговый цвет. При одинаковой глубине достаточно весов по площади. Например, на четверти пути от чёрного до линейного серого 0,8 получаем 0,75 × 0 + 0,25 × 0,8 = 0,2. При выводе в sRGB это около 0,485. Пипетка на PNG и линейное значение до вывода отвечают на разные вопросы.
+The CPU selects the mesh and material for the draw call. Each corner has a position, and RGB additionally records a color. The vertex shader outputs the screen position and data for the rasterizer. Inside the triangle, the rasterizer calculates intermediate values, and the fragment shader selects the final color. With the same depth, area weights are sufficient. For example, at a quarter of the way from black to linear gray 0.8, we get 0.75 × 0 + 0.25 × 0.8 = 0.2. When outputting to sRGB, this is approximately 0.485. The eyedropper on the PNG and the linear value before output answer different questions.
 
-## Четыре опыта
+## Four Experiments
 
-**0:00–0:20 · Вход.** Установи 16:9. Камера в (0, 0, −5), ортографический размер 2,25. Локальные вершины в метрах — (−1,25, −1, 0), (0, 1,25, 0), (1,25, −1, 0). Выдели Geometry/RGB.asset и сравни данные с Geometry/NoColor.asset. В B нажми P, H и C. В Window → Analysis → Frame Debugger включи Enable и найди событие, после которого появляется треугольник. Запиши меш, материал и проход. Если видишь только панель, отключи отладчик, скрой интерфейс и повтори.
+**0:00–0:20 · Entry.** Set 16:9. Camera at (0, 0, −5), orthographic size 2.25. Local vertices in meters — (−1.25, −1, 0), (0, 1.25, 0), (1.25, −1, 0). Select Geometry/RGB.asset and compare data with Geometry/NoColor.asset. In B, press P, H, and C. In Window → Analysis → Frame Debugger, enable it and find the event after which the triangle appears. Record the mesh, material, and pass. If you only see the panel, disable the debugger, hide the interface, and repeat.
 
-**0:20–0:55 · HLSL.** Открой [VertexTint.shader](Shaders/VertexTint.shader) из Work. Отметь, где Properties задаёт Tint, SubShader выбирает URP, а Pass связывает Vert и Frag. В L01.1 опиши вход COLOR и путь до фрагмента. В L01.2 сначала проверь один канал, затем учти оттенок из Materials/HLSL.mat. Оставь Tint белым. Слева ожидай плавный переход, справа пока белый. Если оба белые, проверь режим B, RGB и путь к шейдеру материала.
+**0:20–0:55 · HLSL.** Open [VertexTint.shader](Shaders/VertexTint.shader) from Work. Note where Properties defines Tint, SubShader selects URP, and Pass links Vert and Frag. In L01.1, describe the COLOR input and the path to the fragment. In L01.2, first check one channel, then account for the tint from Materials/HLSL.mat. Leave Tint white. Expect a smooth transition on the left, while the right remains white for now. If both are white, check mode B, RGB, and the path to the material shader.
 
-**0:55–1:30 · Graph.** Открой [VertexTint.shadergraph](Graphs/VertexTint.shadergraph) из Work. В стеке Fragment найди Base Color. Воспроизведи опыт с Vertex Color, цветовым свойством Tint с белым значением и Multiply. Сохрани граф. Для проверки выбери файл графа в Project → Inspector → View Generated Shader. В проходе Unlit стартовая строка выглядит так
+**0:55–1:30 · Graph.** Open [VertexTint.shadergraph](Graphs/VertexTint.shadergraph) from Work. In the Fragment stack, find Base Color. Reproduce the experiment with Vertex Color, the Tint color property with a white value, and Multiply. Save the graph. To verify, select the graph file in Project → Inspector → View Generated Shader. In the Unlit pass, the starting line looks like this
 
 ```hlsl
 surface.BaseColor = IsGammaSpace() ? float3(1, 1, 1) : SRGBToLinear(float3(1, 1, 1));
 ```
 
-Граф учитывает пространство цвета константы. Для белого обе ветви дают единицу. После правки проследи новое выражение до атрибута и найди умножение. Если переходы различаются, сравни Tint и каналы на одинаковом меше. Для замеров используй C и H в одном Player с рабочей сценой по [протоколу](../../../../PERFORMANCE.md). Отключи Frame Debugger и отдели прогрев. Если разница меньше разброса, укажи это.
+The graph accounts for the constant's color space. For white, both branches yield one. After the edit, trace the new expression to the attribute and find the multiplication. If the transitions differ, compare Tint and channels on the same mesh. For measurements, use C and H in one Player with the Work scene according to the [protocol](../../../../PERFORMANCE.md). Disable the Frame Debugger and isolate the warmup. If the difference is less than the variance, indicate this.
 
-**1:30–2:00 · Проверка.** Нажми R, 2 и выбери Greywind → L01 → Check active experiment. Проверка читает пиксель у центра тяжести каждого объекта. Ожидание при белом оттенке — по ⅓ на канал с допуском 0,02. В стартовом варианте ожидается FAIL. Одно число не доказывает форму градиента. Пройди [маршрут B](Reference/README.md), переключи M и верни RGB. Для замены одного цвета в Play создай временную копию RGB через Instantiate в своём скрипте Work, измени один элемент массива colors и присвой массив обратно копии. Назначь её обоим Mesh Filter и повтори наблюдение. После остановки и повторного запуска проверь исходные входы.
+**1:30–2:00 · Verification.** Press R, 2 and select Greywind → L01 → Check active experiment. Verification reads the pixel at the centroid of each object. For a white tint, expect 1/3 per channel with a tolerance of 0.02. The Baseline variant is expected to result in FAIL. A single number does not prove the gradient shape. Follow [route B](Reference/README.md), toggle M and return RGB. To replace one color in Play, create a temporary copy of RGB via Instantiate in your Work script, change one element of the colors array, and assign the array back to the copy. Assign it to both Mesh Filter components and repeat the observation. After stopping and restarting, check the Baseline inputs.
 
-Сохрани два градиента, захват события, схему движения атрибута и расхождение с прогнозом в [журнале](../../../../Templates/NOTE.md). [Подсказки](../../../../Lessons/01_FirstFrame.md) открывай по очереди. Как дать камням разный цвет при одном материале?
+Save two gradients, event capture, a diagram tracing the attribute, and deviation from prediction in the [log](../../../../Templates/NOTE.md). Open [Hints](../../../../Lessons/01_FirstFrame.md) one by one. How can you give stones different colors with a single material?

@@ -1,26 +1,28 @@
-# L22 · GrassCompute — задание автору
+# L22 · GrassCompute — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/22_GrassCompute.md). Понятийные зависимости — 02 07 20 21. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/22_GrassCompute.md). Related concepts come from 02 07 20 21. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Как превратить список всех травинок в команды рисования без ожидания CPU в каждом кадре? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — cPU-эталон, самостоятельное ядро, отрисовка и таблица точности и времени.
+How can you turn a list of all grass blades into draw commands without making the CPU wait every frame? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — CPU baseline, standalone kernel, rendering, and a table of accuracy and time.
 
-Дать рабочий CPU-путь, вывод границ, описание структуры буфера и пустое безопасное ядро. Пример проверки GPU доступен отдельно от замеров. Исключить повторное освобождение памяти при выходе из Play Mode.
+## Implementation
 
-- Основной путь — `Assets/Course/05_OpenWorld/22_GrassCompute/Scenes/GrassCompute.unity`. Папка задачи — `Assets/Course/05_OpenWorld/22_GrassCompute/`. Короткий код записи Hub — `L22`.
-- Ориентиры по файлам — `GrassCull.compute + IndirectGrass.cs`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов Compute HLSL + C#. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [15 · Создание compute shader](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom/class-compute-shader/create) · [16 · Graphics.RenderMeshIndirect](https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/graphics/rendermeshindirect).
+Provide a working CPU path, a bounds visualization, buffer structure description, and an empty safe kernel. A GPU check example is available separately from the measurements. Prevent double disposal when leaving Play Mode.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/05_OpenWorld/22_GrassCompute/Scenes/GrassCompute.unity`. Task folder — `Assets/Course/05_OpenWorld/22_GrassCompute/`. Hub entry ID — `L22`.
+- Suggested files — `GrassCull.compute + IndirectGrass.cs`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (Compute HLSL + C#). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [15 · Creating a compute shader](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom/class-compute-shader/create) · [16 · Graphics.RenderMeshIndirect](https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/graphics/rendermeshindirect).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L22. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L22-A подготовь контролируемый вход и измеримый результат. Для размера группы G проверить 0, 1, G−1, G и G+1 элементов, всё внутри и всё вне. Пустой случай пропускает запуск. Нет дубликатов и устаревшего счётчика. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L22-B проводится по записи или вручную. Трава не исчезает на краю при ветре. Повторное открытие сцены не оставляет буферов. Сравнение включает подготовку данных и рисование. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Случайно исчезает целая группа. Проверить границы всей команды, затем размер записи, индекс и сброс счётчика. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Когда отсечение кластера травы целиком выгоднее проверки каждого экземпляра?» Не клади решение в лист. Заполни Evidence/L22.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L22. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L22-A. For group size G, check 0, 1, G−1, G, and G+1 elements, all inside and all outside. The empty case skips the launch. No duplicates and no stale counter. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L22-B manually or from a recording. Grass does not disappear at the edge with wind. Reopening the scene does not leave buffers. The comparison includes data preparation and drawing. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. An entire group disappears randomly. Check the boundaries of the whole command, then the entry size, index, and counter reset. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “When is culling a grass cluster as a whole more efficient than checking each instance?” Keep the answer out of the worksheet. Complete Evidence/L22.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

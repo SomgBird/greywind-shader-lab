@@ -1,72 +1,72 @@
-# 05. Сухой и мокрый сланец
+# 05. Dry and Wet Slate
 
-[Основы графики](../COURSE.md) · 3 ч · HLSL + Graph  
-Полезная подготовка — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md)
+[Graphics Fundamentals](../COURSE.md) · 3 h · HLSL + Graph<br>
+Suggested preparation — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md)
 
-**Почему один материал выглядит камнем, а другой — пластиком при одинаковой текстуре?**
+**Why does one material look like stone and another like plastic with the same texture?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/05_Lighting/Scenes/Lighting.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/05_Lighting/Scenes/Lighting.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Lambert задаёт зависимость диффузного отклика от угла. Метод Гуро вычисляет освещение по вершинам и интерполирует результат. В модели Блинна — Фонга форму блика задаёт угол нормали с полувектором. Френель связывает отражение с направлением наблюдения. URP Lit служит физически ориентированным эталоном.
+Lambert defines the dependence of diffuse response on the angle. Gouraud shading calculates lighting at vertices and interpolates the result. In the Blinn-Phong model, the shape of the specular highlight is determined by the angle between the normal and the half-vector. Fresnel links reflection to the viewing direction. URP Lit serves as a physically based reference.
 
-## Исходная сцена
+## Starting scene
 
-Две сферы разной плотности, сланцевая плита, один поворотный источник света, карта окружения. Уровень прилива задаётся готовым параметром.
+Two spheres of different densities, a slate slab, one point light source, an environment map. The tide level is set by a ready-made parameter.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Сравнить альбедо без света, прямой диффузный вклад и освещение от неба. Проверить ориентацию векторов света и взгляда. |
-| 0:30–1:25 | Перенести вычисление света с вершины во фрагмент. Сравнить движение узкого блика на редкой и плотной сетке. |
-| 1:25–2:20 | Собрать в Graph мокрый сланец, подключить через HLSL общую угловую функцию. Изучить её вызов в коде, сравнить со стандартным Lit и снять замеры. |
-| 2:20–3:00 | Настроить два состояния одной породы. Разделить режимы показа диффузной части, блика и отражения. Проверить камень в тени. |
+| 0:00–0:30 | Compare albedo without light, direct diffuse contribution, and sky lighting. Verify the orientation of light and view vectors. |
+| 0:30–1:25 | Move the light calculation from the vertex to the fragment. Compare the movement of a narrow highlight on a sparse and dense mesh. |
+| 1:25–2:20 | Assemble wet slate in the Graph, connect a shared angular function via HLSL. Study its call in the code, compare it with the standard Lit, and take measurements. |
+| 2:20–3:00 | Configure two states of the same rock. Separate the display modes for the diffuse part, highlight, and reflection. Verify the stone in shadow. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При развороте нормали от источника прямой Lambert-вклад падает до нуля. При отключении отражения остаётся рассеянная составляющая.
-- [ ] Блик меняется при движении камеры, рисунок камня остаётся на месте. Учащийся объясняет разницу Гуро и модели отражения.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] When the normal turns away from the source, the direct Lambert contribution drops to zero. When reflection is disabled, the diffuse component remains.
+- [ ] The highlight changes as the camera moves, while the stone pattern remains in place. The student explains the difference between Blinn and the reflection model.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Три режима освещения и короткий облёт камня при фиксированном источнике.
+Three lighting modes and a short flyby of the stone with a fixed source.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какая часть цвета должна измениться при неподвижном свете и вращении камеры?
+Which part of the color should change with stationary light and camera rotation?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Поверхность светится в тени. Последовательно отключить вклад неба, прямой свет и отражение, проверить затенение каждого.
+The surface glows in the shadow. Sequentially disable the sky contribution, direct light, and reflection, and verify the shadowing of each.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какая часть модели нужна для матовой породы в лесу, а какая пригодится хрому?
+Which part of the model is needed for matte rock in a forest, and which would be useful for chrome?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

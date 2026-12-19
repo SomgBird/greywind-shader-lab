@@ -1,28 +1,28 @@
 # Greywind Shader Lab
 
-Корень Unity — каталог `Shader Lab` внутри репозитория. Относительные пути в документации отсчитываются от него. Правила LFS расположены рядом с `Assets`. Перед импортом новой копии прочитай [GIT_LFS.md](GIT_LFS.md).
+The Unity root is the `Shader Lab` directory within the repository. Relative paths in the documentation are calculated from it. LFS rules are located next to `Assets`. Read [GIT_LFS.md](GIT_LFS.md) before importing a new copy.
 
-Один автономный проект Unity 7 Alpha для ПК. Курс на русском языке соединяет HLSL, Shader Graph, URP и проверку графики на маршруте Greywind. Сейчас доступны Hub, Calibration и пробный прыжок. Уроки отображаются как план.
+A single standalone Unity 7 Alpha project for PC. This English-language course connects HLSL, Shader Graph, URP, and graphics verification on the Greywind route. Hub, Calibration, the practice jump and [L01 · From Mesh to Pixel](Lessons/01_FirstFrame.md) are available. The Hub marks future lessons as Planned.
 
-## Быстрый запуск разработки
+## Development quick start
 
-1. Установи Git LFS, в корне клона выполни `git lfs install --local`, `git lfs pull` и `git lfs fsck`. Проверь [среду](ENVIRONMENT.md).
-2. Открой `Shader Lab` в Unity 7000.0.0a23, выбери `Assets/Course/00_Start/Hub.unity`, нажми Play и «Открыть стенд». Прямой вход — `Assets/Course/00_Start/Calibration.unity`. Сверь [управление](CONTROLS.md), [кадр](Evidence/S01/Calibration.png) и [отчёт S01](Evidence/S01.md).
-3. Этапы пилота перечислены в [плане разработки](ROADMAP.md). Учебная копия и Work описаны в [памятке](STUDY.md).
-4. Для продолжения достаточно строки из [передачи работы](HANDOFF.md), карточки активной темы и правил из [AGENTS.md](AGENTS.md).
+1. Install Git LFS, run `git lfs install --local`, `git lfs pull`, and `git lfs fsck` in the clone root. Check the [environment](ENVIRONMENT.md).
+2. Open `Shader Lab` in Unity 7000.0.0a23, select `Assets/Course/00_Start/Hub.unity`, press Play and "Open Calibration". Direct entry is `Assets/Course/00_Start/Calibration.unity`. Verify [controls](CONTROLS.md), [frame](Evidence/S01/Calibration.png), and [S01 report](Evidence/S01.md).
+3. Pilot stages are listed in the [development roadmap](ROADMAP.md). The study copy and Work are described in the [study guide](STUDY.md).
+4. To continue, you only need a line from the [handoff](HANDOFF.md), an active topic card, and rules from [AGENTS.md](AGENTS.md).
 
-## Навигация
+## Navigation
 
-| Задача | Документ |
+| Task | Document |
 |---|---|
-| Выбрать тему и посмотреть календарь | [COURSE.md](COURSE.md) |
-| Уточнить цели и границы | [REQUIREMENTS.md](REQUIREMENTS.md) |
-| Структура, исполняемые компоненты, сцены | [ARCHITECTURE.md](ARCHITECTURE.md) · [SCENES.md](SCENES.md) |
-| Художественные ориентиры и ассеты | [ART.md](ART.md) · [ASSETS.md](ASSETS.md) |
-| Сборка, ограничения и принятые решения | [ENVIRONMENT.md](ENVIRONMENT.md) · [DECISIONS.md](DECISIONS.md) |
-| Организация каждого урока | [AUTHORING.md](AUTHORING.md) · [шаблон](Templates/LESSON.md) |
-| Тесты, замеры, итоговый проект | [ACCEPTANCE.md](ACCEPTANCE.md) · [PERFORMANCE.md](PERFORMANCE.md) · [FINAL.md](FINAL.md) |
-| Состояние | [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md) |
-| Источники | [REFERENCES.md](REFERENCES.md) |
+| Select a topic and view the calendar | [COURSE.md](COURSE.md) |
+| Clarify goals and boundaries | [REQUIREMENTS.md](REQUIREMENTS.md) |
+| Structure, executable components, scenes | [ARCHITECTURE.md](ARCHITECTURE.md) · [SCENES.md](SCENES.md) |
+| Artistic landmarks and assets | [ART.md](ART.md) · [ASSETS.md](ASSETS.md) |
+| Build, constraints, and accepted decisions | [ENVIRONMENT.md](ENVIRONMENT.md) · [DECISIONS.md](DECISIONS.md) |
+| Organization of each lesson | [AUTHORING.md](AUTHORING.md) · [template](Templates/LESSON.md) |
+| Tests, measurements, final project | [ACCEPTANCE.md](ACCEPTANCE.md) · [PERFORMANCE.md](PERFORMANCE.md) · [FINAL.md](FINAL.md) |
+| Status | [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md) |
+| Sources | [REFERENCES.md](REFERENCES.md) |
 
-В Lessons находятся листы учащегося. В Tasks — внутренние задания разработчику. В Templates — формы для копирования. Результаты проверок находятся в Evidence, текущие статусы — в [PROGRESS.md](PROGRESS.md).
+Student worksheets are located in Lessons. Internal developer tasks are in Tasks. Templates are forms for copying. Verification results are in Evidence, current statuses are in [PROGRESS.md](PROGRESS.md).

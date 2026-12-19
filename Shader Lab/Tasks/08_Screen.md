@@ -1,26 +1,28 @@
-# L08 · Screen — задание автору
+# L08 · Screen — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/08_Screen.md). Понятийные зависимости — 02 04 06. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/08_Screen.md). Related concepts come from 02 04 06. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Какие ресурсы нужны для показа глубины и сколько стоит копирование всего кадра? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — схема буферов и два захвата кадра с разными требованиями входа.
+What resources are needed to display depth and what is the cost of copying the entire frame? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — A buffer diagram and two frame captures with different input requirements.
 
-Сделать отдельный профиль и переключатель обхода эффекта. Заготовка прохода отключена до настройки ресурсов. Подготовить метки глубины и диагностический материал. Дать инструкцию отката при пропадании изображения.
+## Implementation
 
-- Основной путь — `Assets/Course/01_Foundations/08_Screen/Scenes/Screen.unity`. Папка задачи — `Assets/Course/01_Foundations/08_Screen/`. Короткий код записи Hub — `L08`.
-- Ориентиры по файлам — `DepthView.shadergraph + DepthViewFeature.cs`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов Graph + HLSL + C#. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp).
+Create a separate profile and an effect bypass toggle. The pass template is disabled until resources are configured. Prepare depth markers and a diagnostic material. Provide rollback instructions if the image disappears.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/01_Foundations/08_Screen/Scenes/Screen.unity`. Task folder — `Assets/Course/01_Foundations/08_Screen/`. Hub entry ID — `L08`.
+- Suggested files — `DepthView.shadergraph + DepthViewFeature.cs`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (Graph + HLSL + C#). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L08. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L08-A подготовь контролируемый вход и измеримый результат. Сравнить линейную глубину с координатой меток по оси камеры. Смена размера окна не нарушает привязку UV. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L08-B проводится по записи или вручную. Отключение возвращает исходный кадр. Для каждой копии цвета указан потребитель либо показано её исчезновение. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Чёрный экран. Проверить момент доступности входа, назначение результата и попытку одновременно читать и писать одну текстуру. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Где разместить квантование PS1, чтобы оно не портило отрисовку текста?» Не клади решение в лист. Заполни Evidence/L08.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L08. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L08-A. Compare linear depth with the marker coordinate along the camera axis. Changing the window size does not break UV mapping. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L08-B manually or from a recording. Disabling returns the Baseline frame. For each color copy, a consumer is specified or its disappearance is shown. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. Black screen. Check the input availability point, the result destination, and the attempt to simultaneously read and write the same texture. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “Where to place PS1 quantization so it doesn't ruin text rendering?” Keep the answer out of the worksheet. Complete Evidence/L08.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

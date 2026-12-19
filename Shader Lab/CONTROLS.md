@@ -1,26 +1,26 @@
-# S01 · Калибровка и управление
+# S01 · Calibration and Control
 
-Открой `Assets/Course/00_Start/Hub.unity` и нажми Play. Мышью выбери «Открыть стенд». Стрелки листают программу. Рядом с темой видны её длительность и путь к листу относительно `Shader Lab/`. У строки «План» нет кнопки запуска. Для прямого входа открой `Assets/Course/00_Start/Calibration.unity` и нажми Play. В редакторе перед вводом щёлкни в Game.
+Open `Assets/Course/00_Start/Hub.unity` and press Play. Use the mouse to select "Open Calibration". The arrows scroll through the program. Next to the topic, you can see its duration and the path to the worksheet relative to `Shader Lab/`. The "Planned" row has no launch button. For direct entry, open `Assets/Course/00_Start/Calibration.unity` and press Play. In the editor, click into Game before entering.
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| 1 / 2 | A — матовый материал, B — блестящий. Меняются куб и рюкзак. Обе сферы сохраняют исходные материалы. |
-| C | По кругу «Шкала», «Глубина», берег. Из записи или повтора выходит со сбросом. |
-| WASD, правая кнопка мыши, пробел | На берегу двигайся относительно камеры, удерживай кнопку и веди мышь для орбиты. Нажми пробел на земле для прыжка. Падение ниже −2,5 м возвращает на стенд. |
-| P / точка | Пауза или продолжение / один шаг 1/60 с с остановкой. На русской раскладке используй физическую клавишу справа от запятой на раскладке US. |
-| F5 | Живой автоматический разбег и прыжок B–C. Записываются 111 состояний с нулевого по 110-е. В конце время остановится. |
-| F6 | Воспроизвести последнюю полную запись без коллизий. После сброса доступна поставляемая запись. Во время незаконченного прогона сначала дождись остановки или нажми R. |
-| H / F9 | Скрыть или показать панель / записать кадр без неё. |
-| R / Esc | Вернуть A, исходную камеру, героя и локальные часы / выйти в Hub. Файлы и Work сохраняются. |
+| 1 / 2 | A — matte material, B — glossy. The cube and backpack swap. Both spheres retain Baseline materials. |
+| C | Cycle through "Scale", "Depth", shore. Exits with a Reset from a recording or replay. |
+| WASD, right mouse button, space | Move relative to the camera on the shore, hold the button and move the mouse for orbit. Press space on the ground to jump. Falling below −2.5 m returns you to the test scene. |
+| P / period | Pause or resume / single 1/60 s step with stop. On other keyboard layouts, use the physical key immediately to the right of the US comma key. |
+| F5 | Live automatic run-up and jump B–C. Records 111 states from 0 to 110. Time stops at the end. |
+| F6 | Replay the last full recording without collisions. The supplied recording is available after a Reset. During an unfinished run, first wait for the stop or press R. |
+| H / F9 | Hide or show the panel / record a frame without it. |
+| R / Esc | Restore A, Baseline camera, hero, and local clock / exit to Hub. Files and Work are saved. |
 
-## Что сверить
+## What to verify
 
-На первом ракурсе 11 делений от линейного 0 до 1 с шагом 0,1. В sRGB разница яркости между соседями выглядит неодинаковой. Под шкалой проверь красную, зелёную и синюю вершины. Слева цена деления по высоте 25 см, справа по глубине 50 см. Длинные риски идут через метр. Плоскость под подставкой задаёт горизонталь.
+On the first view, there are 11 divisions from linear 0 to 1 with a step of 0.1. In sRGB, the brightness difference between neighbors looks uneven. Check the red, green, and blue vertices under the scale. On the left, each height division represents 25 cm. On the right, each depth division represents 50 cm. Long marks run every meter. The plane under the test scene sets the horizontal.
 
-Нажми C дважды. Камера на открытом месте отстоит от точки над героем на 6 м, смотрит вниз под углом 25°, вертикальный FOV 60°. Попробуй пройти кромку без прыжка, затем пройди её с прыжком от охристой полосы. Для контрольного прогона нажми F5. В исходной записи отрыв на шаге 29, контакт на шаге 70. Нажми F6, затем P в полёте. Сними по F9 кадр в каждом режиме с одним номером шага. Положение героя и камеры должно совпасть. Изменение блика на рюкзаке видно и на [A](Evidence/S01/JumpA.png), и на [B](Evidence/S01/JumpB.png) при t = 50/60 с.
+Press C twice. The camera in the open area is 6 m away from the point above the hero, looking down at a 25° angle, vertical FOV 60°. Try to pass the edge without jumping, then pass it with a jump from the ochre stripe. For a control run, press F5. In the Baseline recording, takeoff occurs at tick 29 and landing at tick 70. Press F6, then P in flight. Capture a frame with F9 in each mode at the same step number. The position of the hero and camera must match. The change in the backpack highlight is visible in both [A](Evidence/S01/JumpA.png) and [B](Evidence/S01/JumpB.png) at t = 50/60 s.
 
-## Где искать результат
+## Where to find the result
 
-В Editor открой `Captures/S01/`, в Player — `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Shader Lab/Captures/S01/`. Каждый снимок получает свой каталог UTC. Внутри лежат `Frame.png` 1280×720, `Record.json` с параметрами, при записи или повторе также `Track.json`. В Game размер предпросмотра зависит от окна, кадр остаётся 16:9. Студийные камеры имеют FOV 34°. Экспозиция постоянна, постобработка выключена.
+In Editor, open `Captures/S01/`, in Player — `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Shader Lab/Captures/S01/`. Each snapshot receives its own UTC-stamped folder. Inside, there are `Frame.png` 1280×720, `Record.json` with parameters, and also `Track.json` during recording or replay. In Game, the preview size depends on the window, the frame remains 16:9. Studio cameras have an FOV of 34°. Exposure is constant, post-processing is off.
 
-Для точного повторения из каталога проекта запусти собранный Player с ключом `-greywind-export`. Он перейдёт из Hub на стенд, запишет шкалу A в нулевой момент и варианты A и B на шаге 50, затем закроется. Каталоги будут указаны в журнале. [Команды и результаты](Evidence/S01.md).
+For exact repetition, launch the built Player from the project folder with the `-greywind-export` key. It will transition from Hub to the test scene, record scale A at moment zero and variants A and B at step 50, then close. Folder paths will appear in the log. [Commands and results](Evidence/S01.md).

@@ -1,26 +1,28 @@
-# L12 · MirrorBay — задание автору
+# L12 · MirrorBay — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/12_MirrorBay.md). Понятийные зависимости — 08 10 11. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/12_MirrorBay.md). Related concepts come from 08 10 11. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Как сохранить характер статичного пререндера, когда камера проходит над водой? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — обложка условного диска 1997 года, облёт и обоснование выбора отражения.
+How can you preserve the character of a static prerender when the camera passes over water? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — Cover of a hypothetical 1997 disc, flyover, and justification for the reflection choice.
 
-Дать безопасно отключённую зеркальную камеру, согласованную матрицу отсечения, очистку ресурсов и ограничение слоёв. Оставить смешивание воды и выбор отражения в упражнении. Запретить рендер воды собственной камерой отражения.
+## Implementation
 
-- Основной путь — `Assets/Course/02_RetroCGI/12_MirrorBay/Scenes/MirrorBay.unity`. Папка задачи — `Assets/Course/02_RetroCGI/12_MirrorBay/`. Короткий код записи Hub — `L12`.
-- Ориентиры по файлам — `BayWater.shadergraph + MirrorProfile.asset`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов Graph + HLSL + C#. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/).
+Provide a safely disabled mirror camera, an aligned clipping matrix, resource cleanup, and layer limits. Leave water blending and reflection selection in the exercise. Exclude the water from the reflection camera's culling mask.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/02_RetroCGI/12_MirrorBay/Scenes/MirrorBay.unity`. Task folder — `Assets/Course/02_RetroCGI/12_MirrorBay/`. Hub entry ID — `L12`.
+- Suggested files — `BayWater.shadergraph + MirrorProfile.asset`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (Graph + HLSL + C#). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L12. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L12-A подготовь контролируемый вход и измеримый результат. При выключении дополнительной камеры исчезают её вызовы. Проверить отсутствие рекурсии и пересоздание ресурсов при смене разрешения. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L12-B проводится по записи или вручную. Отражение не переворачивается при повороте, море сходится с небом, волны сохраняют масштаб. Сравнение охватывает полный кадр. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Пена возникает на небе. Проверить дальнюю глубину, фон, знак разности и выборку до отрисовки прозрачной воды. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Какую часть этой воды стоит перенести в спокойную бухту Greywind?» Не клади решение в лист. Заполни Evidence/L12.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L12. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L12-A. When the additional camera is disabled, its calls disappear. Check for the absence of recursion and resource recreation upon resolution change. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L12-B manually or from a recording. The reflection does not flip when turning, the sea meets the sky, and waves maintain their scale. The comparison covers the full frame. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. Foam appears in the sky. Check the far depth, background, difference sign, and sampling before rendering transparent water. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “Which part of this water should be moved to the calm Greywind bay?” Keep the answer out of the worksheet. Complete Evidence/L12.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

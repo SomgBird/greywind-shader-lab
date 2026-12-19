@@ -1,72 +1,72 @@
-# 17. Глубина хвойного леса
+# 17. Depth in a Conifer Forest
 
-[Природа Greywind](../COURSE.md) · 4 ч · Graph + HLSL  
-Полезная подготовка — [06](../Lessons/06_Passes.md) · [07](../Lessons/07_Wind.md) · [16](../Lessons/16_RockMoss.md)
+[Greywind Environments](../COURSE.md) · 4 h · Graph + HLSL<br>
+Suggested preparation — [06](../Lessons/06_Passes.md) · [07](../Lessons/07_Wind.md) · [16](../Lessons/16_RockMoss.md)
 
-**Как создать плотную лесную чащу, если камере нужно свободное место для движения?**
+**How can you create a dense forest thicket if the camera needs free space to move?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/04_Greywind/17_ForestPath/Scenes/ForestPath.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/04_Greywind/17_ForestPath/Scenes/ForestPath.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Читаемость зависит от крупных силуэтов, контраста и просветов между группами деревьев. Пустые части карточек хвои тоже могут требовать обработки. Доля покрытия на mip-уровнях влияет на толщину кроны. Цвет экземпляра и фаза ветра не должны дробить набор общих материалов без необходимости.
+Readability depends on large silhouettes, contrast, and gaps between tree groups. Empty parts of the needle cards may also require processing. The coverage share at mip levels affects the crown thickness. Instance color and wind phase should not fragment the set of shared materials unnecessarily.
 
-## Исходная сцена
+## Starting scene
 
-Развилка с плотной и разреженной группой хвойных деревьев, кромка обрыва, маршрут с двумя поворотами. Подготовлены карточки двух форм, LOD и текстура с альфой.
+A fork with a dense and sparse group of coniferous trees, a cliff edge, and a route with two turns. Two forms of cards, LOD, and an alpha texture are prepared.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:35 | Расставить группы по силуэту и оставить видимый просвет к океану. Проверить тропу без текстур и с отключённым ветром. |
-| 0:35–1:50 | Собрать кору, подлесок и два профиля хвои в графе. Ввести устойчивое изменение цвета и подключить общую HLSL-функцию ветра. |
-| 1:50–3:10 | Сохранить плотность кроны вдалеке. Сравнить свободный прямоугольник и плотно обрезанную геометрию карточки. Записать число треугольников и время GPU. |
-| 3:10–4:00 | Повторить путь с камерой около 6 и 3 м до персонажа. Проверить корни, поворот у ствола и зону приземления. Упростить тени вдали. |
+| 0:00–0:35 | Arrange groups by silhouette and leave a visible gap toward the ocean. Check the path without textures and with wind disabled. |
+| 0:35–1:50 | Assemble bark, undergrowth, and two needle profiles in the graph. Input a stable color change and connect the shared HLSL wind function. |
+| 1:50–3:10 | Preserve crown density in the distance. Compare a loose rectangular card and a tightly trimmed card. Record the triangle count and GPU time. |
+| 3:10–4:00 | Repeat the path with the camera at approximately 6 and 3 m from the character. Check the roots, the turn by the trunk, and the landing zone. Simplify shadows in the distance. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Зерно размещения фиксировано. Количество материалов не растёт линейно с деревьями. Проверить силуэт при переключении уровня детализации.
-- [ ] На повороте видны стопы героя и нужная полка. Контур дальней группы не исчезает при смене mip-уровня.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Placement seed is fixed. The number of materials does not grow linearly with trees. Check the silhouette when switching the level of detail.
+- [ ] The hero's feet and the required ledge are visible at the turn. The contour of the distant group does not disappear when changing the mip level.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Два вида одного леса, проход по тропе и сравнение затрат на карточки.
+Two views of the same forest, a walkthrough of the trail, and a comparison of foliage card costs.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Сколько слоёв карточек скрыто за ближайшей веткой?
+How many card layers are hidden behind the nearest branch?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Лес редеет скачком. Зафиксировать меш и проверить покрытие альфы на соседних mip-уровнях, затем отдельно включить LOD.
+The forest thins out abruptly. Fix the mesh and check alpha coverage on adjacent mip levels, then enable LOD separately.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Когда увеличение числа треугольников может снизить общее время GPU?
+When can increasing the triangle count reduce the total GPU time?
 
-## Материалы
+## Resources
 
-[03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [13 · Оптимизация отрисовки](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method)
+[03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [13 · Rendering optimization](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

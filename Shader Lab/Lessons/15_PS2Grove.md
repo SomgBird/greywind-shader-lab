@@ -1,72 +1,72 @@
-# 15. Лес начала двухтысячных
+# 15. An Early 2000s Forest
 
-[PS1 и PS2](../COURSE.md) · 3 ч · Graph + HLSL  
-Полезная подготовка — [05](../Lessons/05_Lighting.md) · [06](../Lessons/06_Passes.md) · [08](../Lessons/08_Screen.md) · [14](../Lessons/14_PS1Color.md)
+[PS1 and PS2](../COURSE.md) · 3 h · Graph + HLSL<br>
+Suggested preparation — [05](../Lessons/05_Lighting.md) · [06](../Lessons/06_Passes.md) · [08](../Lessons/08_Screen.md) · [14](../Lessons/14_PS1Color.md)
 
-**Как добиться мягкости ранней консольной 3D-графики без потери формы камней и силуэта игрока?**
+**How can you achieve the softness of early console 3D graphics without losing the shape of rocks and the player's silhouette?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/03_Console/15_PS2Grove/Scenes/PS2Grove.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/03_Console/15_PS2Grove/Scenes/PS2Grove.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Для выбранной стилизации характерны стабильная перспектива, ограниченная детализация и заранее подготовленная светотень. Вершинный цвет меняется вместе с плотностью меша. Наложенные прозрачные слои и свечение способны скрыть глубину. Здесь воспроизводится конкретное художественное решение.
+The chosen stylization is characterized by stable perspective, limited detail, and pre-baked lighting and shadows. Vertex color changes along with mesh density. Overlaid transparent layers and glow can hide depth. A specific artistic solution is reproduced here.
 
-## Исходная сцена
+## Starting scene
 
-Лесной склон в той же геометрии, что и в сравнительном кадре PS1, арка из камня, водопад, герой и две карточки тумана. Есть запечённое освещение и простой вариант без него.
+A forest slope in the same geometry as in the comparative PS1 frame, a stone arch, a waterfall, the hero, and two fog cards. There is baked lighting and a simple version without it.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Вернуть обычные позиции и перспективные UV. Сравнить мягкую фильтрацию и точечную выборку на тропе, не меняя освещение. |
-| 0:30–1:20 | В графе смешать запечённое затенение и цвет вершин. Проверить, что затенение не умножается дважды. Отдельно осветить движущегося персонажа. |
-| 1:20–2:20 | Вынести в HLSL компактный блик по направлению взгляда. Добавить слои брызг, затем отдельно включить слабое свечение светлых мест. |
-| 2:20–3:00 | Снять одинаковый прыжок в PS1, PS2 и PS2 без постобработки. Назвать три фактора, которые сохраняют стиль в последнем варианте. |
+| 0:00–0:30 | Restore normal positions and perspective UVs. Compare soft filtering and point sampling on the path without changing the lighting. |
+| 0:30–1:20 | In the graph, mix baked shadowing and vertex color. Verify that shadowing is not multiplied twice. Light the moving character separately. |
+| 1:20–2:20 | Move a compact specular highlight based on view direction to HLSL. Add splash layers, then separately enable a weak glow for bright areas. |
+| 2:20–3:00 | Record the same jump in PS1, PS2, and PS2 without post-processing. Name three factors that preserve the style in the latter version. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Переключение профиля отключает привязку, аффинную интерполяцию и низкое разрешение. Параметры движения совпадают.
-- [ ] За брызгами читается следующий уступ. В тени видны ноги персонажа. Выключение свечения не уничтожает характер освещения.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Switching the profile disables snapping, affine interpolation, and low resolution. Movement parameters match.
+- [ ] The next ledge is visible through the splashes. The character's legs are visible in the shadow. Turning off the glow does not destroy the character of the lighting.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Серия одинаковых прыжков, исходный профиль и два упрощения с указанием потерь.
+A series of identical jumps, the Baseline profile, and two simplifications indicating the losses.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Что отличает кадр от PS1 при отключённом свечении?
+What distinguishes the frame from PS1 when the glow is turned off?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Стволы стали почти чёрными. Проверить запечённую тень в текстуре, вершинный цвет и окклюзию материала по отдельности.
+The trunks became almost black. Check the baked shadow in the texture, vertex color, and material occlusion separately.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какие части образа стоит сохранить в матовом лесу Greywind?
+Which parts of the image should be preserved in the matte Greywind forest?
 
-## Материалы
+## Resources
 
-[04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [11 · PlayStation 2](https://www.copetti.org/writings/consoles/playstation-2/)
+[04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [11 · PlayStation 2](https://www.copetti.org/writings/consoles/playstation-2/)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

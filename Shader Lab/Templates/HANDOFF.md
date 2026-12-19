@@ -1,9 +1,9 @@
-# Состояние на дату
+# Status as of date
 
-- Активный ID и подэтап
-- Ветка, ревизия и состояние редактора
-- Проверенные пути и изменённые файлы
-- Выполненные тесты, реальные результаты и отчёт
-- Что осталось непроверенным и почему
-- Новые файлы LFS, их размер и статус доступности
-- Следующее точное действие и минимальный список файлов для чтения
+- Active ID and sub-step
+- Branch, revision, and editor state
+- Verified paths and modified files
+- Completed tests, actual results, and report
+- What remains unverified and why
+- New LFS files, their size, and availability status
+- Next exact action and minimum list of files to read

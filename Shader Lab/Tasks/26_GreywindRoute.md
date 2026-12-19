@@ -1,26 +1,28 @@
-# L26 · GreywindRoute — задание автору
+# L26 · GreywindRoute — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/26_GreywindRoute.md). Понятийные зависимости — 08 12 15 19 23 25. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/26_GreywindRoute.md). Related concepts come from 08 12 15 19 23 25. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Какие приёмы из четырёх направлений останутся в твоей игре после проверки маршрута в движении? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — четыре сравнения с базой, итоговый маршрут, отчёт и переносимый комплект материалов.
+Which techniques from the four course tracks will remain in your game after checking the route in motion? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — Four comparisons with the Baseline, final route, report, and portable material kit.
 
-Подготовить нейтральный маршрут с работающими возвратом и профилем сброса. Не включать готовый итоговый вид. Разрешить выбор собственных копий из Work через локальные привязки. Эталонные измерения остаются в отчёте.
+## Implementation
 
-- Основной путь — `Assets/Course/07_Final/26_GreywindRoute/Scenes/GreywindRoute.unity`. Папка задачи — `Assets/Course/07_Final/26_GreywindRoute/`. Короткий код записи Hub — `L26`.
-- Ориентиры по файлам — `GreywindRoute.unity + LookProfiles/`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов Все инструменты. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [17 · GPU Profiler](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-gpu) · [20 · Unity Alpha и изменения API](https://unity.com/releases/editor/alpha).
+Prepare a neutral route with a working return and a Reset profile. Do not include the finished final view. Allow selection of your own copies from Work via local bindings. Reference measurements remain in the report.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/07_Final/26_GreywindRoute/Scenes/GreywindRoute.unity`. Task folder — `Assets/Course/07_Final/26_GreywindRoute/`. Hub entry ID — `L26`.
+- Suggested files — `GreywindRoute.unity + LookProfiles/`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (All tools). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [17 · GPU Profiler](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-gpu) · [20 · Unity Alpha and API changes](https://unity.com/releases/editor/alpha).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L26. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L26-A подготовь контролируемый вход и измеримый результат. Все профили работают после чистого открытия. Зависимости переносимого комплекта не ведут в упражнения или Work. Отключение профиля возвращает базовый кадр. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L26-B проводится по записи или вручную. Есть данные двух ракурсов и фактическое заключение о бюджете. Пройдены прыжки и возврат, ограничения перечислены. Обоснован отказ хотя бы от одного эффекта. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Одинаковый кадр даёт разные выводы. Проверить экспозицию, внутреннее разрешение, состояние времени, число камер и прогрев вариантов. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Какие три решения можно перенести в основной проект независимо от версии URP и что потребует адаптера?» Не клади решение в лист. Заполни Evidence/L26.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L26. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L26-A. All profiles work after a clean open. Portable kit dependencies do not lead to exercises or Work. Disabling a profile returns the Baseline frame. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L26-B manually or from a recording. There is data from two angles and a factual conclusion on the budget. Jumps and return are completed, constraints are listed. Rejection of at least one effect is justified. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. The same frame yields different conclusions. Check exposure, internal resolution, time of day state, number of cameras, and variant warm-up. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “Which three solutions can be moved to the main project regardless of the URP version and what will require an adapter?” Keep the answer out of the worksheet. Complete Evidence/L26.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

@@ -1,72 +1,72 @@
-# 20. Лес до горизонта
+# 20. Forest to the Horizon
 
-[Большие сегменты](../COURSE.md) · 3 ч · Graph + C#  
-Полезная подготовка — [04](../Lessons/04_Sampling.md) · [08](../Lessons/08_Screen.md) · [17](../Lessons/17_ForestPath.md) · [19](../Lessons/19_SnowAndCave.md)
+[Large World Sections](../COURSE.md) · 3 h · Graph + C#<br>
+Suggested preparation — [04](../Lessons/04_Sampling.md) · [08](../Lessons/08_Screen.md) · [17](../Lessons/17_ForestPath.md) · [19](../Lessons/19_SnowAndCave.md)
 
-**Как с вершины сохранить узнаваемый лес и далёкий водопад, не рисуя каждую ветвь?**
+**How can you preserve a recognizable forest and a distant waterfall from the summit without rendering every branch?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/05_OpenWorld/20_RidgeView/Scenes/RidgeView.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/05_OpenWorld/20_RidgeView/Scenes/RidgeView.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Размер проекции зависит от габарита объекта, глубины и поля зрения. Геометрический LOD снижает детализацию сетки, а упрощение материала уменьшает стоимость пикселя. Импостор подменяет объём изображением и ограничивает пригодные ракурсы. Дымка скрывает различия, но сама по себе не убирает вызовы.
+Projection size depends on object dimensions, depth, and field of view. Geometric LOD reduces mesh detail, while material simplification reduces pixel cost. An impostor replaces volume with an image and limits suitable viewing angles. Fog hides differences but does not remove draw calls by itself.
 
-## Исходная сцена
+## Starting scene
 
-Три плана побережья с группой деревьев и отдельным маяком. Даны варианты мешей, упрощённые материалы и атлас направлений. Есть обзор с вершины и движение из леса по диагонали.
+Three coastal planes with a group of trees and a separate lighthouse. Mesh variants, simplified materials, and a normal atlas are provided. There is a view from the summit and movement from the forest diagonally.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:25 | Оценить высоту дерева в пикселях на трёх дистанциях. Изменить FOV и сравнить фиксированную дистанцию с относительным размером на экране. |
-| 0:25–1:20 | Отключить смену материала. Выбрать уровни сеток по силуэту, проверить тени и неизменность коллайдера. Затем зафиксировать меш и упростить только шейдер. |
-| 1:20–2:20 | Заменить дальнюю рощу группой силуэтов или импостором. Проверить изменение угла при подъёме и момент появления упрощённой тени. |
-| 2:20–3:00 | Сравнить четыре сочетания детализации сетки и материала в лесу и на вершине. Оставить самый дешёвый приемлемый вариант для каждого плана. |
+| 0:00–0:25 | Evaluate the tree height in pixels at three distances. Change the FOV and compare a fixed distance with the relative size on the screen. |
+| 0:25–1:20 | Disable material switching. Select mesh levels by silhouette, check shadows and collider invariance. Then fix the mesh and simplify only the shader. |
+| 1:20–2:20 | Replace the distant grove with a group of silhouettes or an impostor. Check the angle change during ascent and the moment the simplified shadow appears. |
+| 2:20–3:00 | Compare four combinations of mesh and material detail in the forest and on the summit. Keep the cheapest acceptable option for each plane. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При смене визуальных уровней число и положение игровых коллайдеров постоянны. Для крайних расстояний выбран ожидаемый уровень.
-- [ ] На подъёме маяк не исчезает, роща не разворачивается заметной плоскостью. Изменение качества объяснено по кадрам и времени.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] When visual levels change, the number and position of game colliders remain constant. For extreme distances, the expected level is selected.
+- [ ] During ascent, the lighthouse does not disappear, and the grove does not flip into a noticeable plane. Quality changes are explained by frame and time.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Матрица 2 × 2 для двух камер и запись перехода от хвои к дальнему силуэту.
+A 2 × 2 matrix for two cameras and a recording of the transition from needles to the distant silhouette.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Почему один и тот же порог в метрах даёт разный размер дерева на двух камерах?
+Why does the same threshold in meters yield different tree sizes on two cameras?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Переход слишком заметен. Сначала проверить среднюю светлоту и силуэт, затем расстояние и способ смешивания.
+The transition is too noticeable. First check the average brightness and silhouette, then the distance and blending method.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какие объекты должны оставаться ориентирами за пределами загруженного игрового сегмента?
+Which objects should remain as landmarks outside the loaded game segment?
 
-## Материалы
+## Resources
 
-[05 · Mipmap streaming](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/textures/texture-loading/texture-streaming/introduction) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [13 · Оптимизация отрисовки](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method)
+[05 · Mipmap streaming](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/textures/texture-loading/texture-streaming/introduction) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group) · [13 · Rendering optimization](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

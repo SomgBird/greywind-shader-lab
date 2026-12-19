@@ -1,26 +1,28 @@
-# L09 · SurfaceLab — задание автору
+# L09 · SurfaceLab — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/09_SurfaceLab.md). Понятийные зависимости — 03 04. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/09_SurfaceLab.md). Related concepts come from 03 04. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Как получить три разных материала из одного поля шума и не потерять рисунок вдали? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — три образца, карта вклада октав и таблица цены двух реализаций.
+How can you obtain three different materials from a single noise field without losing the pattern at a distance? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — Three samples, an octave contribution map, and a cost table for two implementations.
 
-Поставить простой шум и тестовую запечённую карту в один диапазон. Дать инструмент выгрузки с явным размером и гаммой. В накопителе работает одна октава, итоговая смесь открыта для упражнения.
+## Implementation
 
-- Основной путь — `Assets/Course/02_RetroCGI/09_SurfaceLab/Scenes/SurfaceLab.unity`. Папка задачи — `Assets/Course/02_RetroCGI/09_SurfaceLab/`. Короткий код записи Hub — `L09`.
-- Ориентиры по файлам — `SurfaceNoise.hlsl + Marble.shadergraph`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов HLSL + Graph. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/).
+Place simple noise and a test baked map into the same range. Provide an export tool with explicit size and gamma. Start with one octave in the accumulator. Leave the final blend to the learner.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/02_RetroCGI/09_SurfaceLab/Scenes/SurfaceLab.unity`. Task folder — `Assets/Course/02_RetroCGI/09_SurfaceLab/`. Hub entry ID — `L09`.
+- Suggested files — `SurfaceNoise.hlsl + Marble.shadergraph`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (HLSL + Graph). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L09. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L09-A подготовь контролируемый вход и измеримый результат. Для фиксированного набора координат и времени повторная выборка воспроизводима. Проверить диапазон маски при одном и шести слоях. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L09-B проводится по записи или вручную. Крупные формы сохраняются при удалении. Смена параметра искажения изгибает прожилки без сдвига всей текстуры. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Рисунок плывёт при переносе модели. Вывести координаты до искажения и проверить их привязку. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Какие данные выгодно запечь для целого острова, а какие менять по времени?» Не клади решение в лист. Заполни Evidence/L09.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L09. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L09-A. For a fixed set of coordinates and time, re-sampling is reproducible. Check the mask range with one and six layers. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L09-B manually or from a recording. Large shapes are preserved upon removal. Changing the distortion parameter bends veins without shifting the entire texture. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. The pattern drifts when moving the model. Output coordinates before distortion and check their binding. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “What data is efficient to bake for an entire island, and what should change over time?” Keep the answer out of the worksheet. Complete Evidence/L09.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

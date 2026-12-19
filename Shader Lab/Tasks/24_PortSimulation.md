@@ -1,26 +1,28 @@
-# L24 · PortSimulation — задание автору
+# L24 · PortSimulation — Authoring task
 
-**Режим разработки чистой ветки course.** Входной документ — [лист учащегося](../Lessons/24_PortSimulation.md). Понятийные зависимости — 20 21. Для отдельного запуска нельзя требовать чужие решения или открытый Hub.
+**Develop on the clean course branch.** Start with the [learner worksheet](../Lessons/24_PortSimulation.md). Related concepts come from 20 21. The scene must run independently without other solutions or an open Hub.
 
-## Зачем сцена
+## Scene objective
 
-Как освободить бюджет CPU для графики, сохранив жизненно важные действия за пределами камеры? Убедись, что исходное состояние даёт увидеть именно эту проблему. Ожидаемый учебный результат — профиль CPU, сравнение поиска и воспроизводимая запись движения без зависимости от камер.
+How can you free up CPU budget for graphics while keeping vital actions outside the camera's view? Make sure the starting scene illustrates this question.
 
-## Что реализовать
+Expected learner deliverables — CPU profile, comparison of search, and reproducible movement recording without camera dependency.
 
-Подготовить детерминированный сценарий, один таймер события, независимый от отображения режим и полный перебор как эталон. Предоставить тест среди соседних ячеек. Зафиксировать семантику шага и сроки до оптимизации.
+## Implementation
 
-- Основной путь — `Assets/Course/06_Crowds/24_PortSimulation/Scenes/PortSimulation.unity`. Папка задачи — `Assets/Course/06_Crowds/24_PortSimulation/`. Короткий код записи Hub — `L24`.
-- Ориентиры по файлам — `PortScheduler.cs + CrowdRecorder.cs`. Пути выбирай по [структуре](../ARCHITECTURE.md). Сохрани имена и связи в Lesson.md. Для недоступной функции Alpha запиши ограничение с минимальным воспроизведением.
-- Дай локальные режимы «Исходное», «Опыт» и «Сброс». В исходном режиме обеспечь жизнеспособную сцену. В режиме опыта оставь подписанные, компилируемые точки для самостоятельной работы. Рабочий код не должен зависеть от файлов учащегося.
-- По листу учащегося напиши локальный Lesson.md и инструкцию по каждому органу управления. Контрольные результаты должны иметь объяснение, проверяемые входы и ссылки на доступные примеры. Уточни текущие пути Inspector по локальному пакету.
-- Разбери назначение инструментов C# + Profiler. Для случая, когда сравнение двух реализаций предусмотрено листом, проверь одинаковые входы и выведи код из графа, если версия позволяет. Покажи содержательную часть преобразования.
-- Справка по теме — [17 · GPU Profiler](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-gpu) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api).
+Prepare a deterministic scenario, one event timer, a display-independent mode, and a brute-force search as the baseline. Provide a test among neighboring cells. Fix step semantics and deadlines before optimization.
 
-## Проверка авторской части
+- Main scene — `Assets/Course/06_Crowds/24_PortSimulation/Scenes/PortSimulation.unity`. Task folder — `Assets/Course/06_Crowds/24_PortSimulation/`. Hub entry ID — `L24`.
+- Suggested files — `PortScheduler.cs + CrowdRecorder.cs`. Follow the [project structure](../ARCHITECTURE.md). Record names and dependencies in Lesson.md. Document unavailable Alpha features with a minimal reproduction.
+- Provide local Baseline, Experiment and Reset controls. Baseline must run as supplied. In Experiment, mark the places for learner changes and ensure the starter code compiles. Keep the working implementation independent of learner files.
+- Use the worksheet to write a local Lesson.md covering each control. Explain expected results, specify reproducible inputs and link to available examples. Check Inspector paths against the installed package.
+- Explain the role of each tool (C# + Profiler). Where the worksheet calls for a comparison, use identical inputs for both implementations and show the generated shader code if supported. Highlight the relevant transformation.
+- Resources — [17 · GPU Profiler](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-gpu) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api).
 
-1. Выполни сценарий [приёмки](../ACCEPTANCE.md) с идентификатором L24. Проверь отсутствие ссылок на Work, прямой запуск, повторный вход, возврат в Hub и восстановление состояния.
-2. Для теста L24-A подготовь контролируемый вход и измеримый результат. Для эталонной группы после фильтрации радиуса множества соседей совпадают. Событие у маяка срабатывает ровно один раз в заданном окне и при скрытых моделях. В стартовой версии проверяй данные стенда или отдельную фикстуру. Проверка незавершённого упражнения вызывается отдельно.
-3. Проверка L24-B проводится по записи или вручную. При развороте жители продолжают путь. Плотная очередь измерена отдельно. Показано, какое вычисление ограничивает выбранную нагрузку. Укажи, какие режимы и ракурсы нужны в Reference/README.md.
-4. Контроль диагностики в изолированной копии. Персонаж опаздывает, когда камера отвернулась. Проверить, не используется ли флаг видимости как разрешение продвигать игровые часы. Воспроизведи соответствующий сбой или запиши ограничения. Не поставляй сломанное состояние.
-5. Ожидаемый вопрос для проверки понимания — «Какие решения допустимо вычислять реже для прохожего и нельзя откладывать для торговца во время сделки?» Не клади решение в лист. Заполни Evidence/L24.md по [шаблону](../Templates/REPORT.md), обнови [статус](../PROGRESS.md) и [передачу работы](../HANDOFF.md).
+## Author acceptance checks
+
+1. Run the [acceptance procedure](../ACCEPTANCE.md) for L24. Check for references to Work, then test direct launch, re-entry, return to Hub and state restoration.
+2. Prepare a controlled input and a measurable result for L24-A. For the Baseline group, after radius filtering, the sets of neighbors match. The event at the lighthouse triggers exactly once in the given window and with hidden models. Test the scene data or an independent fixture in the starter version. Run checks for the unfinished exercise separately.
+3. Verify L24-B manually or from a recording. Upon turning, residents continue their path. The dense queue is measured separately. Identify the computation that limits performance at the selected load. List the required modes and viewpoints in Reference/README.md.
+4. Test diagnostics in an isolated copy. The character is late when the camera is turned away. Check if the visibility flag is used as permission to advance game time. Reproduce the failure or document the limitations. Fix any breakage before shipping.
+5. Check understanding with this question — “Which decisions can you update less often for a passerby but must make immediately for a merchant during a transaction?” Keep the answer out of the worksheet. Complete Evidence/L24.md using the [report template](../Templates/REPORT.md), then update [progress](../PROGRESS.md) and the [handoff](../HANDOFF.md).

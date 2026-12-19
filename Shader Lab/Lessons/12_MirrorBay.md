@@ -1,72 +1,72 @@
-# 12. Затопленная обсерватория
+# 12. The Flooded Observatory
 
-[RetroCGI и Bryce](../COURSE.md) · 4 ч · Graph + HLSL + C#  
-Полезная подготовка — [08](../Lessons/08_Screen.md) · [10](../Lessons/10_ChromeRoom.md) · [11](../Lessons/11_IslandSky.md)
+[Retro CGI and Bryce](../COURSE.md) · 4 h · Graph + HLSL + C#<br>
+Suggested preparation — [08](../Lessons/08_Screen.md) · [10](../Lessons/10_ChromeRoom.md) · [11](../Lessons/11_IslandSky.md)
 
-**Как сохранить характер статичного пререндера, когда камера проходит над водой?**
+**How can you preserve the character of a static prerender when the camera passes over water?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/02_RetroCGI/12_MirrorBay/Scenes/MirrorBay.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/02_RetroCGI/12_MirrorBay/Scenes/MirrorBay.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Две движущиеся нормали дают разные масштабы ряби. Вес отражения растёт у скользящего угла. Разность согласованных глубин позволяет оценить толщину воды вдоль камеры. Плоское отражение точнее локальной пробы для ровной поверхности и требует дополнительной отрисовки.
+Two moving normals produce different ripple scales. Reflection weight increases at grazing angles. The difference in aligned depths allows estimating water thickness along the camera. Planar reflection is more accurate than a local probe for a flat surface and requires additional rendering.
 
-## Исходная сцена
+## Starting scene
 
-Оригинальные острова, затопленный купол, зеркальная деталь, плоская вода и 15-секундная траектория. Автор даёт отключаемый стенд зеркальной камеры с отсечением и исключением рекурсии.
+Original islands, flooded dome, mirror part, flat water, and a 15-second trajectory. The author provides a toggleable mirror camera test scene with clipping and recursion exclusion.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:35 | Разобрать световую дорожку и повтор рельефа в Liquid Dunes. Собрать неподвижную композицию без ряби. Совместить отражение с основанием купола. |
-| 0:35–1:45 | Соединить крупную и мелкую рябь, цвет глубины и угловое отражение. Ограничить высокие частоты вдали и проверить край берега. |
-| 1:45–3:10 | На том же пути переключить кубическую карту и плоское отражение. Снять полное время кадра со второй камерой, затем уменьшить её разрешение. |
-| 3:10–4:00 | Записать облёт и опорный кадр с отключённой цветокоррекцией. Перенести один объект к воде и описать, какие отражения придётся обновить. |
+| 0:00–0:35 | Analyze the light path and terrain repetition in Liquid Dunes. Assemble a static composition without ripples. Align the reflection with the dome base. |
+| 0:35–1:45 | Combine large and small ripples, depth color, and angular reflection. Limit high frequencies at a distance and check the shoreline. |
+| 1:45–3:10 | On the same path, toggle the cubemap and planar reflection. Record the total frame time with the second camera, then reduce its resolution. |
+| 3:10–4:00 | Record the flyover and reference frame with color correction disabled. Move one object to the water and describe which reflections will need to be updated. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При выключении дополнительной камеры исчезают её вызовы. Проверить отсутствие рекурсии и пересоздание ресурсов при смене разрешения.
-- [ ] Отражение не переворачивается при повороте, море сходится с небом, волны сохраняют масштаб. Сравнение охватывает полный кадр.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] When the additional camera is disabled, its calls disappear. Check for the absence of recursion and resource recreation upon resolution change.
+- [ ] The reflection does not flip when turning, the sea meets the sky, and waves maintain their scale. The comparison covers the full frame.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Обложка условного диска 1997 года, облёт и обоснование выбора отражения.
+Cover of a hypothetical 1997 disc, flyover, and justification for the reflection choice.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Совпадёт ли основание купола со своим отражением при движении в сторону?
+Will the dome base align with its reflection when moving towards it?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Пена возникает на небе. Проверить дальнюю глубину, фон, знак разности и выборку до отрисовки прозрачной воды.
+Foam appears in the sky. Check the far depth, background, difference sign, and sampling before rendering transparent water.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какую часть этой воды стоит перенести в спокойную бухту Greywind?
+Which part of this water should be moved to the calm Greywind bay?
 
-## Материалы
+## Resources
 
 [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

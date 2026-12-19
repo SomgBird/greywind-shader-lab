@@ -1,72 +1,72 @@
-# 09. Камень, мрамор и облака
+# 09. Stone, Marble and Clouds
 
-[RetroCGI и Bryce](../COURSE.md) · 3 ч · HLSL + Graph  
-Полезная подготовка — [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md)
+[Retro CGI and Bryce](../COURSE.md) · 3 h · HLSL + Graph<br>
+Suggested preparation — [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md)
 
-**Как получить три разных материала из одного поля шума и не потерять рисунок вдали?**
+**How can you obtain three different materials from a single noise field without losing the pattern at a distance?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/02_RetroCGI/09_SurfaceLab/Scenes/SurfaceLab.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/02_RetroCGI/09_SurfaceLab/Scenes/SurfaceLab.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-У октавы есть частота и амплитуда. В fBm суммируют несколько масштабов шума. Искажение входных координат изгибает слои ещё до выборки. Мелкие детали, попавшие между пикселями, могут мерцать. Запечённая текстура меняет вычислительную нагрузку на расход памяти и выборки.
+Octaves have frequency and amplitude. In fBm, several noise scales are summed. Input coordinate distortion bends layers even before sampling. Fine details falling between pixels can flicker. A baked texture trades computational load for memory and sampling costs.
 
-## Исходная сцена
+## Starting scene
 
-Плита, шар и плоскость облаков. Доступны детерминированное поле базового шума, тестовая текстура и утилита запекания выбранного диапазона координат.
+Slab, sphere, and cloud plane. A deterministic baseline noise field, a test texture, and a baking utility for a selected coordinate range are available.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:25 | Сравнить одно поле в UV, локальных и мировых координатах. Поменять масштаб объекта и описать изменение размера прожилок. |
-| 0:25–1:20 | Написать функцию накопления 1, 3 и 6 октав. Вывести вклад каждой октавы. Добавить искажение и сравнить обычную и гребневую форму. |
-| 1:20–2:15 | Подключить функцию к графу. Настроить цветовые диапазоны для сланца, мрамора и облаков. Ограничить вклад мелких октав по экранному масштабу. |
-| 2:15–3:00 | Снять одинаковый проезд для живого шума и его запечённого аналога. Сравнить время, память, шов при повторе и устойчивость движения. |
+| 0:00–0:25 | Compare a single field in UV, local, and world coordinates. Change the object scale and describe the change in vein size. |
+| 0:25–1:20 | Write an accumulation function for 1, 3, and 6 octaves. Output the contribution of each octave. Add distortion and compare regular and ridge shapes. |
+| 1:20–2:15 | Connect the function to the graph. Configure color ranges for slate, marble, and clouds. Limit the contribution of fine octaves by screen scale. |
+| 2:15–3:00 | Capture the same pass for live noise and its baked counterpart. Compare time, memory, artifacts on repetition, and motion stability. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Для фиксированного набора координат и времени повторная выборка воспроизводима. Проверить диапазон маски при одном и шести слоях.
-- [ ] Крупные формы сохраняются при удалении. Смена параметра искажения изгибает прожилки без сдвига всей текстуры.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] For a fixed set of coordinates and time, re-sampling is reproducible. Check the mask range with one and six layers.
+- [ ] Large shapes are preserved upon removal. Changing the distortion parameter bends veins without shifting the entire texture.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Три образца, карта вклада октав и таблица цены двух реализаций.
+Three samples, an octave contribution map, and a cost table for two implementations.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какая октава первой перестанет помещаться в экранный пиксель?
+Which octave will first stop fitting into a screen pixel?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Рисунок плывёт при переносе модели. Вывести координаты до искажения и проверить их привязку.
+The pattern drifts when moving the model. Output coordinates before distortion and check their binding.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какие данные выгодно запечь для целого острова, а какие менять по времени?
+What data is efficient to bake for an entire island, and what should change over time?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

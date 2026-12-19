@@ -17,7 +17,7 @@ Shader "Greywind/FirstFrame/VertexTint"
                 float4 _Tint;
             CBUFFER_END
 
-            // L01.1 — добавьте атрибут и передайте его через Vert.
+            // L01.1 — add the attribute and pass it through Vert.
             struct Attributes { float3 positionOS : POSITION; };
             struct Varyings { float4 positionCS : SV_POSITION; };
 
@@ -30,7 +30,7 @@ Shader "Greywind/FirstFrame/VertexTint"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                // L01.2 — замените белую заглушку результатом опыта.
+                // L01.2 — replace the white placeholder with your experiment result.
                 return half4(1, 1, 1, 1);
             }
             ENDHLSL

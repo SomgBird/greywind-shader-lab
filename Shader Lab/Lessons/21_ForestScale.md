@@ -1,72 +1,72 @@
-# 21. От тысячи до 50 тысяч деревьев
+# 21. From 1,000 to 50,000 Trees
 
-[Большие сегменты](../COURSE.md) · 4 ч · C# + HLSL  
-Полезная подготовка — [07](../Lessons/07_Wind.md) · [17](../Lessons/17_ForestPath.md) · [20](../Lessons/20_RidgeView.md)
+[Large World Sections](../COURSE.md) · 4 h · C# + HLSL<br>
+Suggested preparation — [07](../Lessons/07_Wind.md) · [17](../Lessons/17_ForestPath.md) · [20](../Lessons/20_RidgeView.md)
 
-**Как понять, что именно ограничивает лес — подготовка вызовов на CPU, геометрия, тени или перекрытие листвы?**
+**How can you determine what exactly limits the forest — CPU draw call preparation, geometry, shadows, or foliage overdraw?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/05_OpenWorld/21_ForestScale/Scenes/ForestScale.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/05_OpenWorld/21_ForestScale/Scenes/ForestScale.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-SRP Batcher сокращает затраты на смену состояния. Инстансинг группирует совместимые экземпляры. GPU Resident Drawer использует BatchRendererGroup при соблюдении требований выбранной версии URP. Ускорение CPU не гарантирует ускорения всего кадра. Разные варианты шейдера требуют проверки в сборке.
+SRP Batcher reduces state change overhead. Instancing groups compatible instances. GPU Resident Drawer uses BatchRendererGroup when meeting the requirements of the selected URP version. CPU acceleration does not guarantee overall frame acceleration. Different shader variants require verification in the build.
 
-## Исходная сцена
+## Starting scene
 
-Повторяемая раскладка 1 000, 10 000 и 50 000 деревьев. Три профиля рендера, тестовая группа совместимых MeshRenderer и группа с MaterialPropertyBlock. Ступени создаются по запросу.
+Repeated layout of 1,000, 10,000, and 50,000 trees. Three render profiles, a test group of compatible MeshRenderers, and a group with MaterialPropertyBlock. Steps are created on request.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Снять базовый кадр с общим материалом. Сопоставить вызовы, переключения состояния, время потоков и GPU. Выделить отрисовку теней. |
-| 0:30–1:45 | Зафиксировать Forward+ и SRP Batcher. Сравнить выключенный и включённый GPU Resident Drawer. Проверить совместимость материала и причины исключений на группе с блоком свойств. |
-| 1:45–3:05 | На одной плотности сравнить варианты хвои и теней. Затем изменить только количество деревьев. Проверить в Player присутствие нужных вариантов шейдера. |
-| 3:05–4:00 | Найти первую ступень, где нарушается бюджет. Повторить измерение на открытой вершине. Отдельно сравнить пользу отсечения по перекрытию в лесу и на берегу. |
+| 0:00–0:30 | Capture a Baseline frame with a shared material. Correlate draw calls, state changes, thread time, and GPU time. Isolate shadow rendering. |
+| 0:30–1:45 | Keep Forward+ and the SRP Batcher settings fixed. Compare GPU Resident Drawer with it off and on. Check material compatibility and why some renderers in the property block group are excluded. |
+| 1:45–3:05 | Compare needle and shadow variants at the same density. Then change only the number of trees. Verify the presence of the required shader variants in the Player. |
+| 3:05–4:00 | Find the first step where the budget is exceeded. Repeat the measurement on an open summit. Separately compare the benefit of occlusion culling in the forest and on the shore. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Для каждой пары профилей проверить одинаковые позиции, меши, камеры и число объектов. При отсутствии поддержки пометить опыт как непроверенный.
-- [ ] Реальное применение механизма подтверждено отладчиком. Показан случай, когда меньше вызовов не означает меньше времени, либо указано, что его не наблюдали.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] For each pair of profiles, verify identical positions, meshes, cameras, and object counts. If support is missing, mark the experiment as unverified.
+- [ ] The actual application of the mechanism is confirmed by the debugger. A case where fewer draw calls do not mean less time is shown, or it is noted that it was not observed.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Таблица трёх нагрузок с активным путём отрисовки и объяснёнными исключениями.
+Table of three workloads with the active rendering path and explained exceptions.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Верно ли, что при снижении числа вызовов должно сократиться время пиксельных вычислений?
+Is it true that reducing the number of draw calls should decrease pixel calculation time?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Число вызовов не изменилось. Проверить путь рендера, тип Renderer, свойства, вариант BRG, статическое пакетирование и результат анализа исключений.
+The number of draw calls did not change. Check the render path, Renderer type, properties, BRG variant, static batching, and the reasons for exclusion.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как обеспечить разнообразие цвета, сохранив совместимость с выбранным способом рисования?
+How can you ensure color diversity while maintaining compatibility with the selected rendering method?
 
-## Материалы
+## Resources
 
-[03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [13 · Оптимизация отрисовки](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method) · [14 · GPU Resident Drawer](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer) · [23 · Forward и Forward+](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/introduction/urp-concepts/rendering-paths/forward-rendering-paths)
+[03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [13 · Rendering optimization](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/optimizing-draw-calls-choose-method) · [14 · GPU Resident Drawer](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer) · [23 · Forward and Forward+](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/introduction/urp-concepts/rendering-paths/forward-rendering-paths)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

@@ -1,72 +1,72 @@
-# 08. Полноэкранный проход
+# 08. A Full-Screen Pass
 
-[Основы графики](../COURSE.md) · 3 ч · Graph + HLSL + C#  
-Полезная подготовка — [02](../Lessons/02_Spaces.md) · [04](../Lessons/04_Sampling.md) · [06](../Lessons/06_Passes.md)
+[Graphics Fundamentals](../COURSE.md) · 3 h · Graph + HLSL + C#<br>
+Suggested preparation — [02](../Lessons/02_Spaces.md) · [04](../Lessons/04_Sampling.md) · [06](../Lessons/06_Passes.md)
 
-**Какие ресурсы нужны для показа глубины и сколько стоит копирование всего кадра?**
+**What resources are needed to display depth and what is the cost of copying the entire frame?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/08_Screen/Scenes/Screen.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/08_Screen/Scenes/Screen.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Экранный проход работает с уже сформированными буферами. Аппаратная глубина обычно нелинейна. Направление глубины зависит от API. Момент вставки определяет, попадают ли в эффект прозрачность, тональная компрессия и интерфейс. Render Graph описывает зависимости чтения и записи.
+A Full Screen pass works with already formed buffers. Hardware depth is usually non-linear. Depth direction depends on the API. The insertion point determines whether transparency, tone mapping, and the UI are included in the effect. Render Graph describes read and write dependencies.
 
-## Исходная сцена
+## Starting scene
 
-Камера смотрит на три метки глубины вдоль оптической оси и прозрачный водопад. Есть изолированный Renderer, переключатель исходного кадра и заготовка ScriptableRendererFeature.
+The camera looks at three depth markers along the optical axis and a transparent waterfall. There is an isolated Renderer, a Baseline frame switcher, and a ScriptableRendererFeature template.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Предсказать глубину меток на 2, 10 и 50 м. В HLSL применить средства URP для линейной глубины, сравнить с сырым буфером. |
-| 0:30–1:20 | Собрать Full Screen Pass с графом. Показать маску тумана и её смешивание с исходным цветом. Проверить результат до и после прозрачности. |
-| 1:20–2:20 | Разобрать RecordRenderGraph в подготовленной заготовке. Для смешивания разделить источник и назначение, объявить фактические ресурсы, исключить служебные камеры. |
-| 2:20–3:00 | Оставить показ одной глубины. Убрать ненужный вход цвета и сравнить события и время кадра. Проверить, нужен ли буфер другому эффекту. |
+| 0:00–0:30 | Predict the depth of the markers at 2, 10, and 50 m. In HLSL, apply URP tools for linear depth and compare it with the raw buffer. |
+| 0:30–1:20 | Build a Full Screen Pass with a graph. Show the fog mask and its blending with the Baseline color. Verify the result before and after transparency. |
+| 1:20–2:20 | Deconstruct RecordRenderGraph in the prepared template. For blending, separate the source and destination, declare the actual resources, and exclude utility cameras. |
+| 2:20–3:00 | Leave only one depth display. Remove the unnecessary color input and compare events and frame time. Check if the buffer is needed by another effect. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Сравнить линейную глубину с координатой меток по оси камеры. Смена размера окна не нарушает привязку UV.
-- [ ] Отключение возвращает исходный кадр. Для каждой копии цвета указан потребитель либо показано её исчезновение.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Compare linear depth with the marker coordinate along the camera axis. Changing the window size does not break UV mapping.
+- [ ] Disabling returns the Baseline frame. For each color copy, a consumer is specified or its disappearance is shown.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Схема буферов и два захвата кадра с разными требованиями входа.
+A buffer diagram and two frame captures with different input requirements.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какой вход нужен для серого изображения глубины, если исходный цвет не используется?
+What input is needed for a gray depth image if the Baseline color is not used?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Чёрный экран. Проверить момент доступности входа, назначение результата и попытку одновременно читать и писать одну текстуру.
+Black screen. Check the input availability point, the result destination, and the attempt to simultaneously read and write the same texture.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Где разместить квантование PS1, чтобы оно не портило отрисовку текста?
+Where to place PS1 quantization so it doesn't ruin text rendering?
 
-## Материалы
+## Resources
 
 [03 · Frame Debugger](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/frame-debugger/frame-debugger) · [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

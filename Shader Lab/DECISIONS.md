@@ -1,15 +1,16 @@
-# Устойчивые решения
+# Robust Solutions
 
-| ID | Решение | Зачем | Когда пересматривать |
+| ID | Solution | Why | When to review |
 |---|---|---|---|
-| D01 | Один проект на фиксированной Unity 7 Alpha, URP | Единый импорт и сопоставимые тесты | Подтверждённая проблема версии либо запрос обновления |
-| D02 | HLSL в основе, графы для композиции и визуальной настройки | Понимание конвейера и удобство настройки | Если конкретный API не поддерживает нужное поведение |
-| D03 | Чистая course, рабочая study и локальная Work | Новые уроки приходят без готовых решений | Если изменено соглашение о репозитории |
-| D04 | Рендер и симуляция NPC разделены записью | Повторяемость и измерение узких мест | При изменении формата снимка с миграцией тестов |
-| D05 | Большой мир и толпа живут на стендах | Участок Greywind остаётся компактным | Если изменена цель финала |
-| D06 · 2026-12-16 | S00 и все темы используют существующий корень Unity `Shader Lab/` | Сохраняем пути и проект внутри репозитория. Альтернатива — перенос к корню Git | При согласованном переносе проверить пути LFS, метаданные и сборку. Для отката вернуть весь каталог вместе со скрытыми файлами |
-| D07 · 2026-12-16 | В S00 исключены Sentis 2.6.1 и Assistant 2.9.0-pre.2 через UPM | Обе версии блокировали компиляцию на Alpha. Для курса достаточно Pipeline 1.1.0 | При необходимости вернуть через Package Manager по одному в совместимых версиях. Повторить компиляцию, Play и сборку по [S00](Evidence/S00.md). При регрессии восстановить проверенную пару manifest и lock |
-| D08 · 2026-12-16 | S01 и общие опыты используют локальные шаги 60 Гц, seed 1701, одну камеру, кадр 1280×720 и независимый повтор TrackFrame | Глобальная пауза и повторное вычисление физики мешали бы сопоставлять один и тот же момент. Для одинакового фона Calibration назначает постоянные коэффициенты ambient probe из линейного цвета. Автоматический расчёт в Alpha зависел от способа запуска | При смене версии или частоты повторить прямой Play, оба цикла Hub, живую запись и экспорт Player по [S01](Evidence/S01.md). Для отката восстановить код, обе сцены и запись одной ревизии |
-| D09 · 2026-12-16 | S01 и будущие темы используют каталог JSON без ссылок на содержимое сцен. Work создаётся из установленной сцены в study | Прямые зависимости Hub от всех уроков увеличили бы загрузку. Копирование C# под тем же именем привело бы к дубликатам типов | Сверить с SCENES и повторить тесты каталога и Work при добавлении нового типа ресурса. Откатить генератор и каталог, сохранить существующие Work |
+| D01 | Single project on fixed Unity 7 Alpha, URP | Unified import and comparable tests | Confirmed version issue or update request |
+| D02 | HLSL based, graphs for composition and visual tuning | Pipeline understanding and ease of tuning | If a specific API does not support the required behavior |
+| D03 | Clean course, working study and local Work | New lessons arrive without ready-made solutions | If the repository agreement is changed |
+| D04 | Render and NPC simulation separated by recording | Reproducibility and bottleneck measurement | When the snapshot format changes with test migration |
+| D05 | Large world and crowd live on test scenes | Greywind area remains compact | If the final goal is changed |
+| D06 · 2026-12-16 | S00 and all topics use the existing Unity root `Shader Lab/` | Preserve paths and project inside the repository. Alternative — move to Git root | Upon agreed move, check LFS paths, metadata and build. To rollback, restore the entire directory including hidden files |
+| D07 · 2026-12-16 | S00 excludes Sentis 2.6.1 and Assistant 2.9.0-pre.2 via UPM | Both versions blocked compilation on Alpha. Pipeline 1.1.0 is sufficient for the course | If necessary, restore one by one via Package Manager in compatible versions. Repeat compilation, Play and build per [S00](Evidence/S00.md). In case of regression, restore the verified manifest and lock pair |
+| D08 · 2026-12-16 | S01 and shared Experiments use local 60 Hz steps, seed 1701, one camera, 1280×720 frame, and independent TrackFrame repeat | Global pause and re-calculating physics would interfere with comparing the same moment. For the same background, Calibration assigns constant ambient probe coefficients from linear color. Automatic calculation in Alpha depended on the launch method | When changing version or frequency, repeat direct Play, both Hub cycles, live recording and Player export per [S01](Evidence/S01.md). To rollback, restore code, both scenes and one revision recording |
+| D09 · 2026-12-16 | S01 and future topics use a JSON directory without links to scene content. Work is created from the installed scene in study | Direct dependencies of Hub from all lessons would increase load time. Copying C# under the same name would lead to duplicate types | Cross-check with SCENES and repeat directory and Work tests when adding a new resource type. Rollback the generator and directory, save existing Work |
+| D10 · 2026-12-19 | Use English throughout the course, including agent instructions, UI and tests | A single language makes the course accessible to more learners and keeps Unity terminology consistent across all lessons | Compare the catalog, worksheets and tasks, then run the Hub and lesson tests. Revert the language changes together if the course language changes again. |
 
-Новые записи включают дату, причину, затронутые темы, альтернативу, способ проверить и вернуться. Не менять фактические статусы без обновления PROGRESS.
+New entries include date, reason, affected topics, alternative, verification method and rollback method. Do not change actual statuses without updating PROGRESS.

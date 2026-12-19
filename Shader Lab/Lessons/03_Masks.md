@@ -1,72 +1,72 @@
-# 03. Полоса прилива
+# 03. The Tidal Zone
 
-[Основы графики](../COURSE.md) · 2 ч · Гибрид  
-Полезная подготовка — [01](../Lessons/01_FirstFrame.md) · [02](../Lessons/02_Spaces.md)
+[Graphics Fundamentals](../COURSE.md) · 2 h · Hybrid<br>
+Suggested preparation — [01](../Lessons/01_FirstFrame.md) · [02](../Lessons/02_Spaces.md)
 
-**Как художнику менять уровень воды и ширину мокрой полосы независимо?**
+**How can an artist independently change the water level and the wet band width?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/03_Masks/Scenes/Masks.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/03_Masks/Scenes/Masks.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Маска представляет собой скалярное поле. Порог задаёт границу, smoothstep управляет переходом, saturate ограничивает значение, lerp смешивает два состояния. Высоты удобно хранить в метрах. Ширина плавного перехода должна оставаться положительной.
+The mask is a scalar field. The threshold defines the boundary, smoothstep controls the transition, saturate clamps the value, and lerp blends two states. It is convenient to store heights in meters. The smooth transition width must remain positive.
 
-## Исходная сцена
+## Starting scene
 
-Морская стенка с делениями через 0,25 м, наклонная плита и подвижная плоскость воды. Ползунки меняют уровень, толщину полосы и мягкость краёв.
+A sea wall with divisions every 0.25 m, an inclined plate, and a movable water plane. Sliders change the level, band thickness, and edge softness.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:15 | Нарисовать профиль маски по вертикали. Указать значения ниже воды, на линии берега, в полосе и выше неё. |
-| 0:15–0:50 | На HLSL составить полосу из двух переходов. Добавить безопасное поведение при нулевой мягкости и вывести градации серого. |
-| 0:50–1:30 | Построить эквивалент из узлов. Сверить код, контрольные значения и время GPU. Подключить TideBand.hlsl через Custom Function и оставить в графе смешивание цветов. |
-| 1:30–2:00 | Связать C# с уровнем воды. Сдвинуть всю пару объектов вместе и затем только стену. Объяснить результаты. |
+| 0:00–0:15 | Draw the mask profile vertically. Specify values below water, at the shoreline, in the band, and above it. |
+| 0:15–0:50 | Compose the band from two transitions in HLSL. Add safe behavior for zero softness and output the grayscale gradations. |
+| 0:50–1:30 | Build the equivalent using nodes. Verify the code, control values, and GPU time. Connect TideBand.hlsl via Custom Function and leave the color blending in the graph. |
+| 1:30–2:00 | Link C# to the water level. Move the entire pair of objects together and then only the wall. Explain the results. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При переносе камня и уровня на одинаковую высоту значения в соответствующих точках совпадают. При нулевой мягкости выход конечен.
-- [ ] Изменение ширины не сдвигает опорную отметку. Узлы, чистый HLSL и гибрид дают согласованную маску.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] When moving the rock and the level to the same height, the values at the corresponding points match. At zero softness, the output is finite.
+- [ ] Changing the width does not shift the reference point. Nodes, pure HLSL, and the hybrid approach yield a consistent mask.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Работающие ползунки, таблица четырёх высот и один переиспользуемый узел.
+Working sliders, a table of four heights, and one reusable node.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Где в локальной системе отсчёта окажется линия воды после подъёма моря?
+Where will the waterline be in the local coordinate system after the sea rises?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Вся стена мокрая. Вывести два перехода по разным каналам и сравнить порядок порогов и единицы.
+The entire wall is wet. Output two transitions on different channels and compare the order of thresholds and units.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как применить эти же параметры к берегу реки с меняющейся высотой?
+How can you apply these same parameters to a riverbank with varying height?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph и код шейдера](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [02 · Shader Graph and shader code](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/class-shader-importer) · [04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

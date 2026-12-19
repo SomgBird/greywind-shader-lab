@@ -1,72 +1,72 @@
-# 14. Виртуальное разрешение и цвет
+# 14. Virtual Resolution and Color
 
-[PS1 и PS2](../COURSE.md) · 3 ч · Graph + HLSL  
-Полезная подготовка — [04](../Lessons/04_Sampling.md) · [08](../Lessons/08_Screen.md) · [13](../Lessons/13_PS1Geometry.md)
+[PS1 and PS2](../COURSE.md) · 3 h · Graph + HLSL<br>
+Suggested preparation — [04](../Lessons/04_Sampling.md) · [08](../Lessons/08_Screen.md) · [13](../Lessons/13_PS1Geometry.md)
 
-**Почему два кадра одинакового низкого разрешения могут иметь совершенно разную фактуру?**
+**Why can two frames of the same low resolution have completely different textures?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/03_Console/14_PS1Color/Scenes/PS1Color.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/03_Console/14_PS1Color/Scenes/PS1Color.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Размер буфера задаёт сетку изображения. Точечная фильтрация определяет восстановление между отсчётами. Квантование задаёт число уровней цвета. Матрица Байера пространственно распределяет ошибку. Кодированное и линейное пространства по-разному распределяют ступени в тенях.
+Buffer size defines the image grid. Point filtering determines interpolation between samples. Quantization sets the number of color levels. The Bayer matrix spatially distributes the error. Encoded and linear spaces distribute steps in shadows differently.
 
-## Исходная сцена
+## Starting scene
 
-Тёмный тоннель, плавный градиент, указатель на тропе, UI с мелким текстом. Подготовлены целевой буфер и вывод на экран. Имеются два теста размера окна.
+Dark tunnel, smooth gradient, path pointer, UI with small text. Target buffer and screen output are prepared. There are two window size tests.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:25 | Вывести мир в 320 × 180 и увеличить в 6 раз до 1920 × 1080. Для некратного окна определить поля. Проверить отдельно фильтрацию материала и буфера. |
-| 0:25–1:10 | Сравнить 8 и 5 бит на канал. Реализовать упорядоченный дизеринг 4 × 4 с индексом в координатах виртуального пикселя. |
-| 1:10–2:15 | Подключить функцию в графе полноэкранного эффекта. Проверить порядок тональной компрессии, преобразования цвета, квантования и вывода интерфейса. |
-| 2:15–3:00 | Пройти тёмный участок с вращением камеры. Раздельно отключать сетку, квантование и шум. Сохранить игровой и демонстрационный пресеты. |
+| 0:00–0:25 | Render the world at 320 × 180 and upscale by 6x to 1920 × 1080. Define fields for non-multiple windows. Test material and buffer filtering separately. |
+| 0:25–1:10 | Compare 8 and 5 bits per channel. Implement ordered dithering 4 × 4 with an index in the virtual pixel coordinates. |
+| 1:10–2:15 | Connect the function in the full-screen effect graph. Verify the order of tone mapping, color transformation, quantization, and UI output. |
+| 2:15–3:00 | Walk through the dark section with camera rotation. Toggle the grid, quantization, and noise separately. Save the game and demo presets. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При пяти битах в точке квантования один канал имеет максимум 32 уровня. Период узора равен четырём виртуальным пикселям по каждой оси.
-- [ ] При наклоне камеры узор удерживается на сетке экрана. Интерфейс сохраняет исходное разрешение, кадр не растянут.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] At five bits at the quantization point, one channel has a maximum of 32 levels. The pattern period equals four virtual pixels along each axis.
+- [ ] When tilting the camera, the pattern stays locked to the screen grid. The UI preserves the Baseline resolution; the frame is not stretched.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Таблица пресетов, фрагмент градиента и кадр с читаемым интерфейсом.
+Preset table, gradient fragment, and a frame with a readable UI.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-На каком шаге цвет впервые становится дискретным?
+At which step does the color first become discrete?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Шахматная сетка меняет масштаб при смене окна. Проверить, какое разрешение подставлено в расчёт индекса.
+The checkerboard grid changes scale when the window changes. Check which resolution is substituted into the index calculation.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как оставить мягкий туман в кадре с ограниченной палитрой?
+How can you keep soft fog in a frame with a limited palette?
 
-## Материалы
+## Resources
 
 [06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [10 · PlayStation 1 Affine Texture Mapping in Shader Code](https://danielilett.com/2021-11-06-tut5-21-ps1-affine-textures/)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

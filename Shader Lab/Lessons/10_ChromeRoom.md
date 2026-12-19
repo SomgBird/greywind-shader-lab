@@ -1,72 +1,72 @@
-# 10. Свет в предметном CGI
+# 10. Lighting for Product CGI
 
-[RetroCGI и Bryce](../COURSE.md) · 3,5 ч · Гибрид  
-Полезная подготовка — [05](../Lessons/05_Lighting.md) · [06](../Lessons/06_Passes.md) · [09](../Lessons/09_SurfaceLab.md)
+[Retro CGI and Bryce](../COURSE.md) · 3.5 h · Hybrid<br>
+Suggested preparation — [05](../Lessons/05_Lighting.md) · [06](../Lessons/06_Passes.md) · [09](../Lessons/09_SurfaceLab.md)
 
-**Как зритель различит хром, пластик, мрамор и стекло на одинаковых формах?**
+**How will the viewer distinguish between chrome, plastic, marble, and glass on identical shapes?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/02_RetroCGI/10_ChromeRoom/Scenes/ChromeRoom.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/02_RetroCGI/10_ChromeRoom/Scenes/ChromeRoom.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Отражение зависит от направления взгляда и нормали. Карта окружения хранит направления из одной точки и даёт ошибку параллакса при перемещении. Показатель преломления определяет отклонение луча, а экранное приближение ограничено доступным цветовым буфером. Размер светлого источника читается в блике.
+Reflection depends on the view direction and the normal. The environment map stores directions from a single point and produces parallax errors when moving. The refractive index determines ray deviation, while screen-space approximation is limited by the available color buffer. The shape of the highlight reveals the size of the light source.
 
-## Исходная сцена
+## Starting scene
 
-Студия с четырьмя одинаковыми шарами, матовым полом, контрастными светлыми панелями и локальной пробой отражения. В центре кадра и у границы размещены полосатые мишени.
+A studio with four identical spheres, a matte floor, contrasting bright panels, and a local reflection cutout. Striped targets are placed in the center of the frame and at the boundary.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Снять силуэты без бликов. Выстроить ключевой, заполняющий и контровой свет, затем зафиксировать экспозицию. |
-| 0:30–1:35 | Сравнить металлический и диэлектрический отклик. Настроить хром и пластик с одинаковой формой, изменить только шероховатость. |
-| 1:35–2:45 | Соединить мрамор с освещением. Для стекла сравнить выборку окружения и сдвиг экранного цвета. Проверить скользящий угол и края экрана. |
-| 2:45–3:30 | Перенести один шар к стене. Сравнить отражение, контактную тень и исчезновение мишени за краем экрана. Подготовить 10-секундный оборот. |
+| 0:00–0:30 | Capture silhouettes without highlights. Set up key, fill, and rim lighting, then lock the exposure. |
+| 0:30–1:35 | Compare metallic and dielectric responses. Set up chrome and plastic with the same shape, changing only the roughness. |
+| 1:35–2:45 | Combine marble with lighting. For glass, compare environment sampling and screen color shift. Check the grazing angle and screen edges. |
+| 2:45–3:30 | Move one sphere toward the wall. Compare reflection, contact shadow, and the disappearance of the target behind the screen edge. Prepare a 10-second rotation. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Все четыре образца используют один меш. Поворот камеры сохраняет положение объекта и освещения. Режим без экранной выборки не требует её входа.
-- [ ] Без подписей различимы материалы. Учащийся объясняет, какой объект отсутствует в отражении или преломлении и почему.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] All four samples use one mesh. Camera rotation preserves the position of the object and lighting. The mode without screen sampling does not require its input.
+- [ ] Materials are distinguishable without labels. The student explains which object is missing from the reflection or refraction and why.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Натюрморт, четыре подписанных материала и кадр с продемонстрированной ошибкой отражения.
+A still life, four labeled materials, and a frame demonstrating a reflection error.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Откуда в отражении появляется часть комнаты, которой сейчас нет на экране?
+Where does part of the room appear in the reflection that is not currently on the screen?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Стекло даёт чёрный контур. Проверить UV за пределами экрана и наличие непрозрачного цвета на момент выборки.
+Glass produces a black outline. Check UVs outside the screen and the presence of opaque color at the time of sampling.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Почему нельзя исправить параллакс отражения простым увеличением разрешения кубической карты?
+Why can't the reflection parallax be fixed by simply increasing the resolution of the cubemap?
 
-## Материалы
+## Resources
 
-[04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/) · [24 · r/RetroCGI](https://www.reddit.com/r/retrocgi/) · [25 · r/Bryce3D](https://www.reddit.com/r/Bryce3D/)
+[04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [08 · Liquid Dunes](https://www.reddit.com/r/retrocgi/comments/vxkopa/) · [24 · r/RetroCGI](https://www.reddit.com/r/retrocgi/) · [25 · r/Bryce3D](https://www.reddit.com/r/Bryce3D/)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

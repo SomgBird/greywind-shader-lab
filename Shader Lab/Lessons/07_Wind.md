@@ -1,72 +1,72 @@
-# 07. Ветер и приземление
+# 07. Wind and Landing
 
-[Основы графики](../COURSE.md) · 2 ч · HLSL + Graph + C#  
-Полезная подготовка — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [06](../Lessons/06_Passes.md)
+[Graphics Fundamentals](../COURSE.md) · 2 h · HLSL + Graph + C#<br>
+Suggested preparation — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [06](../Lessons/06_Passes.md)
 
-**Как передать один порыв всему лесу, сохранив разную фазу веток и реакцию травы у ног?**
+**How can you transmit a single gust to the entire forest while preserving different branch phases and grass reactions at the feet?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/01_Foundations/07_Wind/Scenes/Wind.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/01_Foundations/07_Wind/Scenes/Wind.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Вершинное смещение использует время, мировую позицию и вес вершины. У движения есть огибающая и фаза. Область отсечения объекта на CPU не обязана учитывать движение вершин на GPU. Деформации повторяются в тенях и глубине.
+Vertex displacement uses time, world position, and vertex weight. The movement has an envelope and a phase. CPU culling bounds may miss vertices displaced on the GPU. Deformations are repeated in shadows and depth.
 
-## Исходная сцена
+## Starting scene
 
-Три одинаковых растения с размеченным основанием, отладчик границ, зацикленный прыжок. Подготовлен источник события с позицией, временем и силой приземления.
+Three identical plants with marked bases, a bounds visualizer, and a looped jump. An event source with position, time, and landing force is prepared.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:15 | Вывести вес в цвет. До смещения отметить неподвижные точки и определить максимальную амплитуду. |
-| 0:15–0:50 | Реализовать HLSL-функцию изгиба с общей частотой и устойчивой фазой на экземпляр. Повторить в Vertex-части графа, сверить код и время. |
-| 0:50–1:30 | Передать из C# один импульс и добавить спад по радиусу и времени. Общую функцию подключить к материалу и проходам тени. |
-| 1:30–2:00 | Поставить камеру на край видимости. Исправить консервативные границы, проверить повторный вход в сцену и сброс параметров. |
+| 0:00–0:15 | Output the weight as a color. Before displacement, mark static points and determine the maximum amplitude. |
+| 0:15–0:50 | Implement an HLSL bending function with a common frequency and a stable phase per instance. Repeat in the Vertex part of the graph, verify the code and time. |
+| 0:50–1:30 | Pass one impulse from C# and add decay by radius and time. Connect the common function to the material and shadow passes. |
+| 1:30–2:00 | Place the camera at the edge of visibility. Set conservative bounds, check re-entry into the scene, and reset parameters. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] У вершин с нулевым весом нет смещения. За радиусом импульса остаётся только ветер. Время воспроизведения можно зафиксировать.
-- [ ] Основания стоят на месте, ветер разнится по фазе, тени следуют кронам и у края кадра нет пропаданий.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Vertices with zero weight have no displacement. Only wind remains beyond the impulse radius. Playback time can be fixed.
+- [ ] Bases stay in place, wind varies by phase, shadows follow the crowns, and there are no disappearances at the edge of the frame.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Два цикла прыжка и вид границ в момент максимального отклонения.
+Two jump loops and a view of the bounds at maximum displacement.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какие вершины не должны реагировать даже на сильный порыв?
+Which vertices should not react even to a strong gust?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Все экземпляры качаются синхронно. Вывести отдельно фазу экземпляра и глобальное время.
+All instances sway synchronously. Output the instance phase and global time separately.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как сохранить фазу после выгрузки сектора и повторного создания растения?
+How can you preserve the phase after unloading a sector and recreating the plant?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

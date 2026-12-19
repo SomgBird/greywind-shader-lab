@@ -1,72 +1,72 @@
-# 24. Поведение жителей порта
+# 24. Port Residents and Their Behavior
 
-[Массовые NPC](../COURSE.md) · 4 ч · C# + Profiler  
-Полезная подготовка — [20](../Lessons/20_RidgeView.md) · [21](../Lessons/21_ForestScale.md)
+[NPC Crowds](../COURSE.md) · 4 h · C# + Profiler<br>
+Suggested preparation — [20](../Lessons/20_RidgeView.md) · [21](../Lessons/21_ForestScale.md)
 
-**Как освободить бюджет CPU для графики, сохранив жизненно важные действия за пределами камеры?**
+**How can you free up CPU budget for graphics while keeping vital actions outside the camera's view?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/06_Crowds/24_PortSimulation/Scenes/PortSimulation.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/06_Crowds/24_PortSimulation/Scenes/PortSimulation.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Видимость, частота обновления и значимость для игры — разные признаки. Распределение соседей по ячейкам уменьшает число кандидатов при умеренной плотности. Фиксированный шаг и идентификатор агента позволяют записывать и повторять состояние. Участник обязательного события не должен зависеть от видимости модели.
+Visibility, update frequency, and game significance are different attributes. Distributing neighbors into cells reduces the number of candidates at moderate density. A fixed step and agent ID allow for recording and repeating state. A participant of a mandatory event must not depend on model visibility.
 
-## Исходная сцена
+## Starting scene
 
-Порт с рынком, причалом и маяком. Простая машина состояний, очередь разгрузки, агент с назначенным сроком прихода и режим без моделей. На входе 100, 500 или 2 000 записей.
+A port with a market, a pier, and a lighthouse. A simple state machine, an unloading queue, an agent with an assigned arrival deadline, and a mode without models. Input 100, 500, or 2,000 records.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:30 | Зафиксировать сценарий и часы симуляции. Поставить маркеры на поиск соседей, выбор цели, движение и подготовку данных представления. |
-| 0:30–1:40 | Сравнить полный перебор с ячейками. Проверить соседей у границы и в плотной очереди. Для малой группы сопоставить множества в одном и том же состоянии. |
-| 1:40–3:05 | Разнести решения по тактам, ввести значимость и интерполяцию визуальной позы. Для обязательного события оставить надёжную доставку независимо от камеры. |
-| 3:05–4:00 | Отвернуться от порта до контрольного времени и вернуться. Сохранить запись движения со стабильными ID, клипами и фазами для следующего занятия. |
+| 0:00–0:30 | Fix the scenario and simulation time. Place markers for neighbor search, target selection, movement, and view data preparation. |
+| 0:30–1:40 | Compare a brute-force search with a spatial grid. Check neighbors at the boundary and in a dense queue. For a small group, map sets in the same state. |
+| 1:40–3:05 | Distribute solutions across ticks, introduce significance and visual pose interpolation. For a mandatory event, leave reliable delivery regardless of the camera. |
+| 3:05–4:00 | Turn away from the port until the checkpoint time and return. Save the movement record with stable IDs, clips, and phases for the next lesson. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Для эталонной группы после фильтрации радиуса множества соседей совпадают. Событие у маяка срабатывает ровно один раз в заданном окне и при скрытых моделях.
-- [ ] При развороте жители продолжают путь. Плотная очередь измерена отдельно. Показано, какое вычисление ограничивает выбранную нагрузку.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] For the Baseline group, after radius filtering, the sets of neighbors match. The event at the lighthouse triggers exactly once in the given window and with hidden models.
+- [ ] Upon turning, residents continue their path. The dense queue is measured separately. Identify the computation that limits performance at the selected load.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Профиль CPU, сравнение поиска и воспроизводимая запись движения без зависимости от камер.
+CPU profile, comparison of search, and reproducible movement recording without camera dependency.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Что должен делать невидимый житель, от которого зависит событие?
+What should an invisible resident do if an event depends on it?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Персонаж опаздывает, когда камера отвернулась. Проверить, не используется ли флаг видимости как разрешение продвигать игровые часы.
+The character is late when the camera is turned away. Check if the visibility flag is used as permission to advance game time.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Какие решения допустимо вычислять реже для прохожего и нельзя откладывать для торговца во время сделки?
+Which decisions can you update less often for a passerby but must make immediately for a merchant during a transaction?
 
-## Материалы
+## Resources
 
 [17 · GPU Profiler](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-gpu) · [18 · CullingGroup](https://docs.unity.com/en-us/engine/7000.0/manual/cameras/occlusion-culling/culling-group-api/api)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

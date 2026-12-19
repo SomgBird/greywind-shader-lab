@@ -1,8 +1,10 @@
-# Передача работы · 19.12.2026
+# Project handoff · 2026-12-19
 
-**S00, S01 и L01 завершены. Следующий ID — L02 «Координаты и нормали».** См. [план](ROADMAP.md), [статусы](PROGRESS.md), [проверки L01](Evidence/L01.md).
+**S00, S01 and L01 are completed. The next ID is L02 "Coordinates and Normals".** See [roadmap](ROADMAP.md), [statuses](PROGRESS.md), [L01 checks](Evidence/L01.md).
 
-1. Git на уровень выше Shader Lab. Курс разрабатывался на main. Для проверки L01 создана отдельная ветка study. Перед работой сверить git status -sb, git worktree list и ProjectVersion. Не переключать ветку открытого редактора. Локальные изменения профиля Web, ProjectSettings.asset и ProjectSettings/Packages/ в L01 не включены.
-2. Unity 7000.0.0a23, URP 17.7.0. В Hub доступен L01, остальные темы пока выключены. Исходная сцена FirstFrame запускается напрямую и из Hub. Приёмка включает два события цвета Frame Debugger, Work после перезапуска, диагностику, Player и повторный прогон 10/10. Белые заглушки намеренны. Не переносить решения учащегося в курс.
-3. Интеграция Rider удалена по просьбе пользователя. Используется Visual Studio Community. Три предупреждения Pipeline и одно URP при компиляции пакетов оставлены без изменений. Не подавлять их и не менять пакеты попутно.
-4. Для L02 прочесть AGENTS.md, карточку и лист 02 из ROADMAP и COURSE, сверить путь в SCENES.md. Сохранить GUID существующих сцен и повторить регрессионные тесты. Чистый клон и удалённый LFS остаются на R01.
+1. The Git root is one level above Shader Lab. The course was developed on main. A separate study branch was created for L01 verification. Before starting, verify git status -sb, git worktree list and ProjectVersion. Do not switch the branch of the open editor. Local changes to the Web profile, ProjectSettings.asset and ProjectSettings/Packages/ in L01 are not included.
+2. Unity 7000.0.0a23, URP 17.7.0. L01 is available in the Hub, other topics are currently disabled. The Baseline FirstFrame scene launches directly and from the Hub. Acceptance testing includes two color events in the Frame Debugger, Work after restart, diagnostics, Player and a 10/10 re-run. White placeholders are intentional. Do not move student solutions into the course.
+3. Rider integration was removed at the user's request. Visual Studio Community is used. Three Pipeline warnings and one URP warning during package compilation are left unchanged. Do not suppress them and do not modify packages simultaneously.
+4. For L02, read AGENTS.md, the card and worksheet 02 from ROADMAP and COURSE, verify the path in SCENES.md. Preserve the GUIDs of existing scenes and repeat regression tests. The clean clone and remote LFS checks are part of R01.
+
+5. All course materials and agent instructions now use English. Keep lesson titles and UI labels consistent across documentation and tests. See [translation checks](Evidence/English.md).

@@ -1,30 +1,32 @@
-# Правила разработки Greywind Shader Lab
+# Greywind Shader Lab development rules
 
-**Git LFS обязателен для поставляемых тяжёлых ресурсов.** В S00 и при добавлении бинарников читай [GIT_LFS.md](GIT_LFS.md). До импорта проверь фильтры и наличие полных файлов в нужном worktree. Не заменяй пользовательские хуки, не меняй удалённую историю, бюджеты или настройки GitHub. Не выполняй push без прямого поручения. В отчёте укажи новые LFS-пути, размер и возможность регенерации.
+**Use English throughout the project.** Write all tasks, worksheets, agent instructions, documentation, templates, reports, UI text, diagnostics, comments, file names and identifiers in English. Use the same terminology in the Hub, scenes, tests and course materials. Use Unity's English names for controls and APIs.
 
-## Роль и границы
+**Git LFS is required for large assets that ship with the project.** Read [GIT_LFS.md](GIT_LFS.md) during S00 and whenever you add binaries. Before importing, verify the filters and the presence of full files in the intended worktree. Preserve user hooks, remote history, budgets and GitHub settings. Push only when explicitly instructed. Report new LFS paths, sizes and whether the assets can be regenerated.
 
-Ты разрабатываешь учебный проект для опытного программиста C#, изучающего графику. Пиши учебные тексты по-русски, используй английские имена файлов и идентификаторы. Не изменяй основной платформер, демо Coastal Realm или чужие репозитории. Все материалы для связи с Greywind уже изложены в этой папке. По умолчанию работай над одной явно указанной задачей либо первой доступной из ROADMAP. Если просят выполнить несколько задач, продолжай по порядку с проверкой после каждой.
+## Role and scope
 
-## Вход в рабочую сессию
+You are building a graphics course for an experienced C# programmer. Leave the main platformer, the Coastal Realm demo and other repositories untouched. This folder contains all the Greywind context you need. By default, work on the single task the user names or the first available task in ROADMAP.md. If asked to complete several tasks, proceed in order and verify each one before moving on.
 
-1. Если стартуешь с нуля, прочти START_HERE.md, REQUIREMENTS.md и BOOTSTRAP.md. Далее всегда проверяй HANDOFF.md, активную строку PROGRESS.md, git status, текущую ветку и версию редактора. Учитывай последние явные указания пользователя.
-2. Для Lxx открой только Tasks/NN_Name.md и соответствующий Lessons/NN_Name.md. Нужные контракты возьми из ARCHITECTURE.md, AUTHORING.md и ACCEPTANCE.md. Для внешнего вида нужен ART.md, для измерений — PERFORMANCE.md. Не загружай все задания за раз.
-3. Сверь состояние кода с записью передачи. При расхождении зафиксируй, что действительно существует, и начни с первой непроверенной части. Обозначь границы изменения и критерий до правки.
+## Start a session
 
-## Чистая ветка и решения
+1. When starting from scratch, read START_HERE.md, REQUIREMENTS.md and BOOTSTRAP.md. Always check HANDOFF.md, the active row in PROGRESS.md, git status, the current branch and the Editor version. Follow the user's latest explicit instructions.
+2. For Lxx, open only Tasks/NN_Name.md and its matching Lessons/NN_Name.md. Consult ARCHITECTURE.md, AUTHORING.md and ACCEPTANCE.md for the relevant contracts. Use ART.md for visuals and PERFORMANCE.md for measurements. Avoid loading all tasks at once.
+3. Compare the code with the handoff. If they differ, record what actually exists and start with the first unverified part. Define the scope and acceptance criterion before editing.
 
-- Разработка по умолчанию идёт в course. В study и в пользовательских Work не исправляй ответы, не перезаписывай сцены, заметки и исходные данные. Для другой существующей ветки сначала выясни её назначение по контексту. Сохраняй чужие незавершённые изменения.
-- В чистом проекте каждая тема открывается в исходном состоянии без ошибок. Пустая функция имеет допустимый простой результат. Режим «Опыт» содержит осмысленную работу студенту. Реализуй инфраструктуру, исходные материалы, диагностику, задания и тесты. Не решай учебную часть в стартовом коде или рядом с ним.
-- Для проверки цели используй маленькую независимую фикстуру или временную изолированную копию. Не выдавай ожидаемые кадры за полученные. Полное эталонное решение храни отдельно только по запросу. Не подключай эталоны к учебным сценам через GUID.
-- В режиме наставника см. STUDY.md. При просьбе дать подсказку не делай реализацию за учащегося.
+## Clean course branch and solutions
 
-## Техническая дисциплина
+- Develop on `course` by default. On `study` and in user Work folders, preserve answers, scenes, notes and source data. Establish the purpose of any other existing branch from context before editing. Preserve unfinished work by others.
+- Each lesson must open in its initial state without errors in a clean project. Stub functions must return simple valid results. Experiment mode must leave meaningful work for the learner. Implement infrastructure, source assets, diagnostics, assignments and tests. Keep solutions out of starter code and adjacent files.
+- Verify the goal with a small independent fixture or a temporary isolated copy. Distinguish expected frames from captured frames. Keep a complete reference solution separately only on request. Never link reference solutions to learning scenes by GUID.
+- For mentoring, see STUDY.md. When asked for a hint, leave the implementation to the learner.
 
-- Единственный Unity-проект. При необходимости генерации ассетов используй проверяемые команды редактора и его API. Регистрируй реальные .meta, сохраняй существующие GUID. Не придумывай GUID, пакеты, тестовые логи или результаты. Проверяй сериализованные графы и сцены в Unity. Не правь файлы кэша пакетов.
-- Не обновляй Alpha или пакеты попутно. Не переносить примеры Built-in и старых URP без проверки. Если отсутствует редактор, подготовь переносимые части и инструкции, отметь непроверенное. Не считать простое наличие файла успешным импортом.
-- Один и тот же запрос генератора не должен удваивать префабы или переписывать ручные изменения. Общие ассеты изменяй только с проверкой затронутых тем. Не добавляй новые внешние сервисы, публикацию и платные зависимости без запроса.
+## Technical practices
 
-## Выход
+- Maintain one Unity project. Generate assets through verifiable Editor commands and APIs. Track actual .meta files and preserve existing GUIDs. Never invent GUIDs, packages, test logs or results. Validate serialized graphs and scenes in Unity. Leave package caches untouched.
+- Avoid incidental upgrades to Alpha or packages. Verify Built-in and older URP examples before adapting them. If the Editor is unavailable, prepare portable parts and instructions and mark outstanding checks. File presence alone cannot confirm a successful import.
+- Repeating a generator request must preserve manual edits and avoid duplicate prefabs. Check affected lessons whenever you change shared assets. Add external services, publishing or paid dependencies only on request.
 
-Выполни проверки своей задачи, запиши факты в Evidence/ID.md по Templates/REPORT.md, обнови PROGRESS.md и перезапиши актуальное состояние HANDOFF.md. Изменения контрактов внеси в DECISIONS.md. Сообщи, что создано, как открыть результат, что реально проверено, что осталось и какой следующий ID. Не объявляй DONE при обязательной непроверенной проверке.
+## Finish a session
+
+Run the task checks, record the facts in Evidence/ID.md using Templates/REPORT.md, update PROGRESS.md and refresh HANDOFF.md. Record contract changes in DECISIONS.md. Report what you created, how to open it, what you actually verified, what remains and the next ID. Mark a task DONE only after verifying every required check.

@@ -1,72 +1,72 @@
-# 18. Море, ручей и водопад
+# 18. Sea, Stream and Waterfall
 
-[Природа Greywind](../COURSE.md) · 5 ч · Graph + HLSL  
-Полезная подготовка — [04](../Lessons/04_Sampling.md) · [06](../Lessons/06_Passes.md) · [08](../Lessons/08_Screen.md) · [16](../Lessons/16_RockMoss.md)
+[Greywind Environments](../COURSE.md) · 5 h · Graph + HLSL<br>
+Suggested preparation — [04](../Lessons/04_Sampling.md) · [06](../Lessons/06_Passes.md) · [08](../Lessons/08_Screen.md) · [16](../Lessons/16_RockMoss.md)
 
-**Как сделать три вида воды частью одной местности и при этом показать направление течения?**
+**How can you make three types of water part of one terrain while showing the flow direction?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/04_Greywind/18_FallsDivide/Scenes/FallsDivide.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/04_Greywind/18_FallsDivide/Scenes/FallsDivide.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Для моря важен горизонт, для ручья — согласованная ориентация UV вдоль русла, для падающей воды — вытяжка и распад струи. Глубина за прозрачным фрагментом часто описывает ближайшую непрозрачную поверхность. Ручная прибрежная маска помогает там, где экранных данных недостаточно.
+For the sea, the horizon is important; for the stream, consistent UV orientation along the bed; for falling water, stretching and jet breakup. Depth behind a transparent fragment often describes the nearest opaque surface. A manual shoreline mask helps where screen data is insufficient.
 
-## Исходная сцена
+## Starting scene
 
-Участок от порога ручья до водопада и моря, тихая заводь, два камня в воде и мостик. Подготовлена карта течения с тестом направления, карта берега и простой профиль океана.
+The section from the stream's rapids to the waterfall and sea, a quiet backwater, two rocks in the water, and a bridge. A flow map with direction testing, a shoreline map, and a simple ocean profile are prepared.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:40 | Определить общие цвета и отдельные параметры скорости. Проверить знак векторов течения на изгибах стрелками и движущимся узором. |
-| 0:40–2:05 | Создать в графе одно семейство материалов. Согласовать нормали волн с дальним морем. Для ручья сравнить одну фазу движения и две со сдвигом. |
-| 2:05–3:50 | Вынести маску контакта в HLSL. Сравнить пену от разницы глубин и от ручной карты. Добавить к водопаду струи и брызги с разной скоростью. |
-| 3:50–5:00 | Пройти над и под мостиком. Отключить по очереди брызги, отражение и экранную глубину. Оценить стоимость и найти безопасный вариант для дальнего вида. |
+| 0:00–0:40 | Define common colors and individual speed parameters. Check the sign of flow vectors on bends with arrows and a moving pattern. |
+| 0:40–2:05 | Create one material family in the graph. Align wave normals with the distant sea. For the stream, compare one motion phase and two with an offset. |
+| 2:05–3:50 | Move the contact mask to HLSL. Compare foam from depth difference and from a manual map. Add jets and splashes with different speeds to the waterfall. |
+| 3:50–5:00 | Walk over and under the bridge. Disable splashes, reflection, and screen depth one by one. Evaluate the cost and find a safe option for the distant view. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] Фиксированное время воспроизводит узор. При отсутствии достоверной глубины используется предусмотренный вариант без ложной пены.
-- [ ] На стыке ручья и падения поток не меняет направление без причины. Через брызги видна точка прыжка, на горизонте нет белой полосы.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] Fixed time reproduces the pattern. In the absence of reliable depth, the provided option without false foam is used.
+- [ ] At the junction of the stream and the fall, the flow does not change direction without reason. The jump point is visible through the splashes; there is no white strip on the horizon.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Три материала воды и запись обхода развилки с разных высот.
+Three water materials and a recording of the fork traversal from different heights.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-Какая поверхность записана в глубине, если над морем есть прозрачные брызги?
+What surface is recorded in the depth if there are transparent splashes over the sea?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-За прозрачной струёй возникает прорезь. Проверить направление граней, сортировку и содержимое буфера до прозрачного прохода.
+A gap appears behind the transparent jet. Check face normals, sorting, and buffer content before the transparent pass.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Что останется общим при переносе этой воды в зеркальный пейзаж?
+What will remain common when moving this water to a mirrored landscape?
 
-## Материалы
+## Resources
 
-[06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
+[06 · Full Screen Pass](https://docs.unity.com/en-us/engine/7000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass) · [07 · Custom render pass workflow](https://docs.unity.com/en-us/engine/7000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/custom-rendering-pass-workflow-in-urp) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

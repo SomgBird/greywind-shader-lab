@@ -1,10 +1,10 @@
-# Реестр сцен для агента
+# Scene Registry for Agent
 
-Пути запланированы относительно корня Unity. Служебные ID — S01/Hub и S01/Calibration. В общем списке первой стоит Hub, затем Calibration и исходная SampleScene. В S01 Player собран с первыми двумя сценами. Дополнительные сцены L23 не являются самостоятельными уроками.
+Paths are planned relative to the Unity root. Service IDs are S01/Hub and S01/Calibration. In the general list, Hub comes first, followed by Calibration and the Baseline SampleScene. In S01 Player, the first two scenes are built. Additional L23 scenes are not standalone lessons.
 
-Когда тема готова, сверь её строку в [Catalog.json](Assets/Course/00_Start/Catalog.json) с COURSE и этой таблицей. Добавь сцену в сборку, выставь `installed` и выполни **Greywind → S01 → Validate catalog**. В Player кнопка требует одновременно флаг и наличие пути в сборке. Для прямого входа сцена инициализирует свою оснастку самостоятельно.
+When a topic is ready, verify its line in [Catalog.json](Assets/Course/00_Start/Catalog.json) against COURSE and this table. Add the scene to the build, set `installed` to true, and run **Greywind → S01 → Validate catalog**. In Player, the button requires both the flag and the presence of the path in the build. For direct entry, the scene initializes its own tooling independently.
 
-| ID | Основная сцена | Опорные имена файлов |
+| ID | Main Scene | Reference File Names |
 | --- | --- | --- |
 | L01 | `Assets/Course/01_Foundations/01_FirstFrame/Scenes/FirstFrame.unity` | `VertexTint.shader + VertexTint.shadergraph` |
 | L02 | `Assets/Course/01_Foundations/02_Spaces/Scenes/Spaces.unity` | `SpaceProbe.shader + UpMask.hlsl` |
@@ -33,4 +33,4 @@
 | L25 | `Assets/Course/06_Crowds/25_HarbourCrowd/Scenes/HarbourCrowd.unity` | `CrowdPose.hlsl + CrowdView.cs` |
 | L26 | `Assets/Course/07_Final/26_GreywindRoute/Scenes/GreywindRoute.unity` | `GreywindRoute.unity + LookProfiles/` |
 
-Для S01 используются Assets/Course/00_Start/Hub.unity и Assets/Course/00_Start/Calibration.unity. Для L23 дать девяти вспомогательным сценам имена Sector_00…Sector_22 по паре индексов 0–2. Хранить внутри Scenes/Sectors темы 23. Проверить их доступность в сборке через реально используемый механизм загрузки.
+Use Assets/Course/00_Start/Hub.unity and Assets/Course/00_Start/Calibration.unity for S01. For L23, give the nine auxiliary scenes names Sector_00…Sector_22 based on the pair of indices 0–2. Store these scenes under Scenes/Sectors in lesson 23. Verify their availability in the build via a production-ready loading mechanism.

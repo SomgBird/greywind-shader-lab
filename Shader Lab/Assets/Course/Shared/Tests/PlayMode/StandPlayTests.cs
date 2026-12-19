@@ -98,7 +98,7 @@ namespace Greywind.Tests
                     foreach (var label in Object.FindObjectsByType<Text>())
                         Assert.LessOrEqual(label.preferredHeight, label.rectTransform.rect.height + 1, label.text);
                 }
-                var button = Object.FindObjectsByType<Button>().Single(b => b.name == "Открыть стенд");
+                var button = Object.FindObjectsByType<Button>().Single(b => b.name == "Open Calibration");
                 ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
                 yield return null;
                 yield return null;

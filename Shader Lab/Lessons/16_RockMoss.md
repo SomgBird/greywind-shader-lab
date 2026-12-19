@@ -1,73 +1,73 @@
-# 16. Мох на прибрежном уступе
+# 16. Moss on a Coastal Ledge
 
-[Природа Greywind](../COURSE.md) · 3 ч · Graph + HLSL  
-Полезная подготовка — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md) · [05](../Lessons/05_Lighting.md)
+[Greywind Environments](../COURSE.md) · 3 h · Graph + HLSL<br>
+Suggested preparation — [02](../Lessons/02_Spaces.md) · [03](../Lessons/03_Masks.md) · [04](../Lessons/04_Sampling.md) · [05](../Lessons/05_Lighting.md)
 
-**Как уложить мох на каменные полки, сохранив ясную границу места приземления?**
+**How can you place moss on stone shelves while preserving a clear landing boundary?**
 
-## Как начать
+## Getting started
 
-[Управление стендом S01](../CONTROLS.md) · 1/2 — A/B, C — камера, P — пауза, точка — шаг, R — сброс, H — панель, F9 — кадр, Esc — Hub. На берегу WASD, ПКМ и пробел, F5 — запись, F6 — повтор.
+[S01 controls](../CONTROLS.md) · 1/2 — A/B, C — camera, P — pause, period — step, R — reset, H — HUD, F9 — capture, Esc — Hub. On the shore, use WASD, the right mouse button and Space. F5 records and F6 replays.
 
-Открой в Unity `Assets/Course/04_Greywind/16_RockMoss/Scenes/RockMoss.unity`. Запусти исходный режим, сделай прогноз и создай свою рабочую копию по [инструкции](../STUDY.md). Все изменения упражнения выполняй в Work своей темы. Интервалы ниже заданы в часах и минутах с начала занятия.
+Open `Assets/Course/04_Greywind/16_RockMoss/Scenes/RockMoss.unity` in Unity. Run Baseline, make a prediction and [create your working copy](../STUDY.md). Make all exercise changes in this lesson's Work folder. Times below show hours and minutes from the start of the lesson.
 
-## Основная идея
+## Key idea
 
-Мировая нормаль описывает уклон, высота над водой — зону прилива. Ручная маска ограничивает процедурное покрытие. Трипланарная проекция смешивает три выборки с весами по модулю компонент нормали. Для карт нормалей направления из трёх базисов нужно привести в одно пространство.
+The world normal describes the slope, and height above water defines the tide zone. A manual mask limits the procedural coating. Triplanar projection blends three samples with weights based on the absolute value of the normal component. For normal maps, directions from the three bases must be brought into a single space.
 
-## Исходная сцена
+## Starting scene
 
-Три повёрнутых сланцевых уступа, навес, подвижный уровень воды и камера прыжка. Красный канал разрешает мох, зелёный задаёт местную влажность. Для короткого пути есть готовая текстура шума.
+Three rotated slate ledges, an overhang, a movable water level, and a jump camera. The red channel allows moss, the green channel sets local humidity. For the short path, there is a ready-made noise texture.
 
-## Ход занятия
+## Lesson plan
 
-| Часы от начала | Что сделать |
+| Elapsed time | Task |
 | --- | --- |
-| 0:00–0:20 | Сделать прогноз для каждой грани. Сравнить камень у моря и копию на склоне. Проверить ручной запрет мха. |
-| 0:20–0:55 | Показать dot нормали с вертикалью до и после микрорельефа. Выбрать сигнал для устойчивой границы крупных пятен. |
-| 0:55–1:40 | Разделить уклон, высоту и ручную правку по каналам. Собрать маску в графе и вынести повторяющуюся часть в функцию. |
-| 1:40–2:25 | Смешать цвет и шероховатость. На стенке сравнить UV и трипланарную проекцию. Добавить крупную вариацию и оценить число выборок. |
-| 2:25–3:00 | Обойти камень снизу, пересечь овраг и повторить прыжок. Упростить дальний материал и сравнить кадры на границе смены. |
+| 0:00–0:20 | Make a prediction for each face. Compare the stone by the sea and the copy on the slope. Check the manual moss prohibition. |
+| 0:20–0:55 | Show the dot product of the normal with the vertical before and after the micro-relief. Choose a signal for a stable boundary of large patches. |
+| 0:55–1:40 | Separate slope, height, and manual editing by channels. Assemble the mask in the graph and move the repeating part into a function. |
+| 1:40–2:25 | Blend color and roughness. On the wall, compare UV and triplanar projection. Add large variation and evaluate the number of samples. |
+| 2:25–3:00 | Walk around the stone from below, cross the ravine, and repeat the jump. Simplify the distant material and compare frames at the transition boundary. |
 
-## Как проверить результат
+## Check your result
 
-- [ ] При R = 0 нет мха. На нижней грани маска обнуляется. Сумма нормированных весов проекции близка к единице на тестовых нормалях.
-- [ ] На стыке грунта и скалы нет заметного шва. Ложная площадка не возникает. Изменение уровня воды влияет на мокрую зону.
-- [ ] Результат сохранён в рабочей копии. После её повторного открытия ты можешь объяснить наблюдение и повторить опыт.
+- [ ] At R = 0, there is no moss. On the bottom face, the mask is zeroed. The sum of normalized projection weights is close to one on the test normals.
+- [ ] At the junction of ground and cliff, there is no noticeable seam. A false platform does not appear. Changing the water level affects the wet zone.
+- [ ] Save the result in your working copy. Reopen it, explain what you observed and repeat the experiment.
 
-## Что сохранить
+## What to save
 
-Маски по каналам, варианты близи и дали, три ракурса уступа.
+Masks by channels, near and far variants, three ledge viewpoints.
 
-В заметке укажи одну разницу между прогнозом и фактом. Если они совпали, опиши крайний случай, способный изменить вывод. Для замеров используй [единый протокол](../PERFORMANCE.md).
+Record one difference between your prediction and the result. If they match, describe an edge case that could change your conclusion. Follow the [measurement protocol](../PERFORMANCE.md).
 
 <details>
-<summary>Подсказка 1 · вопрос</summary>
+<summary>Hint 1 · Question</summary>
 
-На какой грани мох невозможен даже при максимальной влажности?
+On which face is moss impossible even at maximum humidity?
 
 </details>
 
 <details>
-<summary>Подсказка 2 · диагностика</summary>
+<summary>Hint 2 · Troubleshooting</summary>
 
-Мох повторяет каждую царапину. Сравнить геометрическую нормаль и нормаль с микрорельефом до вычисления уклона.
+Moss repeats every scratch. Compare the geometric normal and the normal with micro-relief before calculating the slope.
 
 </details>
 
 <details>
-<summary>Подсказка 3 · изоляция причины</summary>
+<summary>Hint 3 · Isolate the cause</summary>
 
-Оставь один тестовый объект, зафиксируй время и выведи состояние до спорной операции. Повтори первый проверяемый случай отдельно. Дай агенту два наблюдения и попроси назвать следующую проверку без готового кода.
+Keep one test object, freeze time and display the state immediately before the operation in question. Repeat the first test case in isolation. Give the agent two observations and ask what to check next without requesting code.
 
 </details>
 
-## Перенос
+## Apply what you learned
 
-Как заменить мох снегом на новом меше, сохранив две маски и изменив третью?
+How can you replace moss with snow on a new mesh, preserving two masks and changing the third?
 
-## Материалы
+## Resources
 
-[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Собственный свет и узлы HLSL](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [12 · Группы уровней детализации](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
+[01 · Writing custom shaders in URP](https://docs.unity.com/en-us/engine/7000.0/manual/materials-and-shaders/shaders/writing-custom-shaders-urp) · [04 · Custom lighting and HLSL nodes](https://docs.unity.com/en-us/engine/7000.0/manual/lighting-overview/lighting/custom-lighting/introduction) · [12 · LOD Groups](https://docs.unity.com/en-us/engine/7000.0/manual/analysis/graphics-performance-profiling/lod/lod-group)
 
-[Журнал занятия](../Templates/NOTE.md) · [Программа](../COURSE.md)
+[Lesson notes](../Templates/NOTE.md) · [Course outline](../COURSE.md)

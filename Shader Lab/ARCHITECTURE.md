@@ -1,34 +1,34 @@
-# Организация единственного проекта
+# Single Project Organization
 
-## Границы зависимостей
+## Dependency Boundaries
 
-В корне находятся Assets, Packages, ProjectSettings и эти документы. Перечень сцен задан в [SCENES](SCENES.md). В Assets/Course/Shared располагаются Runtime, Editor, Tests, Prefabs, Geometry, Textures, Lighting, Rendering, Shaders/Math, Shaders/URP, Graphs и Fixtures. В 00_Start — Hub и Calibration. Каждый каталог раздела содержит папки NN_Slug. Внутри темы расположены Lesson.md, Scenes, Materials, Shaders, Graphs, Scripts, Tests, Reference и при необходимости локальные данные.
+Assets, Packages, ProjectSettings, and these documents are located in the root. The list of scenes is defined in [SCENES](SCENES.md). Runtime, Editor, Tests, Prefabs, Geometry, Textures, Lighting, Rendering, Shaders/Math, Shaders/URP, Graphs, and Fixtures are located in Assets/Course/Shared. 00_Start contains Hub and Calibration. Each section directory contains NN_Slug folders. Lesson.md, Scenes, Materials, Shaders, Graphs, Scripts, Tests, Reference, and local data (if necessary) are located inside the topics.
 
-Общий Runtime не ссылается на Editor или уроки. Локальные уроки читают Shared, не используют префабы из Work или завершённые упражнения. Hub знает записи каталога и ключи сцен. Не притягивать тяжёлые зависимости всех уроков в загрузочную сцену. Для L26 собирать выбранные материалы в автономную папку с явным списком зависимостей. Доступ к рабочим копиям только внутри study.
+Shared Runtime does not reference Editor or lessons. Local lessons read Shared, do not use prefabs from Work, and do not use completed exercises. Hub knows the catalog entries and scene keys. Do not pull heavy dependencies of all lessons into the loading scene. For L26, collect selected materials into a standalone folder with an explicit list of dependencies. Access to work copies is only allowed inside study.
 
-## Контракты поведения
+## Behavior Contracts
 
-| Компонент | Состояние и границы |
+| Component | State and Boundaries |
 |---|---|
-| LessonCatalog | Уникальный ID Lxx, название, время, путь сцены, статус доступности и ключ учебного листа. Валидатор проверяет дубликаты и сборку. |
-| LessonRoot | Инициализация при прямом запуске, выбор A/B, сброс и завершение. Повторный вызов сброса не добавляет второй источник света или обработчик. |
-| ExperimentClock | Зерно, локальное время, пауза, одиночный шаг, возврат в t=0. Анимация опыта читает это время. |
-| CameraTrack | Моменты, позиция, ориентация, FOV, экранные метки и события прыжка. Сравнение A/B выполняется последовательно одной камерой, без двойного рендера. |
-| LookProfile | Материалы, профиль объёмов, цвет среды, разрешение и правило возврата. Отдельные профили вместо всех комбинаций ключевых слов одного шейдера. |
-| ExperimentOverlay | ID, выбранный режим, время, камера, подсказки по клавишам. В финальном захвате скрывается. |
-| CaptureRecord | ID опыта, параметры запуска, вариант, зерно, путь, версия, время, доступность счётчиков, относительные ссылки на доказательства. |
-| PopulationSnapshot | Время шага, ID, позиция, ориентация, клип, фаза, оттенок. Рендер читает снимок. Обратной зависимости событий от видимости нет. |
+| LessonCatalog | Unique ID Lxx, name, time, scene path, availability status, and worksheet key. The validator checks for duplicates and build. |
+| LessonRoot | Initialization on direct launch, A/B selection, Reset, and completion. Repeated calls to Reset do not add a second light source or handler. |
+| ExperimentClock | Seed, local time, pause, single step, return to t=0. Experiment animation reads this time. |
+| CameraTrack | Moments, position, orientation, FOV, screen markers, and jump events. A/B comparison is performed sequentially by one camera, without double rendering. |
+| LookProfile | Materials, volume profile, environment color, resolution, and return rule. Use individual profiles instead of all combinations of keywords for a single shader. |
+| ExperimentOverlay | ID, selected mode, time, camera, key hints. Hidden in the final capture. |
+| CaptureRecord | Experiment ID, launch parameters, variant, seed, path, version, time, counter availability, relative links to evidence. |
+| PopulationSnapshot | Step time, ID, position, orientation, clip, phase, tint. Rendering reads the snapshot. No reverse dependency of events on visibility. |
 
-Названия — предлагаемые локальные типы. Допустимы другие имена с эквивалентным поведением. Не строить общую систему стриминга для коротких сцен. Сектора нужны только стенду L23.
+Names are proposed local types. Other names with equivalent behavior are permissible. Do not build a general streaming system for short scenes. Sectors are only needed for the L23 test scene.
 
-## Графика и ресурсы
+## Graphics and Resources
 
-- Математическое ядро .hlsl не зависит от камеры и пользовательского интерфейса. Оно получает явные пространства, время и входные параметры. В обёртках URP сосредоточены получение света, глубины, матрицы и вызовы Shader Graph. Документировать диапазоны и единицы.
-- Для повторяемых операций использовать Sub Graph или Custom Function из файла. Рефлексия HLSL допускается после проверки установленного пакета. Не изменять сгенерированный код графа. В ShaderLab изолировать проходы с отличающимися состояниями. В применимых проходах согласовать UnityPerMaterial, альфу и смещение вершин.
-- Для экранного эффекта определить точку вставки, активные камеры, источник, назначение и необходимые входы. Собственный проход использует текущий API Render Graph. Не читать активный backbuffer как обычную текстуру. Для доступа к цвету подготовить допустимый источник. Не выполнять неподдерживаемое одновременное чтение и запись одного ресурса.
-- Глобальные параметры должны иметь владельца. При завершении восстановить камеру, время, RenderSettings, качество и активные профили. Освободить созданные буферы и временные материалы, остановить подписки. Данные студента не затрагивать при сбросе.
-- Для нестабильных функций Alpha предусмотрены альтернативы для продолжения урока. Сопоставление Custom Function вместо отражённого узла, штатный Full Screen Pass, обычный MeshRenderer, CPU-отсечение и запись вместо живых NPC. Заменённый обязательный опыт остаётся непроверенным.
+- The .hlsl mathematical core does not depend on the camera or user interface. It receives explicit spaces, time, and input parameters. URP wrappers focus on light, depth, matrix retrieval, and Shader Graph calls. Document ranges and units.
+- Use Sub Graph or Custom Function from a file for repetitive operations. HLSL reflection is permitted after verifying the installed package. Do not modify the generated graph code. In ShaderLab, isolate passes with differing states. In applicable passes, synchronize UnityPerMaterial, alpha, and vertex offset.
+- For a screen effect, define the insertion point, active cameras, source, destination, and required inputs. A custom pass uses the current Render Graph API. Do not read the active backbuffer as a regular texture. Prepare a valid source to access color. Do not perform unsupported simultaneous read and write of a single resource.
+- Global parameters must have an owner. Upon completion, restore the camera, time, RenderSettings, quality, and active profiles. Release created buffers and temporary materials, and stop subscriptions. Do not touch student data during Reset.
+- Alternatives for unstable Alpha functions are provided to continue the lesson. Custom Function mapping instead of a reflected node, standard Full Screen Pass, regular MeshRenderer, CPU culling, and recording instead of live NPCs. A replaced mandatory Experiment remains unverified.
 
-## Минимальное управление
+## Minimal Management
 
-В Hub выбрать тему мышью. В опытах предусмотреть A/B, паузу, один шаг, сброс, выбор камеры, скрытие панели и возврат. Для прогулки — WASD, мышь и пробел. Привязки эксперимента не пересекаются с движением. Повторный вход в Play Mode и сборка проверяются раздельно. Не подключать сервисы и постоянное сетевое состояние.
+Select the topic in the Hub using the mouse. In Experiments, provide for A/B, pause, single step, Reset, camera selection, panel hiding, and return. For movement — WASD, mouse, and space. Experiment bindings do not overlap with movement. Re-entering Play Mode and build are verified separately. Do not connect services and persistent network state.

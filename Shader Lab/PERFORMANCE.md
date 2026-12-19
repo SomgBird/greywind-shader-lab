@@ -1,20 +1,20 @@
-# Воспроизводимый эксперимент
+# Reproducible Experiment
 
-## Общий протокол
+## General Protocol
 
-Цель финала — около 60 кадров/с при выводе 1920 × 1080 на ПК класса RTX 3060. Это примерно 16,67 мс на кадр. Укажи фактическое оборудование. Для PS1 явно раздели вывод и внутреннее разрешение. Если GPU-модуль недоступен, поставь «нет данных» с причиной и не выводи время GPU из FPS.
+The goal of the final is approximately 60 fps at 1920 × 1080 on an RTX 3060 class PC. This is approximately 16.67 ms per frame. Specify the actual hardware. For PS1, explicitly separate output and internal resolution. If the GPU module is unavailable, enter "no data" with a reason and do not include GPU time in the FPS.
 
-1. Запиши сборку, графический API, версии, драйвер, питание, качество, HDR, MSAA, разрешение, ограничения кадров, дистанции теней и seed. Для сравнения отключи VSync, ограничение FPS и динамическое разрешение. Фиксируй размеры окна и фоновые нагрузки.
-2. Запусти Player. Отдели прогрев вариантов и загрузку от устойчивой работы. Не смешивай Development с обычной сборкой. Анализ причин проводи с маркерами, итоговый контроль — без тяжёлой диагностики. Не замеряй кадр с активным Frame Debugger.
-3. Сравнивай одну переменную. Для первых уроков достаточно короткой серии одинаковых кадров с отмеченным разбросом. Для L20–26 и выводов о выигрыше проведи минимум 3 прогона по 60 с на сочетание режима и контрольного ракурса. Короткий клип циклически повторяй без повторной загрузки. Меняй порядок A/B, используй один и тот же путь. Холодную загрузку измеряй своей серией.
-4. Сохрани исходные длительности кадров. Для p95 и p99 возьми отсортированное значение с порядковым номером ceil(p × N), считая с единицы. Вычисли показатели каждого прогона. Для сводки покажи медиану и разброс по трём прогонам. Не усредняй FPS вместо анализа времени.
-5. Запиши главный и рендер-поток, время GPU при наличии, ожидания, вызовы, смены состояния, память и видимые объекты. Эти времена могут перекрываться. Сравни кадры и потери изображения. Если разница в пределах вариации, вывод — недостаточно данных о выигрыше.
+1. Record the build, graphics API, versions, driver, power, quality, HDR, MSAA, resolution, frame limits, shadow distances, and seed. For comparison, disable VSync, FPS limits, and dynamic resolution. Record window dimensions and background loads.
+2. Launch the Player. Separate warm-up variants and loading from steady-state operation. Do not mix Development with a regular build. Conduct cause analysis with markers; final control is without heavy diagnostics. Do not measure frames with an active Frame Debugger.
+3. Compare one variable. For the first lessons, a short series of identical frames with noted variance is sufficient. For L20–26 and gain conclusions, conduct at least 3 runs of 60 s for each combination of mode and control viewpoint. Repeat a short clip cyclically without reloading. Change A/B order, use the same path. Measure cold loading with your own series.
+4. Save the Baseline frame durations. For p95 and p99, take the sorted value with the ordinal number ceil(p × N), counting from one. Calculate metrics for each run. For the summary, show the median and variance across three runs. Do not average FPS instead of analyzing time.
+5. Record the main and render threads, GPU time if available, waits, calls, state changes, memory, and visible objects. These times may overlap. Compare frames and image loss. If the difference is within the variance, the conclusion is "insufficient data on gain."
 
-## Матрицы
+## Matrices
 
-- L20. Геометрия детальная/LOD × материал полный/упрощённый. Две камеры, по одной записи на конфигурацию в каждом прогоне.
-- L21. Ступени 1 000, 10 000 и 50 000. Сначала базовый Forward. Строгая пара для GPU Resident Drawer — Forward+ выключенный/включённый GRD при одинаковых других настройках. Проверить реальные исключения в версии Alpha, исключить статическое пакетирование сравниваемых объектов.
-- L22. Сопоставить CPU и GPU с одними границами и правилом включения. Проверить ID малой выборки вне таймингов. Для большого набора в кадре измерения не выполнять синхронное чтение. В случае нехватки памяти остановить рост нагрузки и сохранить последнюю проверенную ступень.
-- L23. Повторить переход у начала и при смещении 100 км. Засечь время чтения, активацию, сброс или сохранение фаз, пик памяти. Повторить первый холодный переход и отдельную серию после прогрева.
-- L24–25. Для 100, 500, 2 000 агентов — пустой порт, только поведение, запись с анимацией, запись в фиксированной позе, полная система. Сравнить на одной записи скелет и VAT. Считать реально видимых и распределение по режимам. Не вычитать независимые профили как точное время подсистем.
-- L26. Две серии для четырёх профилей и базы, замеры выбранной версии и исходного кадра с вершины и в лесу. Отчёт охватывает холодный старт, ровное движение и худший переход.
+- L20. Geometry detailed/LOD × material full/simplified. Two cameras, one recording per configuration in each run.
+- L21. Steps of 1,000, 10,000, and 50,000. Start with baseline Forward. Strict pair for GPU Resident Drawer — Forward+ with GRD off/on with identical other settings. Check real exceptions in the Alpha version, exclude static batching of compared objects.
+- L22. Map CPU and GPU with the same boundaries and activation rules. Check ID of small samples outside of timings. For a large set in a frame, do not perform synchronous reading during measurements. In case of memory shortage, stop load growth and save the last verified step.
+- L23. Repeat the transition at the start and at a 100 km offset. Record read time, activation, reset or save phases, peak memory. Repeat the first cold transition and a separate series after warm-up.
+- L24–25. For 100, 500, 2,000 agents — empty port, behavior only, recording with animation, recording in a fixed pose, full system. Compare skeleton and VAT on one recording. Count actually visible objects and distribution by modes. Do not subtract independent profiles as exact subsystem time.
+- L26. Two series for four profiles and baseline, measurements of the selected version and Baseline frame from the summit and in the forest. The report covers cold start, steady movement, and the worst transition.
