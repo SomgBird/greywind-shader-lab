@@ -25,6 +25,7 @@
 | Shared/Textures/ValueScale.png и Noise.png · 996 и 1 813 байт | StandBuilder.Texture, зерно 1701 для шума | Проект, MIT | 550×60 и 64×64, линейный RGB, без сжатия. Шум повторяется, читать R | S01 | EditMode |
 | Shared/Textures/RGB.png и Needles.png · 2 562 и 2 551 байт | StandBuilder.Texture | Проект, MIT | 128×112 и 128×128, sRGB, альфа силуэта. У хвои есть mip | S01 | Player, визуальная проверка |
 | Shared/Fixtures/Jump.json · 35 913 байт | LessonRoot.BeginRun и CharacterController.Move | Проект, MIT | 111 состояний, 60 Гц, позиции в метрах, ориентации quaternion, FOV в градусах | S01 | Два прогона и повтор |
+| 01_Foundations/01_FirstFrame/Geometry/{RGB,NoColor}.asset | Unity Mesh, три позиции из [урока](Assets/Course/01_Foundations/01_FirstFrame/Lesson.md), индексы 0, 1, 2 | Проект, MIT | Цвета R, G, B в порядке вершин либо без канала. Текстовая сериализация | L01 | EqualDepthAndBarycentre |
 
 Пути относительно `Assets/Course/`. Все перечисленные файлы хранятся в обычном Git с метаданными Unity. Новых LFS-объектов 0, 0 байт. Внешние исходники не использованы. [Лицензия проекта](../LICENSE). Размеры относятся к рабочим файлам на Windows.
 
