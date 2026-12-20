@@ -22,7 +22,7 @@
       "duration": "2 h",
       "scene": "Assets/Course/01_Foundations/03_Masks/Scenes/Masks.unity",
       "sheet": "Lessons/03_Masks.md",
-      "installed": false
+      "installed": true
     },
     {
       "id": "L04",
