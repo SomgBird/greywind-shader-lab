@@ -8,6 +8,8 @@
 
 You are building a graphics course for an experienced C# programmer. Leave the main platformer, the Coastal Realm demo and other repositories untouched. This folder contains all the Greywind context you need. By default, work on the single task the user names or the first available task in ROADMAP.md. If asked to complete several tasks, proceed in order and verify each one before moving on.
 
+Assume basic Unity and vectors. Teach new graphics concepts through a visible change before asking for a prediction or an implementation. Follow [AUTHORING.md](AUTHORING.md) and verify the published learner path using [ACCEPTANCE.md](ACCEPTANCE.md).
+
 ## Start a session
 
 1. When starting from scratch, read START_HERE.md, REQUIREMENTS.md and BOOTSTRAP.md. Always check HANDOFF.md, the active row in PROGRESS.md, git status, the current branch and the Editor version. Follow the user's latest explicit instructions.

@@ -8,7 +8,7 @@ Use TODO, DOING, WAITING, REVIEW or DONE. DONE requires meeting the authoring cr
 | --- | --- | --- | --- |
 | S00 | Environment | DONE | [S00 checks](Evidence/S00.md) · Player launch confirmed, separate visual inspection of the window UNVERIFIED |
 | S01 | Tooling | DONE | [S01 checks](Evidence/S01.md) · 6/6, two cycles through Hub, Windows Player and A/B frames |
-| L01 | From Mesh to Pixel | DONE | [L01 checks](Evidence/L01.md) · 10/10, Player, Frame Debugger, Work and diagnostics |
+| L01 | From Mesh to Pixel | DONE | [L01 checks](Evidence/L01.md) · 10/10, Player, Frame Debugger, Work, diagnostics and revised Hub walkthrough |
 | L02 | Coordinates and Normals | DONE | [L02 checks](Evidence/L02.md) · 6/6 EditMode, 7/7 PlayMode, 2/2 Windows Player |
 | L03 | The Tidal Zone | DONE | [L03 checks](Evidence/L03.md) · 7/7 EditMode, 9/9 PlayMode, 2/2 Windows Player |
 | L04 | Why the Trail Shimmers | TODO | — |

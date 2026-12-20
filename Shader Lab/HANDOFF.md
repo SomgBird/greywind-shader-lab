@@ -1,5 +1,7 @@
 # Project handoff · 2026-12-20
 
+Use the revised [authoring guide](AUTHORING.md) and [lesson template](Templates/LESSON.md) for L04. [L01](Lessons/01_FirstFrame.md) is the first example of the worksheet entry and scene walkthrough. Its opening and starter diagnostics were checked from the live Hub.
+
 **S00, S01 and L01–L03 are complete. Next is L04 "Why the Trail Shimmers".** See [roadmap](ROADMAP.md), [statuses](PROGRESS.md), [L01 checks](Evidence/L01.md), [L02 checks](Evidence/L02.md) and [L03 checks](Evidence/L03.md).
 
 1. The Git root is one level above Shader Lab. The course was developed on main. A separate study branch was created for L01 verification. Before starting, verify git status -sb, git worktree list and ProjectVersion. Do not switch the branch of the open editor. Local changes to the Web profile, ProjectSettings.asset and ProjectSettings/Packages/ in L01 are not included.

@@ -1,21 +1,28 @@
-# NN · Title
+# LNN · Lesson title
 
-Question, goal, time, preparation, Hub entry, and scene path.
+State what the learner will be able to explain or build. Give the time and link only the prerequisites used in the lesson.
 
-## Before starting
+## Try it in the starter scene
 
-S01 · 1/2 Controls — A/B, C — camera, P — pause, dot — step, R — Reset, H — panel, F9 — frame, Esc — Hub. On the shore WASD, RMB and space, F5 — record, F6 — replay. Clarify actions available in the topic and add local bindings.
+1. Give the exact Hub entry and a link to the scene. State which Unity window to use and how to reset.
+2. Name one object or feature the learner can find and describe what it looks like at reset.
+3. Change one control. Say what changes, what stays fixed and where to look.
+4. Ask for a prediction using a different input.
 
-Write the prediction, describe units, input values, and object roles. Name files to copy to Work and links that will need to be reassigned. Specify the Reset method.
+## Why it looks that way
 
-## How it works
+Define each new graphics term where it helps explain the observation. Follow one worked input through a named intermediate value to the result. Give units and explain how the learner can inspect the value.
 
-Mechanism, notations, one numerical example on other data. Explain failure signs. Specify which stages are performed by CPU, vertices, fragments, or compute threads.
+## Build the experiment
 
-## Actions
+Explain when and how to create Work. Name the scene and bindings to check. Describe the unfinished output the learner should expect before editing.
 
-For each time segment, specify the action, object name or edit point, observed result, and self-check method. Specify the Baseline, Experiment, variable control, and interpretation.
+Use numbered steps for each stage. Give the file, object or code marker, its starting state, the next edit and a check with an observable result. Include one likely mistake and how to diagnose it. Bring in other controls, Shader Graph, generated code or profiling when the learner reaches the step that uses them.
 
-## Verification and transfer
+## Check and apply what you learned
 
-Provide data A, route B, edge case, possible hints, list of artifacts, new task, and direct links. Keep the completed task code separately.
+Give an independent test or edge case, the expected result, and what to save. Include a short transfer question. Offer increasingly specific hints that leave the implementation to the learner.
+
+## Worksheet entry
+
+In `Lessons/NN_Name.md`, give the learning goal, duration, prerequisites and a direct link to this walkthrough. For a planned lesson, label it **Planned** and describe what the experiment will demonstrate.
