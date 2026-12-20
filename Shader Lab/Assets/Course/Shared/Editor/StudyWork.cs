@@ -66,7 +66,7 @@ namespace Greywind.Editor
             if (string.IsNullOrEmpty(AssetDatabase.CreateFolder(topic, "Work"))) throw new IOException(work);
             try
             {
-                foreach (var pair in sources)
+                foreach (var pair in sources.OrderByDescending(p => p.Key.EndsWith(".hlsl")))
                 {
                     string folder = work;
                     foreach (string part in pair.Value.Substring(work.Length + 1).Split('/').SkipLast(1))

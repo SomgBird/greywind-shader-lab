@@ -1,6 +1,6 @@
 # Development status
 
-S00 and S01 were verified on 2026-12-16. L01 passed acceptance testing on 2026-12-19. The [English translation](Evidence/English.md) passed regression testing. L02 is next. Learners keep their own notes separately. Follow ROADMAP.md for the order of work.
+S00 and S01 were verified on 2026-12-16. L01 passed acceptance testing on 2026-12-19. The [English translation](Evidence/English.md) passed regression testing. L02 passed acceptance testing on 2026-12-20. L03 is next. Learners keep their own notes separately. Follow ROADMAP.md for the order of work.
 
 Use TODO, DOING, WAITING, REVIEW or DONE. DONE requires meeting the authoring criteria and linking the evidence. For WAITING, give the reason, saved results and the command or action needed to resume. If the Editor becomes unavailable, outstanding checks remain unverified.
 
@@ -9,7 +9,7 @@ Use TODO, DOING, WAITING, REVIEW or DONE. DONE requires meeting the authoring cr
 | S00 | Environment | DONE | [S00 checks](Evidence/S00.md) · Player launch confirmed, separate visual inspection of the window UNVERIFIED |
 | S01 | Tooling | DONE | [S01 checks](Evidence/S01.md) · 6/6, two cycles through Hub, Windows Player and A/B frames |
 | L01 | From Mesh to Pixel | DONE | [L01 checks](Evidence/L01.md) · 10/10, Player, Frame Debugger, Work and diagnostics |
-| L02 | Coordinates and Normals | TODO | — |
+| L02 | Coordinates and Normals | DONE | [L02 checks](Evidence/L02.md) · 6/6 EditMode, 7/7 PlayMode, 2/2 Windows Player |
 | L03 | The Tidal Zone | TODO | — |
 | L04 | Why the Trail Shimmers | TODO | — |
 | L05 | Dry and Wet Slate | TODO | — |
